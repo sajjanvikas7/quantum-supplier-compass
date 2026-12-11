@@ -27,10 +27,13 @@ import {
   outlookLabel,
   percent,
   reliesOn,
+  simulateMandate,
+  topPriorities,
   upgradeImpact,
   type Assumptions,
   type AttestationStatus,
   type CompatibilityStatus,
+  type MandateScope,
   type RiskBand,
   type ScoredSupplier,
 } from "@/lib/risk";
@@ -67,7 +70,7 @@ export const Route = createFileRoute("/")({
 function Panel({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
     <section
-      className={`rounded-md border border-border bg-card p-5 text-card-foreground sm:p-6 ${className}`}
+      className={`panel-3d rounded-md border border-border bg-card p-5 text-card-foreground sm:p-6 ${className}`}
     >
       {children}
     </section>
@@ -484,6 +487,8 @@ function Index() {
   const navigate = Route.useNavigate();
   const [years, setYears] = useState(() => clampYears(search.years ?? YEARS_DEFAULT));
   const [assumptions, setAssumptions] = useState<Assumptions>(DEFAULT_ASSUMPTIONS);
+  const [mandateScope, setMandateScope] = useState<MandateScope>("none");
+  const [mandateYear, setMandateYear] = useState(2030);
   const [attestations, setAttestations] = useState<
     Record<string, { status: AttestationStatus; note: string }>
   >({});
@@ -492,9 +497,16 @@ function Index() {
     () => buildLocalSnapshot(years, assumptions, attestations),
     [years, assumptions, attestations],
   );
-  const scored = snapshot.suppliers;
+  const mandateSim = useMemo(
+    () => simulateMandate(snapshot.suppliers, connections, mandateScope, mandateYear),
+    [snapshot.suppliers, mandateScope, mandateYear],
+  );
+  const scored = mandateSim.suppliers;
   const byId = useMemo(() => new Map(scored.map((s) => [s.id, s])), [scored]);
-  const top = snapshot.topPriorities;
+  const top = useMemo(
+    () => (mandateScope === "none" ? snapshot.topPriorities : topPriorities(scored)),
+    [mandateScope, snapshot.topPriorities, scored],
+  );
   const askNext = snapshot.askNext;
   const sensitivity = snapshot.sensitivity;
   const selected =
@@ -630,6 +642,92 @@ function Index() {
                   <LegendDot band="mid" unsure /> Soft and dashed = we are not sure
                 </li>
               </ul>
+            </Panel>
+
+            <Panel>
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <div>
+                  <h2 className={sectionHeading}>What-if policy mandate</h2>
+                  <p className="mt-1 text-[13px] text-muted-foreground">
+                    Simulate requiring hybrid post-quantum encryption by a target year—watch the
+                    map and residual risk shift.
+                  </p>
+                </div>
+                {mandateScope !== "none" && (
+                  <button
+                    type="button"
+                    onClick={() => setMandateScope("none")}
+                    className="cursor-pointer text-[12px] font-medium text-primary underline underline-offset-4"
+                  >
+                    Turn off
+                  </button>
+                )}
+              </div>
+
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap gap-2">
+                  {(
+                    [
+                      { value: "none", label: "No mandate" },
+                      { value: "tier1", label: "Tier 1" },
+                      { value: "tier1_2", label: "Tier 1 & 2" },
+                      { value: "all", label: "All tiers" },
+                    ] as const
+                  ).map((opt) => (
+                    <button
+                      key={opt.value}
+                      type="button"
+                      onClick={() => setMandateScope(opt.value)}
+                      className={`cursor-pointer rounded-full border px-3 py-1 text-[12px] font-medium transition-colors ${
+                        mandateScope === opt.value
+                          ? "border-primary bg-primary text-primary-foreground"
+                          : "border-border bg-background text-foreground hover:border-primary"
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="flex items-center gap-1.5 text-[12px]">
+                  <span className="text-muted-foreground">By:</span>
+                  {[2028, 2030, 2032].map((yr) => (
+                    <button
+                      key={yr}
+                      type="button"
+                      onClick={() => setMandateYear(yr)}
+                      className={`cursor-pointer rounded-md border px-2.5 py-1 font-medium tabular-nums transition-colors ${
+                        mandateYear === yr
+                          ? "border-primary bg-accent text-primary"
+                          : "border-border text-muted-foreground hover:text-foreground"
+                      }`}
+                    >
+                      {yr}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="mt-4 grid grid-cols-3 gap-3">
+                <div className="rounded-md border border-border bg-background/60 p-3">
+                  <p className="text-[12px] text-muted-foreground">Moved to low risk</p>
+                  <p className="mt-1 font-serif text-[26px] leading-none text-risk-low tabular-nums">
+                    {mandateSim.summary.newlyProtected}
+                  </p>
+                </div>
+                <div className="rounded-md border border-border bg-background/60 p-3">
+                  <p className="text-[12px] text-muted-foreground">Need hybrid bridge</p>
+                  <p className="mt-1 font-serif text-[26px] leading-none text-warning-foreground tabular-nums">
+                    {mandateSim.summary.bridgeNeeded}
+                  </p>
+                </div>
+                <div className="rounded-md border border-border bg-background/60 p-3">
+                  <p className="text-[12px] text-muted-foreground">Avg. network risk</p>
+                  <p className="mt-1 font-serif text-[26px] leading-none text-primary tabular-nums">
+                    {percent(mandateSim.summary.residualAvgRisk)}
+                  </p>
+                </div>
+              </div>
             </Panel>
           </div>
 

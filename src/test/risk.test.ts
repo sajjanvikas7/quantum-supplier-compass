@@ -14,6 +14,7 @@ import {
   riskBand,
   runSensitivity,
   scoreSuppliers,
+  simulateMandate,
   suppliers,
   topPriorities,
   upgradeImpact,
@@ -124,5 +125,15 @@ describe("live attestation", () => {
     expect(updated.risk).toBeLessThan(s03.risk);
     expect(updated.missing_evidence).toEqual([]);
     expect(updated.recommended_action).toBe("monitor");
+  });
+});
+
+describe("what-if mandate simulation", () => {
+  it("reduces residual risk for mandated tiers and counts counterparties needing a bridge", () => {
+    const scored = scoreSuppliers(suppliers, 15);
+    const sim = simulateMandate(scored, connections, "tier1", 2028);
+    expect(sim.summary.mandatedIds.length).toBeGreaterThan(0);
+    expect(sim.summary.residualAvgRisk).toBeLessThan(sim.summary.baselineAvgRisk);
+    expect(sim.summary.bridgeNeeded).toBeGreaterThan(0);
   });
 });

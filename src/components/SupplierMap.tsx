@@ -62,7 +62,7 @@ function SupplierNode({ data }: NodeProps<SupplierNodeData>) {
       >
         <span
           className={`risk-node flex items-center justify-center rounded-full border font-serif text-2xl leading-none ${
-            supplier.unsure ? "border-dashed" : "border-solid"
+            supplier.unsure ? "border-dashed" : "orb-3d border-solid"
           }`}
           style={{
             width: CIRCLE,
@@ -72,9 +72,9 @@ function SupplierNode({ data }: NodeProps<SupplierNodeData>) {
             background: supplier.unsure
               ? `color-mix(in oklab, ${color} 35%, var(--card))`
               : color,
-            boxShadow: supplier.unsure
-              ? `0 0 14px 3px color-mix(in oklab, ${color} 35%, transparent)`
-              : "0 0 0 0 transparent",
+            ...(supplier.unsure
+              ? { boxShadow: `0 0 14px 3px color-mix(in oklab, ${color} 35%, transparent)` }
+              : {}),
             color: supplier.unsure ? "var(--foreground)" : `var(--risk-${supplier.band}-foreground)`,
             ...(selected ? { outline: "2px solid var(--foreground)", outlineOffset: 4 } : {}),
           }}

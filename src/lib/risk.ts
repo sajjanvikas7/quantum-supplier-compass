@@ -433,3 +433,91 @@ export function runSensitivity(
     items,
   };
 }
+
+export type MandateScope = "none" | "tier1" | "tier1_2" | "all";
+
+export interface MandateSummary {
+  scope: MandateScope;
+  targetYear: number;
+  newlyProtected: number;
+  bridgeNeeded: number;
+  baselineAvgRisk: number;
+  residualAvgRisk: number;
+  mandatedIds: string[];
+}
+
+/**
+ * Simulates a "What-if" hybrid PQC policy mandate across selected supplier tiers
+ * and reports who becomes safe, how many counterparties need a dual-stack bridge,
+ * and the residual network risk.
+ */
+export function simulateMandate(
+  scored: ScoredSupplier[],
+  links: Connection[],
+  scope: MandateScope,
+  targetYear = 2030,
+): { suppliers: ScoredSupplier[]; summary: MandateSummary } {
+  const baselineAvgRisk =
+    scored.reduce((sum, s) => sum + s.adjusted, 0) / Math.max(1, scored.length);
+
+  if (scope === "none") {
+    return {
+      suppliers: scored,
+      summary: {
+        scope,
+        targetYear,
+        newlyProtected: 0,
+        bridgeNeeded: 0,
+        baselineAvgRisk,
+        residualAvgRisk: baselineAvgRisk,
+        mandatedIds: [],
+      },
+    };
+  }
+
+  const maxTier = scope === "tier1" ? 1 : scope === "tier1_2" ? 2 : 3;
+  const reductionFactor = targetYear <= 2028 ? 0.55 : targetYear <= 2030 ? 0.42 : 0.3;
+  const mandatedIds: string[] = [];
+  const bridgeCounterparties = new Set<string>();
+  let newlyProtected = 0;
+
+  const updated = scored.map((s) => {
+    if (s.tier > maxTier) return s;
+    mandatedIds.push(s.id);
+
+    const nextAdjusted = clamp(s.adjusted * (1 - reductionFactor), 0.05, 1);
+    const nextBand = riskBand(nextAdjusted);
+    if (s.band !== "low" && nextBand === "low") {
+      newlyProtected += 1;
+    }
+
+    for (const impact of upgradeImpact(s.id, scored, links)) {
+      if (impact.status === "needs_change") {
+        bridgeCounterparties.add(impact.supplierId);
+      }
+    }
+
+    return {
+      ...s,
+      adjusted: nextAdjusted,
+      band: nextBand,
+      priority: priorityScore(nextAdjusted, s.confidence),
+    };
+  });
+
+  const residualAvgRisk =
+    updated.reduce((sum, s) => sum + s.adjusted, 0) / Math.max(1, updated.length);
+
+  return {
+    suppliers: updated,
+    summary: {
+      scope,
+      targetYear,
+      newlyProtected,
+      bridgeNeeded: bridgeCounterparties.size,
+      baselineAvgRisk,
+      residualAvgRisk,
+      mandatedIds,
+    },
+  };
+}

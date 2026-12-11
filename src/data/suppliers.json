@@ -1,0 +1,38 @@
+{
+  "suppliers": [
+    {"id": "S01", "name": "Veloran API Labs", "tier": 1, "risk": 0.82, "confidence": 0.86, "reason": "Sends batch release data over a VPN that uses only classical RSA key exchange, with no upgrade date.", "missing_evidence": ["PQC migration roadmap"], "recommended_action": "require_hybrid"},
+    {"id": "S02", "name": "Bluecrest Sterile Fill", "tier": 1, "risk": 0.58, "confidence": 0.74, "reason": "Public portal supports hybrid TLS, but internal file transfers still use older encryption.", "missing_evidence": ["Internal cryptography inventory", "File transfer configuration"], "recommended_action": "contract_clause"},
+    {"id": "S03", "name": "Nimbus Cold Chain Logistics", "tier": 1, "risk": 0.71, "confidence": 0.39, "reason": "Temperature tracking devices appear to use classical certificates, but there is little proof either way.", "missing_evidence": ["Device certificate details", "Firmware update policy", "Cryptography inventory"], "recommended_action": "request_attestation"},
+    {"id": "S04", "name": "Harbor Clinical Data Services", "tier": 1, "risk": 0.77, "confidence": 0.81, "reason": "Holds long-lived patient trial data that could be copied now and decrypted later.", "missing_evidence": ["Data-at-rest key management plan"], "recommended_action": "require_hybrid"},
+    {"id": "S05", "name": "Orchid Packaging Works", "tier": 1, "risk": 0.24, "confidence": 0.79, "reason": "Exchanges little sensitive data and has already updated its order portal.", "missing_evidence": [], "recommended_action": "monitor"},
+    {"id": "S06", "name": "Kestrel Chemical Intermediates", "tier": 2, "risk": 0.66, "confidence": 0.62, "reason": "Signs quality certificates with classical signatures and has only a draft upgrade plan.", "missing_evidence": ["Signed migration plan", "Signing certificate inventory"], "recommended_action": "contract_clause"},
+    {"id": "S07", "name": "Meridian Excipients", "tier": 2, "risk": 0.35, "confidence": 0.68, "reason": "Uses a modern cloud provider and shares mostly routine order data.", "missing_evidence": ["Supplier PQC statement"], "recommended_action": "monitor"},
+    {"id": "S08", "name": "Axiom LIMS Software", "tier": 2, "risk": 0.88, "confidence": 0.72, "reason": "Its lab software relies on an old crypto library and is used by several suppliers.", "missing_evidence": ["Software bill of materials", "Library upgrade timeline"], "recommended_action": "require_hybrid"},
+    {"id": "S09", "name": "Solstice Glass Vials", "tier": 2, "risk": 0.31, "confidence": 0.33, "reason": "Seems low risk because of limited data sharing, but almost nothing has been verified.", "missing_evidence": ["Security questionnaire", "Public endpoint scan"], "recommended_action": "request_attestation"},
+    {"id": "S10", "name": "Quillon Contract Testing", "tier": 2, "risk": 0.61, "confidence": 0.44, "reason": "Sends test results by managed file transfer with unknown encryption settings.", "missing_evidence": ["File transfer configuration", "Cryptography inventory"], "recommended_action": "request_attestation"},
+    {"id": "S11", "name": "Tessera Cloud Hosting", "tier": 3, "risk": 0.29, "confidence": 0.91, "reason": "Has hybrid key exchange enabled and has published a clear migration plan.", "missing_evidence": [], "recommended_action": "monitor"},
+    {"id": "S12", "name": "Ironleaf Solvents", "tier": 3, "risk": 0.47, "confidence": 0.28, "reason": "Runs an older web portal and has not replied to any security questions.", "missing_evidence": ["Security questionnaire", "Cryptography inventory", "Named security contact"], "recommended_action": "request_attestation"},
+    {"id": "S13", "name": "Cobalt Identity Services", "tier": 3, "risk": 0.91, "confidence": 0.77, "reason": "Issues login certificates to other suppliers using only classical signatures.", "missing_evidence": ["Certificate authority migration roadmap"], "recommended_action": "require_hybrid"},
+    {"id": "S14", "name": "Pinegate Sensor Components", "tier": 3, "risk": 0.64, "confidence": 0.52, "reason": "Its sensors have long service lives and it is unclear whether firmware signing can be upgraded.", "missing_evidence": ["Firmware signing details", "Product end-of-life schedule"], "recommended_action": "contract_clause"},
+    {"id": "S15", "name": "Larkfield Raw Materials", "tier": 3, "risk": 0.19, "confidence": 0.57, "reason": "Handles only basic order information and has no direct system connections.", "missing_evidence": ["Annual security statement"], "recommended_action": "monitor"}
+  ],
+  "connections": [
+    {"source_id": "S06", "target_id": "S01"},
+    {"source_id": "S07", "target_id": "S01"},
+    {"source_id": "S08", "target_id": "S01"},
+    {"source_id": "S09", "target_id": "S02"},
+    {"source_id": "S07", "target_id": "S02"},
+    {"source_id": "S08", "target_id": "S02"},
+    {"source_id": "S08", "target_id": "S04"},
+    {"source_id": "S10", "target_id": "S04"},
+    {"source_id": "S09", "target_id": "S05"},
+    {"source_id": "S12", "target_id": "S06"},
+    {"source_id": "S15", "target_id": "S07"},
+    {"source_id": "S11", "target_id": "S08"},
+    {"source_id": "S13", "target_id": "S08"},
+    {"source_id": "S13", "target_id": "S10"},
+    {"source_id": "S14", "target_id": "S03"},
+    {"source_id": "S11", "target_id": "S04"},
+    {"source_id": "S13", "target_id": "S03"}
+  ]
+}

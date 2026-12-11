@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- All risk rules (adjusted risk, colour bands, confidence words, top-5 score, action labels) live in `src/lib/risk.ts` with tests in `src/test/risk.test.ts`. Why: one source for the user's formulas.
+- Supplier data is the bundled `src/data/suppliers.json`; never fetch it remotely. Why: user requirement.
+- `src/components/SupplierMap.tsx` (React Flow) loads only via `React.lazy` inside `<ClientOnly>`. Why: it measures the DOM and must not run during SSR.
+- The map lays nodes out from the measured container width at zoom 1 with pan/zoom off. Why: stays readable on phones and does not trap page scrolling.
+- The slider year and selected supplier are URL search params (`years`, `supplier`). Why: views are shareable.

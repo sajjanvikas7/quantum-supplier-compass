@@ -1,0 +1,3767 @@
+{
+  "metadata": {
+    "synthetic": true,
+    "seed": 42,
+    "n_suppliers": 50,
+    "evidence_coverage": 0.4,
+    "mismatch_level": "moderate",
+    "public_scan_decoupling_d": 0.35,
+    "attestation_overclaim_o": 0.25
+  },
+  "partners": [
+    {
+      "id": "P-001",
+      "name": "Aurelia LIMS Software",
+      "tier": 3,
+      "sector": "Technology",
+      "record_types": [
+        "partner_api",
+        "device_identity"
+      ],
+      "record_lifetime_years": 12.0,
+      "criticality": 0.461,
+      "migration_time_years": 2.1,
+      "public_domain": "api.aurelia-lims-software.example.net"
+    },
+    {
+      "id": "P-002",
+      "name": "Boreal Avionics",
+      "tier": 2,
+      "sector": "Aerospace",
+      "record_types": [
+        "quality_record",
+        "partner_api",
+        "certificate_of_origin",
+        "device_identity"
+      ],
+      "record_lifetime_years": 22.3,
+      "criticality": 0.725,
+      "migration_time_years": 4.1,
+      "public_domain": "api.boreal-avionics.example.net"
+    },
+    {
+      "id": "P-003",
+      "name": "Cobalt API Platforms",
+      "tier": 3,
+      "sector": "Technology",
+      "record_types": [
+        "device_identity",
+        "partner_api",
+        "quality_record"
+      ],
+      "record_lifetime_years": 11.2,
+      "criticality": 0.874,
+      "migration_time_years": 3.7,
+      "public_domain": "api.cobalt-api-platforms.example.net"
+    },
+    {
+      "id": "P-004",
+      "name": "Dalton Pharma Intermediates",
+      "tier": 3,
+      "sector": "Pharmaceuticals",
+      "record_types": [
+        "partner_api",
+        "signed_bill_of_lading"
+      ],
+      "record_lifetime_years": 23.8,
+      "criticality": 0.864,
+      "migration_time_years": 4.1,
+      "public_domain": "api.dalton-pharma-intermediates.example.net"
+    },
+    {
+      "id": "P-005",
+      "name": "Evergreen API Platforms",
+      "tier": 1,
+      "sector": "Technology",
+      "record_types": [
+        "quality_record",
+        "device_identity"
+      ],
+      "record_lifetime_years": 21.1,
+      "criticality": 0.783,
+      "migration_time_years": 2.4,
+      "public_domain": "api.evergreen-api-platforms.example.net"
+    },
+    {
+      "id": "P-006",
+      "name": "Falcon LIMS Software",
+      "tier": 3,
+      "sector": "Technology",
+      "record_types": [
+        "partner_api",
+        "quality_record",
+        "device_identity"
+      ],
+      "record_lifetime_years": 16.9,
+      "criticality": 0.673,
+      "migration_time_years": 2.9,
+      "public_domain": "api.falcon-lims-software.example.net"
+    },
+    {
+      "id": "P-007",
+      "name": "Granite Cloud Hosting",
+      "tier": 3,
+      "sector": "Technology",
+      "record_types": [
+        "device_identity",
+        "partner_api"
+      ],
+      "record_lifetime_years": 18.1,
+      "criticality": 0.582,
+      "migration_time_years": 4.5,
+      "public_domain": "api.granite-cloud-hosting.example.net"
+    },
+    {
+      "id": "P-008",
+      "name": "Harbor Clinical Data",
+      "tier": 3,
+      "sector": "Healthcare",
+      "record_types": [
+        "partner_api",
+        "device_identity"
+      ],
+      "record_lifetime_years": 25.3,
+      "criticality": 0.883,
+      "migration_time_years": 5.4,
+      "public_domain": "api.harbor-clinical-data.example.net"
+    },
+    {
+      "id": "P-009",
+      "name": "Ironleaf Cold Chain Logistics",
+      "tier": 1,
+      "sector": "Logistics",
+      "record_types": [
+        "signed_bill_of_lading",
+        "certificate_of_origin",
+        "partner_api"
+      ],
+      "record_lifetime_years": 22.5,
+      "criticality": 0.832,
+      "migration_time_years": 5.4,
+      "public_domain": "api.ironleaf-cold-chain-logistics.example.net"
+    },
+    {
+      "id": "P-010",
+      "name": "Juniper Clinical Data",
+      "tier": 2,
+      "sector": "Healthcare",
+      "record_types": [
+        "partner_api",
+        "quality_record",
+        "device_identity"
+      ],
+      "record_lifetime_years": 27.0,
+      "criticality": 0.684,
+      "migration_time_years": 3.6,
+      "public_domain": "api.juniper-clinical-data.example.net"
+    },
+    {
+      "id": "P-011",
+      "name": "Kestrel Avionics",
+      "tier": 2,
+      "sector": "Aerospace",
+      "record_types": [
+        "quality_record",
+        "certificate_of_origin",
+        "device_identity",
+        "partner_api"
+      ],
+      "record_lifetime_years": 19.7,
+      "criticality": 0.704,
+      "migration_time_years": 4.8,
+      "public_domain": "api.kestrel-avionics.example.net"
+    },
+    {
+      "id": "P-012",
+      "name": "Larkfield API Platforms",
+      "tier": 3,
+      "sector": "Technology",
+      "record_types": [
+        "quality_record",
+        "device_identity"
+      ],
+      "record_lifetime_years": 18.9,
+      "criticality": 0.512,
+      "migration_time_years": 2.3,
+      "public_domain": "api.larkfield-api-platforms.example.net"
+    },
+    {
+      "id": "P-013",
+      "name": "Meridian Cold Chain Logistics",
+      "tier": 3,
+      "sector": "Logistics",
+      "record_types": [
+        "certificate_of_origin",
+        "signed_bill_of_lading",
+        "partner_api"
+      ],
+      "record_lifetime_years": 17.8,
+      "criticality": 0.723,
+      "migration_time_years": 2.9,
+      "public_domain": "api.meridian-cold-chain-logistics.example.net"
+    },
+    {
+      "id": "P-014",
+      "name": "Nimbus Freight Network",
+      "tier": 3,
+      "sector": "Logistics",
+      "record_types": [
+        "signed_bill_of_lading",
+        "certificate_of_origin"
+      ],
+      "record_lifetime_years": 10.2,
+      "criticality": 0.497,
+      "migration_time_years": 6.8,
+      "public_domain": "api.nimbus-freight-network.example.net"
+    },
+    {
+      "id": "P-015",
+      "name": "Orchid Cargo Services",
+      "tier": 2,
+      "sector": "Logistics",
+      "record_types": [
+        "certificate_of_origin",
+        "signed_bill_of_lading",
+        "partner_api"
+      ],
+      "record_lifetime_years": 19.1,
+      "criticality": 0.823,
+      "migration_time_years": 4.0,
+      "public_domain": "api.orchid-cargo-services.example.net"
+    },
+    {
+      "id": "P-016",
+      "name": "Pinegate Global Transit",
+      "tier": 2,
+      "sector": "Logistics",
+      "record_types": [
+        "partner_api",
+        "signed_bill_of_lading"
+      ],
+      "record_lifetime_years": 14.3,
+      "criticality": 0.512,
+      "migration_time_years": 6.1,
+      "public_domain": "api.pinegate-global-transit.example.net"
+    },
+    {
+      "id": "P-017",
+      "name": "Quillon Therapeutics",
+      "tier": 2,
+      "sector": "Pharmaceuticals",
+      "record_types": [
+        "partner_api",
+        "quality_record"
+      ],
+      "record_lifetime_years": 23.9,
+      "criticality": 0.875,
+      "migration_time_years": 5.2,
+      "public_domain": "api.quillon-therapeutics.example.net"
+    },
+    {
+      "id": "P-018",
+      "name": "Redwood Sterile Fill",
+      "tier": 1,
+      "sector": "Pharmaceuticals",
+      "record_types": [
+        "signed_bill_of_lading",
+        "certificate_of_origin"
+      ],
+      "record_lifetime_years": 15.7,
+      "criticality": 0.833,
+      "migration_time_years": 5.3,
+      "public_domain": "api.redwood-sterile-fill.example.net"
+    },
+    {
+      "id": "P-019",
+      "name": "Solstice Flight Dynamics",
+      "tier": 3,
+      "sector": "Aerospace",
+      "record_types": [
+        "quality_record",
+        "partner_api",
+        "certificate_of_origin",
+        "device_identity"
+      ],
+      "record_lifetime_years": 25.7,
+      "criticality": 0.926,
+      "migration_time_years": 5.0,
+      "public_domain": "api.solstice-flight-dynamics.example.net"
+    },
+    {
+      "id": "P-020",
+      "name": "Tessera Sterile Fill",
+      "tier": 2,
+      "sector": "Pharmaceuticals",
+      "record_types": [
+        "partner_api",
+        "quality_record"
+      ],
+      "record_lifetime_years": 22.2,
+      "criticality": 0.788,
+      "migration_time_years": 4.3,
+      "public_domain": "api.tessera-sterile-fill.example.net"
+    },
+    {
+      "id": "P-021",
+      "name": "Umbra Freight Network",
+      "tier": 3,
+      "sector": "Logistics",
+      "record_types": [
+        "certificate_of_origin",
+        "partner_api"
+      ],
+      "record_lifetime_years": 14.6,
+      "criticality": 0.68,
+      "migration_time_years": 6.9,
+      "public_domain": "api.umbra-freight-network.example.net"
+    },
+    {
+      "id": "P-022",
+      "name": "Veloran Diagnostics",
+      "tier": 2,
+      "sector": "Healthcare",
+      "record_types": [
+        "quality_record",
+        "device_identity"
+      ],
+      "record_lifetime_years": 25.8,
+      "criticality": 0.646,
+      "migration_time_years": 6.1,
+      "public_domain": "api.veloran-diagnostics.example.net"
+    },
+    {
+      "id": "P-023",
+      "name": "Westbridge Care Systems",
+      "tier": 3,
+      "sector": "Healthcare",
+      "record_types": [
+        "device_identity",
+        "quality_record"
+      ],
+      "record_lifetime_years": 24.7,
+      "criticality": 0.931,
+      "migration_time_years": 5.0,
+      "public_domain": "api.westbridge-care-systems.example.net"
+    },
+    {
+      "id": "P-024",
+      "name": "Xylan Global Transit",
+      "tier": 3,
+      "sector": "Logistics",
+      "record_types": [
+        "signed_bill_of_lading",
+        "certificate_of_origin",
+        "partner_api"
+      ],
+      "record_lifetime_years": 16.9,
+      "criticality": 0.708,
+      "migration_time_years": 7.3,
+      "public_domain": "api.xylan-global-transit.example.net"
+    },
+    {
+      "id": "P-025",
+      "name": "Yarrow LIMS Software",
+      "tier": 3,
+      "sector": "Technology",
+      "record_types": [
+        "quality_record",
+        "device_identity"
+      ],
+      "record_lifetime_years": 20.8,
+      "criticality": 0.808,
+      "migration_time_years": 2.9,
+      "public_domain": "api.yarrow-lims-software.example.net"
+    },
+    {
+      "id": "P-026",
+      "name": "Zenith Cargo Services",
+      "tier": 1,
+      "sector": "Logistics",
+      "record_types": [
+        "partner_api",
+        "signed_bill_of_lading"
+      ],
+      "record_lifetime_years": 23.1,
+      "criticality": 0.846,
+      "migration_time_years": 3.7,
+      "public_domain": "api.zenith-cargo-services.example.net"
+    },
+    {
+      "id": "P-027",
+      "name": "Alder Pharma Intermediates",
+      "tier": 2,
+      "sector": "Pharmaceuticals",
+      "record_types": [
+        "certificate_of_origin",
+        "quality_record",
+        "partner_api",
+        "signed_bill_of_lading"
+      ],
+      "record_lifetime_years": 15.2,
+      "criticality": 0.8,
+      "migration_time_years": 7.5,
+      "public_domain": "api.alder-pharma-intermediates.example.net"
+    },
+    {
+      "id": "P-028",
+      "name": "Bluecrest LIMS Software",
+      "tier": 1,
+      "sector": "Technology",
+      "record_types": [
+        "device_identity",
+        "partner_api",
+        "quality_record"
+      ],
+      "record_lifetime_years": 13.4,
+      "criticality": 0.903,
+      "migration_time_years": 1.7,
+      "public_domain": "api.bluecrest-lims-software.example.net"
+    },
+    {
+      "id": "P-029",
+      "name": "Cinder Care Systems",
+      "tier": 1,
+      "sector": "Healthcare",
+      "record_types": [
+        "device_identity",
+        "partner_api",
+        "quality_record"
+      ],
+      "record_lifetime_years": 22.5,
+      "criticality": 0.673,
+      "migration_time_years": 2.7,
+      "public_domain": "api.cinder-care-systems.example.net"
+    },
+    {
+      "id": "P-030",
+      "name": "Driftside Care Systems",
+      "tier": 3,
+      "sector": "Healthcare",
+      "record_types": [
+        "device_identity",
+        "quality_record",
+        "partner_api"
+      ],
+      "record_lifetime_years": 23.2,
+      "criticality": 0.893,
+      "migration_time_years": 3.8,
+      "public_domain": "api.driftside-care-systems.example.net"
+    },
+    {
+      "id": "P-031",
+      "name": "Echelon Cargo Services",
+      "tier": 3,
+      "sector": "Logistics",
+      "record_types": [
+        "signed_bill_of_lading",
+        "partner_api"
+      ],
+      "record_lifetime_years": 12.7,
+      "criticality": 0.566,
+      "migration_time_years": 6.1,
+      "public_domain": "api.echelon-cargo-services.example.net"
+    },
+    {
+      "id": "P-032",
+      "name": "Fernwood Cargo Services",
+      "tier": 3,
+      "sector": "Logistics",
+      "record_types": [
+        "partner_api",
+        "signed_bill_of_lading",
+        "certificate_of_origin"
+      ],
+      "record_lifetime_years": 12.6,
+      "criticality": 0.871,
+      "migration_time_years": 4.8,
+      "public_domain": "api.fernwood-cargo-services.example.net"
+    },
+    {
+      "id": "P-033",
+      "name": "Glacier Therapeutics",
+      "tier": 2,
+      "sector": "Pharmaceuticals",
+      "record_types": [
+        "quality_record",
+        "partner_api",
+        "signed_bill_of_lading",
+        "certificate_of_origin"
+      ],
+      "record_lifetime_years": 17.2,
+      "criticality": 0.818,
+      "migration_time_years": 5.2,
+      "public_domain": "api.glacier-therapeutics.example.net"
+    },
+    {
+      "id": "P-034",
+      "name": "Helios Freight Network",
+      "tier": 2,
+      "sector": "Logistics",
+      "record_types": [
+        "signed_bill_of_lading",
+        "certificate_of_origin"
+      ],
+      "record_lifetime_years": 15.7,
+      "criticality": 0.544,
+      "migration_time_years": 4.6,
+      "public_domain": "api.helios-freight-network.example.net"
+    },
+    {
+      "id": "P-035",
+      "name": "Indigo Cloud Hosting",
+      "tier": 2,
+      "sector": "Technology",
+      "record_types": [
+        "device_identity",
+        "quality_record"
+      ],
+      "record_lifetime_years": 17.8,
+      "criticality": 0.757,
+      "migration_time_years": 2.6,
+      "public_domain": "api.indigo-cloud-hosting.example.net"
+    },
+    {
+      "id": "P-036",
+      "name": "Krypton Tooling Group",
+      "tier": 1,
+      "sector": "Manufacturing",
+      "record_types": [
+        "signed_bill_of_lading",
+        "certificate_of_origin",
+        "quality_record",
+        "device_identity"
+      ],
+      "record_lifetime_years": 15.3,
+      "criticality": 0.82,
+      "migration_time_years": 3.7,
+      "public_domain": "api.krypton-tooling-group.example.net"
+    },
+    {
+      "id": "P-037",
+      "name": "Lattice MedDevices",
+      "tier": 1,
+      "sector": "Healthcare",
+      "record_types": [
+        "partner_api",
+        "device_identity",
+        "quality_record"
+      ],
+      "record_lifetime_years": 12.2,
+      "criticality": 0.95,
+      "migration_time_years": 6.6,
+      "public_domain": "api.lattice-meddevices.example.net"
+    },
+    {
+      "id": "P-038",
+      "name": "Monarch Pharma Intermediates",
+      "tier": 2,
+      "sector": "Pharmaceuticals",
+      "record_types": [
+        "signed_bill_of_lading",
+        "certificate_of_origin",
+        "quality_record"
+      ],
+      "record_lifetime_years": 25.6,
+      "criticality": 0.778,
+      "migration_time_years": 6.5,
+      "public_domain": "api.monarch-pharma-intermediates.example.net"
+    },
+    {
+      "id": "P-039",
+      "name": "Northstar Assemblies",
+      "tier": 2,
+      "sector": "Manufacturing",
+      "record_types": [
+        "device_identity",
+        "certificate_of_origin",
+        "quality_record",
+        "signed_bill_of_lading"
+      ],
+      "record_lifetime_years": 10.0,
+      "criticality": 0.602,
+      "migration_time_years": 4.5,
+      "public_domain": "api.northstar-assemblies.example.net"
+    },
+    {
+      "id": "P-040",
+      "name": "Onyx Global Transit",
+      "tier": 3,
+      "sector": "Logistics",
+      "record_types": [
+        "partner_api",
+        "certificate_of_origin"
+      ],
+      "record_lifetime_years": 13.3,
+      "criticality": 0.576,
+      "migration_time_years": 5.0,
+      "public_domain": "api.onyx-global-transit.example.net"
+    },
+    {
+      "id": "P-041",
+      "name": "Polaris Semiconductors",
+      "tier": 2,
+      "sector": "Electronics",
+      "record_types": [
+        "device_identity",
+        "signed_bill_of_lading",
+        "partner_api"
+      ],
+      "record_lifetime_years": 13.9,
+      "criticality": 0.716,
+      "migration_time_years": 4.0,
+      "public_domain": "api.polaris-semiconductors.example.net"
+    },
+    {
+      "id": "P-042",
+      "name": "Quartz Propulsion Works",
+      "tier": 3,
+      "sector": "Aerospace",
+      "record_types": [
+        "device_identity",
+        "quality_record"
+      ],
+      "record_lifetime_years": 22.1,
+      "criticality": 0.845,
+      "migration_time_years": 7.6,
+      "public_domain": "api.quartz-propulsion-works.example.net"
+    },
+    {
+      "id": "P-043",
+      "name": "Riverstone Flight Dynamics",
+      "tier": 3,
+      "sector": "Aerospace",
+      "record_types": [
+        "quality_record",
+        "partner_api"
+      ],
+      "record_lifetime_years": 23.4,
+      "criticality": 0.789,
+      "migration_time_years": 8.0,
+      "public_domain": "api.riverstone-flight-dynamics.example.net"
+    },
+    {
+      "id": "P-044",
+      "name": "Silverline Tooling Group",
+      "tier": 2,
+      "sector": "Manufacturing",
+      "record_types": [
+        "signed_bill_of_lading",
+        "certificate_of_origin",
+        "device_identity",
+        "quality_record"
+      ],
+      "record_lifetime_years": 21.5,
+      "criticality": 0.752,
+      "migration_time_years": 6.8,
+      "public_domain": "api.silverline-tooling-group.example.net"
+    },
+    {
+      "id": "P-045",
+      "name": "Titan Semiconductors",
+      "tier": 3,
+      "sector": "Electronics",
+      "record_types": [
+        "device_identity",
+        "signed_bill_of_lading"
+      ],
+      "record_lifetime_years": 19.7,
+      "criticality": 0.8,
+      "migration_time_years": 4.8,
+      "public_domain": "api.titan-semiconductors.example.net"
+    },
+    {
+      "id": "P-046",
+      "name": "Valence LIMS Software",
+      "tier": 3,
+      "sector": "Technology",
+      "record_types": [
+        "device_identity",
+        "partner_api"
+      ],
+      "record_lifetime_years": 11.0,
+      "criticality": 0.711,
+      "migration_time_years": 5.1,
+      "public_domain": "api.valence-lims-software.example.net"
+    },
+    {
+      "id": "P-047",
+      "name": "Windward Therapeutics",
+      "tier": 2,
+      "sector": "Pharmaceuticals",
+      "record_types": [
+        "signed_bill_of_lading",
+        "quality_record",
+        "partner_api",
+        "certificate_of_origin"
+      ],
+      "record_lifetime_years": 26.1,
+      "criticality": 0.914,
+      "migration_time_years": 3.3,
+      "public_domain": "api.windward-therapeutics.example.net"
+    },
+    {
+      "id": "P-048",
+      "name": "Zircon Propulsion Works",
+      "tier": 2,
+      "sector": "Aerospace",
+      "record_types": [
+        "quality_record",
+        "certificate_of_origin",
+        "device_identity"
+      ],
+      "record_lifetime_years": 26.1,
+      "criticality": 0.769,
+      "migration_time_years": 8.2,
+      "public_domain": "api.zircon-propulsion-works.example.net"
+    },
+    {
+      "id": "P-049",
+      "name": "Cascade Cloud Hosting",
+      "tier": 3,
+      "sector": "Technology",
+      "record_types": [
+        "device_identity",
+        "partner_api"
+      ],
+      "record_lifetime_years": 14.1,
+      "criticality": 0.787,
+      "migration_time_years": 5.1,
+      "public_domain": "api.cascade-cloud-hosting.example.net"
+    },
+    {
+      "id": "P-050",
+      "name": "Beacon BioLabs",
+      "tier": 1,
+      "sector": "Pharmaceuticals",
+      "record_types": [
+        "signed_bill_of_lading",
+        "partner_api"
+      ],
+      "record_lifetime_years": 22.5,
+      "criticality": 0.754,
+      "migration_time_years": 4.5,
+      "public_domain": "api.beacon-biolabs.example.net"
+    }
+  ],
+  "edges": [
+    {
+      "id": "E-0001",
+      "source_id": "P-001",
+      "target_id": "P-011",
+      "flow_type": "signed_bill_of_lading",
+      "volume_weight": 0.972,
+      "data_criticality": 0.646,
+      "record_lifetime_years": 17.6
+    },
+    {
+      "id": "E-0002",
+      "source_id": "P-001",
+      "target_id": "P-029",
+      "flow_type": "partner_api",
+      "volume_weight": 1.176,
+      "data_criticality": 0.655,
+      "record_lifetime_years": 19.5
+    },
+    {
+      "id": "E-0003",
+      "source_id": "P-001",
+      "target_id": "P-018",
+      "flow_type": "device_identity",
+      "volume_weight": 0.918,
+      "data_criticality": 0.64,
+      "record_lifetime_years": 20.8
+    },
+    {
+      "id": "E-0004",
+      "source_id": "P-002",
+      "target_id": "P-043",
+      "flow_type": "certificate_of_origin",
+      "volume_weight": 1.127,
+      "data_criticality": 0.745,
+      "record_lifetime_years": 25.1
+    },
+    {
+      "id": "E-0005",
+      "source_id": "P-002",
+      "target_id": "P-016",
+      "flow_type": "certificate_of_origin",
+      "volume_weight": 0.961,
+      "data_criticality": 0.729,
+      "record_lifetime_years": 20.9
+    },
+    {
+      "id": "E-0006",
+      "source_id": "P-002",
+      "target_id": "P-045",
+      "flow_type": "partner_api",
+      "volume_weight": 1.081,
+      "data_criticality": 0.801,
+      "record_lifetime_years": 11.4
+    },
+    {
+      "id": "E-0007",
+      "source_id": "P-003",
+      "target_id": "P-028",
+      "flow_type": "quality_record",
+      "volume_weight": 1.207,
+      "data_criticality": 0.889,
+      "record_lifetime_years": 25.1
+    },
+    {
+      "id": "E-0008",
+      "source_id": "P-003",
+      "target_id": "P-032",
+      "flow_type": "quality_record",
+      "volume_weight": 0.893,
+      "data_criticality": 0.842,
+      "record_lifetime_years": 26.8
+    },
+    {
+      "id": "E-0009",
+      "source_id": "P-003",
+      "target_id": "P-038",
+      "flow_type": "device_identity",
+      "volume_weight": 1.278,
+      "data_criticality": 0.835,
+      "record_lifetime_years": 17.8
+    },
+    {
+      "id": "E-0010",
+      "source_id": "P-003",
+      "target_id": "P-023",
+      "flow_type": "device_identity",
+      "volume_weight": 0.818,
+      "data_criticality": 0.897,
+      "record_lifetime_years": 15.2
+    },
+    {
+      "id": "E-0011",
+      "source_id": "P-004",
+      "target_id": "P-002",
+      "flow_type": "device_identity",
+      "volume_weight": 1.058,
+      "data_criticality": 0.804,
+      "record_lifetime_years": 21.8
+    },
+    {
+      "id": "E-0012",
+      "source_id": "P-004",
+      "target_id": "P-003",
+      "flow_type": "partner_api",
+      "volume_weight": 0.992,
+      "data_criticality": 0.769,
+      "record_lifetime_years": 9.3
+    },
+    {
+      "id": "E-0013",
+      "source_id": "P-004",
+      "target_id": "P-015",
+      "flow_type": "partner_api",
+      "volume_weight": 0.904,
+      "data_criticality": 0.802,
+      "record_lifetime_years": 16.4
+    },
+    {
+      "id": "E-0014",
+      "source_id": "P-004",
+      "target_id": "P-006",
+      "flow_type": "partner_api",
+      "volume_weight": 0.801,
+      "data_criticality": 0.776,
+      "record_lifetime_years": 13.0
+    },
+    {
+      "id": "E-0015",
+      "source_id": "P-005",
+      "target_id": "P-043",
+      "flow_type": "partner_api",
+      "volume_weight": 0.967,
+      "data_criticality": 0.785,
+      "record_lifetime_years": 13.9
+    },
+    {
+      "id": "E-0016",
+      "source_id": "P-005",
+      "target_id": "P-009",
+      "flow_type": "device_identity",
+      "volume_weight": 1.221,
+      "data_criticality": 0.764,
+      "record_lifetime_years": 19.4
+    },
+    {
+      "id": "E-0017",
+      "source_id": "P-005",
+      "target_id": "P-021",
+      "flow_type": "quality_record",
+      "volume_weight": 1.04,
+      "data_criticality": 0.816,
+      "record_lifetime_years": 18.6
+    },
+    {
+      "id": "E-0018",
+      "source_id": "P-006",
+      "target_id": "P-012",
+      "flow_type": "device_identity",
+      "volume_weight": 1.03,
+      "data_criticality": 0.768,
+      "record_lifetime_years": 10.6
+    },
+    {
+      "id": "E-0019",
+      "source_id": "P-006",
+      "target_id": "P-038",
+      "flow_type": "partner_api",
+      "volume_weight": 0.869,
+      "data_criticality": 0.79,
+      "record_lifetime_years": 8.6
+    },
+    {
+      "id": "E-0020",
+      "source_id": "P-006",
+      "target_id": "P-017",
+      "flow_type": "partner_api",
+      "volume_weight": 0.894,
+      "data_criticality": 0.696,
+      "record_lifetime_years": 8.1
+    },
+    {
+      "id": "E-0021",
+      "source_id": "P-007",
+      "target_id": "P-032",
+      "flow_type": "device_identity",
+      "volume_weight": 1.225,
+      "data_criticality": 0.66,
+      "record_lifetime_years": 17.1
+    },
+    {
+      "id": "E-0022",
+      "source_id": "P-007",
+      "target_id": "P-006",
+      "flow_type": "partner_api",
+      "volume_weight": 1.11,
+      "data_criticality": 0.674,
+      "record_lifetime_years": 18.2
+    },
+    {
+      "id": "E-0023",
+      "source_id": "P-007",
+      "target_id": "P-035",
+      "flow_type": "partner_api",
+      "volume_weight": 0.927,
+      "data_criticality": 0.744,
+      "record_lifetime_years": 18.3
+    },
+    {
+      "id": "E-0024",
+      "source_id": "P-008",
+      "target_id": "P-023",
+      "flow_type": "partner_api",
+      "volume_weight": 0.959,
+      "data_criticality": 0.879,
+      "record_lifetime_years": 17.8
+    },
+    {
+      "id": "E-0025",
+      "source_id": "P-008",
+      "target_id": "P-027",
+      "flow_type": "partner_api",
+      "volume_weight": 1.007,
+      "data_criticality": 0.812,
+      "record_lifetime_years": 10.6
+    },
+    {
+      "id": "E-0026",
+      "source_id": "P-008",
+      "target_id": "P-048",
+      "flow_type": "device_identity",
+      "volume_weight": 0.815,
+      "data_criticality": 0.816,
+      "record_lifetime_years": 13.2
+    },
+    {
+      "id": "E-0027",
+      "source_id": "P-008",
+      "target_id": "P-031",
+      "flow_type": "partner_api",
+      "volume_weight": 1.163,
+      "data_criticality": 0.866,
+      "record_lifetime_years": 10.0
+    },
+    {
+      "id": "E-0028",
+      "source_id": "P-009",
+      "target_id": "P-037",
+      "flow_type": "partner_api",
+      "volume_weight": 0.863,
+      "data_criticality": 0.768,
+      "record_lifetime_years": 15.1
+    },
+    {
+      "id": "E-0029",
+      "source_id": "P-009",
+      "target_id": "P-042",
+      "flow_type": "partner_api",
+      "volume_weight": 1.054,
+      "data_criticality": 0.879,
+      "record_lifetime_years": 10.1
+    },
+    {
+      "id": "E-0030",
+      "source_id": "P-009",
+      "target_id": "P-016",
+      "flow_type": "partner_api",
+      "volume_weight": 0.808,
+      "data_criticality": 0.88,
+      "record_lifetime_years": 8.0
+    },
+    {
+      "id": "E-0031",
+      "source_id": "P-010",
+      "target_id": "P-007",
+      "flow_type": "quality_record",
+      "volume_weight": 0.937,
+      "data_criticality": 0.702,
+      "record_lifetime_years": 24.3
+    },
+    {
+      "id": "E-0032",
+      "source_id": "P-010",
+      "target_id": "P-020",
+      "flow_type": "quality_record",
+      "volume_weight": 0.947,
+      "data_criticality": 0.768,
+      "record_lifetime_years": 23.9
+    },
+    {
+      "id": "E-0033",
+      "source_id": "P-010",
+      "target_id": "P-028",
+      "flow_type": "device_identity",
+      "volume_weight": 1.098,
+      "data_criticality": 0.721,
+      "record_lifetime_years": 12.3
+    },
+    {
+      "id": "E-0034",
+      "source_id": "P-010",
+      "target_id": "P-030",
+      "flow_type": "device_identity",
+      "volume_weight": 0.927,
+      "data_criticality": 0.762,
+      "record_lifetime_years": 26.0
+    },
+    {
+      "id": "E-0035",
+      "source_id": "P-011",
+      "target_id": "P-028",
+      "flow_type": "device_identity",
+      "volume_weight": 1.179,
+      "data_criticality": 0.812,
+      "record_lifetime_years": 24.8
+    },
+    {
+      "id": "E-0036",
+      "source_id": "P-011",
+      "target_id": "P-027",
+      "flow_type": "device_identity",
+      "volume_weight": 1.057,
+      "data_criticality": 0.705,
+      "record_lifetime_years": 23.0
+    },
+    {
+      "id": "E-0037",
+      "source_id": "P-011",
+      "target_id": "P-021",
+      "flow_type": "quality_record",
+      "volume_weight": 1.004,
+      "data_criticality": 0.714,
+      "record_lifetime_years": 24.2
+    },
+    {
+      "id": "E-0038",
+      "source_id": "P-012",
+      "target_id": "P-043",
+      "flow_type": "quality_record",
+      "volume_weight": 0.889,
+      "data_criticality": 0.65,
+      "record_lifetime_years": 29.4
+    },
+    {
+      "id": "E-0039",
+      "source_id": "P-012",
+      "target_id": "P-021",
+      "flow_type": "device_identity",
+      "volume_weight": 0.906,
+      "data_criticality": 0.672,
+      "record_lifetime_years": 21.0
+    },
+    {
+      "id": "E-0040",
+      "source_id": "P-012",
+      "target_id": "P-033",
+      "flow_type": "device_identity",
+      "volume_weight": 1.239,
+      "data_criticality": 0.665,
+      "record_lifetime_years": 18.8
+    },
+    {
+      "id": "E-0041",
+      "source_id": "P-012",
+      "target_id": "P-037",
+      "flow_type": "quality_record",
+      "volume_weight": 1.166,
+      "data_criticality": 0.697,
+      "record_lifetime_years": 26.1
+    },
+    {
+      "id": "E-0042",
+      "source_id": "P-013",
+      "target_id": "P-045",
+      "flow_type": "partner_api",
+      "volume_weight": 0.85,
+      "data_criticality": 0.734,
+      "record_lifetime_years": 17.6
+    },
+    {
+      "id": "E-0043",
+      "source_id": "P-013",
+      "target_id": "P-028",
+      "flow_type": "signed_bill_of_lading",
+      "volume_weight": 1.29,
+      "data_criticality": 0.753,
+      "record_lifetime_years": 10.3
+    },
+    {
+      "id": "E-0044",
+      "source_id": "P-013",
+      "target_id": "P-023",
+      "flow_type": "partner_api",
+      "volume_weight": 1.244,
+      "data_criticality": 0.755,
+      "record_lifetime_years": 16.6
+    },
+    {
+      "id": "E-0045",
+      "source_id": "P-013",
+      "target_id": "P-006",
+      "flow_type": "signed_bill_of_lading",
+      "volume_weight": 1.09,
+      "data_criticality": 0.757,
+      "record_lifetime_years": 18.5
+    },
+    {
+      "id": "E-0046",
+      "source_id": "P-014",
+      "target_id": "P-001",
+      "flow_type": "signed_bill_of_lading",
+      "volume_weight": 0.989,
+      "data_criticality": 0.66,
+      "record_lifetime_years": 12.8
+    },
+    {
+      "id": "E-0047",
+      "source_id": "P-014",
+      "target_id": "P-030",
+      "flow_type": "certificate_of_origin",
+      "volume_weight": 1.142,
+      "data_criticality": 0.655,
+      "record_lifetime_years": 12.3
+    },
+    {
+      "id": "E-0048",
+      "source_id": "P-014",
+      "target_id": "P-050",
+      "flow_type": "signed_bill_of_lading",
+      "volume_weight": 0.922,
+      "data_criticality": 0.637,
+      "record_lifetime_years": 23.4
+    },
+    {
+      "id": "E-0049",
+      "source_id": "P-015",
+      "target_id": "P-045",
+      "flow_type": "signed_bill_of_lading",
+      "volume_weight": 1.061,
+      "data_criticality": 0.807,
+      "record_lifetime_years": 12.6
+    },
+    {
+      "id": "E-0050",
+      "source_id": "P-015",
+      "target_id": "P-037",
+      "flow_type": "certificate_of_origin",
+      "volume_weight": 0.823,
+      "data_criticality": 0.809,
+      "record_lifetime_years": 13.6
+    },
+    {
+      "id": "E-0051",
+      "source_id": "P-015",
+      "target_id": "P-030",
+      "flow_type": "certificate_of_origin",
+      "volume_weight": 1.048,
+      "data_criticality": 0.761,
+      "record_lifetime_years": 19.1
+    },
+    {
+      "id": "E-0052",
+      "source_id": "P-016",
+      "target_id": "P-015",
+      "flow_type": "signed_bill_of_lading",
+      "volume_weight": 1.292,
+      "data_criticality": 0.714,
+      "record_lifetime_years": 22.6
+    },
+    {
+      "id": "E-0053",
+      "source_id": "P-016",
+      "target_id": "P-011",
+      "flow_type": "partner_api",
+      "volume_weight": 0.869,
+      "data_criticality": 0.659,
+      "record_lifetime_years": 8.9
+    },
+    {
+      "id": "E-0054",
+      "source_id": "P-016",
+      "target_id": "P-007",
+      "flow_type": "signed_bill_of_lading",
+      "volume_weight": 0.848,
+      "data_criticality": 0.703,
+      "record_lifetime_years": 17.7
+    },
+    {
+      "id": "E-0055",
+      "source_id": "P-016",
+      "target_id": "P-012",
+      "flow_type": "signed_bill_of_lading",
+      "volume_weight": 0.883,
+      "data_criticality": 0.655,
+      "record_lifetime_years": 17.6
+    },
+    {
+      "id": "E-0056",
+      "source_id": "P-017",
+      "target_id": "P-022",
+      "flow_type": "quality_record",
+      "volume_weight": 0.986,
+      "data_criticality": 0.821,
+      "record_lifetime_years": 19.4
+    },
+    {
+      "id": "E-0057",
+      "source_id": "P-017",
+      "target_id": "P-006",
+      "flow_type": "partner_api",
+      "volume_weight": 0.903,
+      "data_criticality": 0.895,
+      "record_lifetime_years": 17.3
+    },
+    {
+      "id": "E-0058",
+      "source_id": "P-017",
+      "target_id": "P-043",
+      "flow_type": "quality_record",
+      "volume_weight": 1.248,
+      "data_criticality": 0.779,
+      "record_lifetime_years": 16.8
+    },
+    {
+      "id": "E-0059",
+      "source_id": "P-017",
+      "target_id": "P-008",
+      "flow_type": "partner_api",
+      "volume_weight": 0.89,
+      "data_criticality": 0.822,
+      "record_lifetime_years": 18.2
+    },
+    {
+      "id": "E-0060",
+      "source_id": "P-018",
+      "target_id": "P-010",
+      "flow_type": "certificate_of_origin",
+      "volume_weight": 1.237,
+      "data_criticality": 0.794,
+      "record_lifetime_years": 27.8
+    },
+    {
+      "id": "E-0061",
+      "source_id": "P-018",
+      "target_id": "P-023",
+      "flow_type": "certificate_of_origin",
+      "volume_weight": 0.922,
+      "data_criticality": 0.771,
+      "record_lifetime_years": 18.7
+    },
+    {
+      "id": "E-0062",
+      "source_id": "P-018",
+      "target_id": "P-003",
+      "flow_type": "certificate_of_origin",
+      "volume_weight": 1.244,
+      "data_criticality": 0.852,
+      "record_lifetime_years": 29.1
+    },
+    {
+      "id": "E-0063",
+      "source_id": "P-019",
+      "target_id": "P-026",
+      "flow_type": "partner_api",
+      "volume_weight": 0.866,
+      "data_criticality": 0.802,
+      "record_lifetime_years": 13.2
+    },
+    {
+      "id": "E-0064",
+      "source_id": "P-019",
+      "target_id": "P-050",
+      "flow_type": "certificate_of_origin",
+      "volume_weight": 1.041,
+      "data_criticality": 0.922,
+      "record_lifetime_years": 29.4
+    },
+    {
+      "id": "E-0065",
+      "source_id": "P-019",
+      "target_id": "P-014",
+      "flow_type": "quality_record",
+      "volume_weight": 0.904,
+      "data_criticality": 0.82,
+      "record_lifetime_years": 24.7
+    },
+    {
+      "id": "E-0066",
+      "source_id": "P-020",
+      "target_id": "P-002",
+      "flow_type": "quality_record",
+      "volume_weight": 1.104,
+      "data_criticality": 0.791,
+      "record_lifetime_years": 19.8
+    },
+    {
+      "id": "E-0067",
+      "source_id": "P-020",
+      "target_id": "P-019",
+      "flow_type": "quality_record",
+      "volume_weight": 0.894,
+      "data_criticality": 0.856,
+      "record_lifetime_years": 23.0
+    },
+    {
+      "id": "E-0068",
+      "source_id": "P-020",
+      "target_id": "P-043",
+      "flow_type": "partner_api",
+      "volume_weight": 1.171,
+      "data_criticality": 0.792,
+      "record_lifetime_years": 17.8
+    },
+    {
+      "id": "E-0069",
+      "source_id": "P-021",
+      "target_id": "P-046",
+      "flow_type": "partner_api",
+      "volume_weight": 1.111,
+      "data_criticality": 0.775,
+      "record_lifetime_years": 17.5
+    },
+    {
+      "id": "E-0070",
+      "source_id": "P-021",
+      "target_id": "P-008",
+      "flow_type": "certificate_of_origin",
+      "volume_weight": 0.906,
+      "data_criticality": 0.794,
+      "record_lifetime_years": 21.1
+    },
+    {
+      "id": "E-0071",
+      "source_id": "P-021",
+      "target_id": "P-035",
+      "flow_type": "partner_api",
+      "volume_weight": 0.801,
+      "data_criticality": 0.801,
+      "record_lifetime_years": 15.7
+    },
+    {
+      "id": "E-0072",
+      "source_id": "P-021",
+      "target_id": "P-040",
+      "flow_type": "certificate_of_origin",
+      "volume_weight": 0.831,
+      "data_criticality": 0.744,
+      "record_lifetime_years": 13.9
+    },
+    {
+      "id": "E-0073",
+      "source_id": "P-022",
+      "target_id": "P-040",
+      "flow_type": "quality_record",
+      "volume_weight": 1.163,
+      "data_criticality": 0.729,
+      "record_lifetime_years": 19.8
+    },
+    {
+      "id": "E-0074",
+      "source_id": "P-022",
+      "target_id": "P-006",
+      "flow_type": "device_identity",
+      "volume_weight": 1.1,
+      "data_criticality": 0.731,
+      "record_lifetime_years": 22.6
+    },
+    {
+      "id": "E-0075",
+      "source_id": "P-022",
+      "target_id": "P-021",
+      "flow_type": "device_identity",
+      "volume_weight": 0.889,
+      "data_criticality": 0.752,
+      "record_lifetime_years": 17.5
+    },
+    {
+      "id": "E-0076",
+      "source_id": "P-022",
+      "target_id": "P-008",
+      "flow_type": "device_identity",
+      "volume_weight": 0.82,
+      "data_criticality": 0.728,
+      "record_lifetime_years": 25.5
+    },
+    {
+      "id": "E-0077",
+      "source_id": "P-023",
+      "target_id": "P-038",
+      "flow_type": "device_identity",
+      "volume_weight": 0.951,
+      "data_criticality": 0.924,
+      "record_lifetime_years": 22.6
+    },
+    {
+      "id": "E-0078",
+      "source_id": "P-023",
+      "target_id": "P-037",
+      "flow_type": "quality_record",
+      "volume_weight": 1.169,
+      "data_criticality": 0.844,
+      "record_lifetime_years": 20.5
+    },
+    {
+      "id": "E-0079",
+      "source_id": "P-023",
+      "target_id": "P-043",
+      "flow_type": "quality_record",
+      "volume_weight": 1.054,
+      "data_criticality": 0.918,
+      "record_lifetime_years": 25.8
+    },
+    {
+      "id": "E-0080",
+      "source_id": "P-024",
+      "target_id": "P-016",
+      "flow_type": "certificate_of_origin",
+      "volume_weight": 0.863,
+      "data_criticality": 0.715,
+      "record_lifetime_years": 16.2
+    },
+    {
+      "id": "E-0081",
+      "source_id": "P-024",
+      "target_id": "P-010",
+      "flow_type": "signed_bill_of_lading",
+      "volume_weight": 1.131,
+      "data_criticality": 0.707,
+      "record_lifetime_years": 19.2
+    },
+    {
+      "id": "E-0082",
+      "source_id": "P-024",
+      "target_id": "P-033",
+      "flow_type": "partner_api",
+      "volume_weight": 0.899,
+      "data_criticality": 0.792,
+      "record_lifetime_years": 11.9
+    },
+    {
+      "id": "E-0083",
+      "source_id": "P-024",
+      "target_id": "P-020",
+      "flow_type": "partner_api",
+      "volume_weight": 1.134,
+      "data_criticality": 0.719,
+      "record_lifetime_years": 11.0
+    },
+    {
+      "id": "E-0084",
+      "source_id": "P-025",
+      "target_id": "P-007",
+      "flow_type": "device_identity",
+      "volume_weight": 0.901,
+      "data_criticality": 0.81,
+      "record_lifetime_years": 20.9
+    },
+    {
+      "id": "E-0085",
+      "source_id": "P-025",
+      "target_id": "P-038",
+      "flow_type": "device_identity",
+      "volume_weight": 1.105,
+      "data_criticality": 0.773,
+      "record_lifetime_years": 21.4
+    },
+    {
+      "id": "E-0086",
+      "source_id": "P-025",
+      "target_id": "P-042",
+      "flow_type": "device_identity",
+      "volume_weight": 0.96,
+      "data_criticality": 0.865,
+      "record_lifetime_years": 17.5
+    },
+    {
+      "id": "E-0087",
+      "source_id": "P-025",
+      "target_id": "P-013",
+      "flow_type": "device_identity",
+      "volume_weight": 0.812,
+      "data_criticality": 0.792,
+      "record_lifetime_years": 18.2
+    },
+    {
+      "id": "E-0088",
+      "source_id": "P-026",
+      "target_id": "P-049",
+      "flow_type": "partner_api",
+      "volume_weight": 1.227,
+      "data_criticality": 0.797,
+      "record_lifetime_years": 19.2
+    },
+    {
+      "id": "E-0089",
+      "source_id": "P-026",
+      "target_id": "P-034",
+      "flow_type": "signed_bill_of_lading",
+      "volume_weight": 1.116,
+      "data_criticality": 0.799,
+      "record_lifetime_years": 16.9
+    },
+    {
+      "id": "E-0090",
+      "source_id": "P-026",
+      "target_id": "P-044",
+      "flow_type": "signed_bill_of_lading",
+      "volume_weight": 1.256,
+      "data_criticality": 0.878,
+      "record_lifetime_years": 13.4
+    },
+    {
+      "id": "E-0091",
+      "source_id": "P-027",
+      "target_id": "P-049",
+      "flow_type": "signed_bill_of_lading",
+      "volume_weight": 1.04,
+      "data_criticality": 0.796,
+      "record_lifetime_years": 26.4
+    },
+    {
+      "id": "E-0092",
+      "source_id": "P-027",
+      "target_id": "P-046",
+      "flow_type": "signed_bill_of_lading",
+      "volume_weight": 1.122,
+      "data_criticality": 0.774,
+      "record_lifetime_years": 18.6
+    },
+    {
+      "id": "E-0093",
+      "source_id": "P-027",
+      "target_id": "P-041",
+      "flow_type": "quality_record",
+      "volume_weight": 1.005,
+      "data_criticality": 0.766,
+      "record_lifetime_years": 23.8
+    },
+    {
+      "id": "E-0094",
+      "source_id": "P-028",
+      "target_id": "P-032",
+      "flow_type": "device_identity",
+      "volume_weight": 0.968,
+      "data_criticality": 0.889,
+      "record_lifetime_years": 10.1
+    },
+    {
+      "id": "E-0095",
+      "source_id": "P-028",
+      "target_id": "P-041",
+      "flow_type": "device_identity",
+      "volume_weight": 1.187,
+      "data_criticality": 0.792,
+      "record_lifetime_years": 11.7
+    },
+    {
+      "id": "E-0096",
+      "source_id": "P-028",
+      "target_id": "P-015",
+      "flow_type": "quality_record",
+      "volume_weight": 1.299,
+      "data_criticality": 0.802,
+      "record_lifetime_years": 20.9
+    },
+    {
+      "id": "E-0097",
+      "source_id": "P-029",
+      "target_id": "P-008",
+      "flow_type": "device_identity",
+      "volume_weight": 0.869,
+      "data_criticality": 0.776,
+      "record_lifetime_years": 13.1
+    },
+    {
+      "id": "E-0098",
+      "source_id": "P-029",
+      "target_id": "P-002",
+      "flow_type": "quality_record",
+      "volume_weight": 1.242,
+      "data_criticality": 0.763,
+      "record_lifetime_years": 19.1
+    },
+    {
+      "id": "E-0099",
+      "source_id": "P-029",
+      "target_id": "P-020",
+      "flow_type": "partner_api",
+      "volume_weight": 0.888,
+      "data_criticality": 0.737,
+      "record_lifetime_years": 18.0
+    },
+    {
+      "id": "E-0100",
+      "source_id": "P-029",
+      "target_id": "P-021",
+      "flow_type": "device_identity",
+      "volume_weight": 1.05,
+      "data_criticality": 0.765,
+      "record_lifetime_years": 20.8
+    },
+    {
+      "id": "E-0101",
+      "source_id": "P-030",
+      "target_id": "P-049",
+      "flow_type": "device_identity",
+      "volume_weight": 1.288,
+      "data_criticality": 0.816,
+      "record_lifetime_years": 23.6
+    },
+    {
+      "id": "E-0102",
+      "source_id": "P-030",
+      "target_id": "P-001",
+      "flow_type": "device_identity",
+      "volume_weight": 1.012,
+      "data_criticality": 0.779,
+      "record_lifetime_years": 19.4
+    },
+    {
+      "id": "E-0103",
+      "source_id": "P-030",
+      "target_id": "P-032",
+      "flow_type": "quality_record",
+      "volume_weight": 1.194,
+      "data_criticality": 0.889,
+      "record_lifetime_years": 20.3
+    },
+    {
+      "id": "E-0104",
+      "source_id": "P-030",
+      "target_id": "P-002",
+      "flow_type": "partner_api",
+      "volume_weight": 1.008,
+      "data_criticality": 0.817,
+      "record_lifetime_years": 17.9
+    },
+    {
+      "id": "E-0105",
+      "source_id": "P-031",
+      "target_id": "P-036",
+      "flow_type": "signed_bill_of_lading",
+      "volume_weight": 1.24,
+      "data_criticality": 0.662,
+      "record_lifetime_years": 12.0
+    },
+    {
+      "id": "E-0106",
+      "source_id": "P-031",
+      "target_id": "P-041",
+      "flow_type": "partner_api",
+      "volume_weight": 1.067,
+      "data_criticality": 0.66,
+      "record_lifetime_years": 9.8
+    },
+    {
+      "id": "E-0107",
+      "source_id": "P-031",
+      "target_id": "P-037",
+      "flow_type": "partner_api",
+      "volume_weight": 1.018,
+      "data_criticality": 0.723,
+      "record_lifetime_years": 8.0
+    },
+    {
+      "id": "E-0108",
+      "source_id": "P-032",
+      "target_id": "P-005",
+      "flow_type": "certificate_of_origin",
+      "volume_weight": 0.873,
+      "data_criticality": 0.882,
+      "record_lifetime_years": 12.4
+    },
+    {
+      "id": "E-0109",
+      "source_id": "P-032",
+      "target_id": "P-017",
+      "flow_type": "partner_api",
+      "volume_weight": 1.21,
+      "data_criticality": 0.776,
+      "record_lifetime_years": 14.5
+    },
+    {
+      "id": "E-0110",
+      "source_id": "P-032",
+      "target_id": "P-002",
+      "flow_type": "certificate_of_origin",
+      "volume_weight": 1.169,
+      "data_criticality": 0.799,
+      "record_lifetime_years": 15.5
+    },
+    {
+      "id": "E-0111",
+      "source_id": "P-033",
+      "target_id": "P-037",
+      "flow_type": "signed_bill_of_lading",
+      "volume_weight": 0.91,
+      "data_criticality": 0.771,
+      "record_lifetime_years": 20.5
+    },
+    {
+      "id": "E-0112",
+      "source_id": "P-033",
+      "target_id": "P-025",
+      "flow_type": "partner_api",
+      "volume_weight": 0.859,
+      "data_criticality": 0.756,
+      "record_lifetime_years": 17.0
+    },
+    {
+      "id": "E-0113",
+      "source_id": "P-033",
+      "target_id": "P-010",
+      "flow_type": "partner_api",
+      "volume_weight": 1.212,
+      "data_criticality": 0.796,
+      "record_lifetime_years": 10.1
+    },
+    {
+      "id": "E-0114",
+      "source_id": "P-034",
+      "target_id": "P-043",
+      "flow_type": "certificate_of_origin",
+      "volume_weight": 0.996,
+      "data_criticality": 0.721,
+      "record_lifetime_years": 16.3
+    },
+    {
+      "id": "E-0115",
+      "source_id": "P-034",
+      "target_id": "P-049",
+      "flow_type": "certificate_of_origin",
+      "volume_weight": 0.896,
+      "data_criticality": 0.665,
+      "record_lifetime_years": 22.2
+    },
+    {
+      "id": "E-0116",
+      "source_id": "P-034",
+      "target_id": "P-033",
+      "flow_type": "certificate_of_origin",
+      "volume_weight": 0.945,
+      "data_criticality": 0.709,
+      "record_lifetime_years": 19.2
+    },
+    {
+      "id": "E-0117",
+      "source_id": "P-035",
+      "target_id": "P-027",
+      "flow_type": "device_identity",
+      "volume_weight": 0.825,
+      "data_criticality": 0.794,
+      "record_lifetime_years": 10.3
+    },
+    {
+      "id": "E-0118",
+      "source_id": "P-035",
+      "target_id": "P-050",
+      "flow_type": "quality_record",
+      "volume_weight": 0.93,
+      "data_criticality": 0.772,
+      "record_lifetime_years": 22.3
+    },
+    {
+      "id": "E-0119",
+      "source_id": "P-035",
+      "target_id": "P-037",
+      "flow_type": "device_identity",
+      "volume_weight": 1.081,
+      "data_criticality": 0.768,
+      "record_lifetime_years": 19.9
+    },
+    {
+      "id": "E-0120",
+      "source_id": "P-036",
+      "target_id": "P-013",
+      "flow_type": "quality_record",
+      "volume_weight": 0.833,
+      "data_criticality": 0.745,
+      "record_lifetime_years": 25.1
+    },
+    {
+      "id": "E-0121",
+      "source_id": "P-036",
+      "target_id": "P-007",
+      "flow_type": "signed_bill_of_lading",
+      "volume_weight": 1.123,
+      "data_criticality": 0.767,
+      "record_lifetime_years": 20.5
+    },
+    {
+      "id": "E-0122",
+      "source_id": "P-036",
+      "target_id": "P-026",
+      "flow_type": "signed_bill_of_lading",
+      "volume_weight": 1.035,
+      "data_criticality": 0.807,
+      "record_lifetime_years": 20.5
+    },
+    {
+      "id": "E-0123",
+      "source_id": "P-036",
+      "target_id": "P-035",
+      "flow_type": "device_identity",
+      "volume_weight": 0.908,
+      "data_criticality": 0.821,
+      "record_lifetime_years": 8.8
+    },
+    {
+      "id": "E-0124",
+      "source_id": "P-037",
+      "target_id": "P-015",
+      "flow_type": "partner_api",
+      "volume_weight": 1.011,
+      "data_criticality": 0.818,
+      "record_lifetime_years": 10.5
+    },
+    {
+      "id": "E-0125",
+      "source_id": "P-037",
+      "target_id": "P-010",
+      "flow_type": "partner_api",
+      "volume_weight": 0.96,
+      "data_criticality": 0.846,
+      "record_lifetime_years": 18.3
+    },
+    {
+      "id": "E-0126",
+      "source_id": "P-037",
+      "target_id": "P-034",
+      "flow_type": "partner_api",
+      "volume_weight": 0.979,
+      "data_criticality": 0.832,
+      "record_lifetime_years": 8.7
+    },
+    {
+      "id": "E-0127",
+      "source_id": "P-037",
+      "target_id": "P-022",
+      "flow_type": "quality_record",
+      "volume_weight": 1.244,
+      "data_criticality": 0.931,
+      "record_lifetime_years": 18.1
+    },
+    {
+      "id": "E-0128",
+      "source_id": "P-038",
+      "target_id": "P-005",
+      "flow_type": "certificate_of_origin",
+      "volume_weight": 1.226,
+      "data_criticality": 0.823,
+      "record_lifetime_years": 16.8
+    },
+    {
+      "id": "E-0129",
+      "source_id": "P-038",
+      "target_id": "P-037",
+      "flow_type": "signed_bill_of_lading",
+      "volume_weight": 1.298,
+      "data_criticality": 0.735,
+      "record_lifetime_years": 22.9
+    },
+    {
+      "id": "E-0130",
+      "source_id": "P-038",
+      "target_id": "P-006",
+      "flow_type": "quality_record",
+      "volume_weight": 0.962,
+      "data_criticality": 0.846,
+      "record_lifetime_years": 21.0
+    },
+    {
+      "id": "E-0131",
+      "source_id": "P-038",
+      "target_id": "P-033",
+      "flow_type": "signed_bill_of_lading",
+      "volume_weight": 0.885,
+      "data_criticality": 0.85,
+      "record_lifetime_years": 27.1
+    },
+    {
+      "id": "E-0132",
+      "source_id": "P-039",
+      "target_id": "P-015",
+      "flow_type": "certificate_of_origin",
+      "volume_weight": 1.092,
+      "data_criticality": 0.679,
+      "record_lifetime_years": 13.6
+    },
+    {
+      "id": "E-0133",
+      "source_id": "P-039",
+      "target_id": "P-025",
+      "flow_type": "quality_record",
+      "volume_weight": 0.852,
+      "data_criticality": 0.749,
+      "record_lifetime_years": 17.9
+    },
+    {
+      "id": "E-0134",
+      "source_id": "P-039",
+      "target_id": "P-026",
+      "flow_type": "certificate_of_origin",
+      "volume_weight": 0.979,
+      "data_criticality": 0.705,
+      "record_lifetime_years": 16.3
+    },
+    {
+      "id": "E-0135",
+      "source_id": "P-039",
+      "target_id": "P-024",
+      "flow_type": "certificate_of_origin",
+      "volume_weight": 1.263,
+      "data_criticality": 0.755,
+      "record_lifetime_years": 16.9
+    },
+    {
+      "id": "E-0136",
+      "source_id": "P-040",
+      "target_id": "P-019",
+      "flow_type": "partner_api",
+      "volume_weight": 1.031,
+      "data_criticality": 0.717,
+      "record_lifetime_years": 14.8
+    },
+    {
+      "id": "E-0137",
+      "source_id": "P-040",
+      "target_id": "P-038",
+      "flow_type": "partner_api",
+      "volume_weight": 0.973,
+      "data_criticality": 0.692,
+      "record_lifetime_years": 11.8
+    },
+    {
+      "id": "E-0138",
+      "source_id": "P-040",
+      "target_id": "P-035",
+      "flow_type": "certificate_of_origin",
+      "volume_weight": 0.883,
+      "data_criticality": 0.723,
+      "record_lifetime_years": 11.3
+    },
+    {
+      "id": "E-0139",
+      "source_id": "P-041",
+      "target_id": "P-018",
+      "flow_type": "signed_bill_of_lading",
+      "volume_weight": 1.264,
+      "data_criticality": 0.775,
+      "record_lifetime_years": 21.2
+    },
+    {
+      "id": "E-0140",
+      "source_id": "P-041",
+      "target_id": "P-042",
+      "flow_type": "device_identity",
+      "volume_weight": 0.826,
+      "data_criticality": 0.814,
+      "record_lifetime_years": 18.7
+    },
+    {
+      "id": "E-0141",
+      "source_id": "P-041",
+      "target_id": "P-039",
+      "flow_type": "partner_api",
+      "volume_weight": 1.089,
+      "data_criticality": 0.708,
+      "record_lifetime_years": 19.1
+    },
+    {
+      "id": "E-0142",
+      "source_id": "P-041",
+      "target_id": "P-011",
+      "flow_type": "signed_bill_of_lading",
+      "volume_weight": 1.14,
+      "data_criticality": 0.771,
+      "record_lifetime_years": 8.6
+    },
+    {
+      "id": "E-0143",
+      "source_id": "P-042",
+      "target_id": "P-037",
+      "flow_type": "device_identity",
+      "volume_weight": 0.803,
+      "data_criticality": 0.859,
+      "record_lifetime_years": 23.6
+    },
+    {
+      "id": "E-0144",
+      "source_id": "P-042",
+      "target_id": "P-017",
+      "flow_type": "device_identity",
+      "volume_weight": 1.239,
+      "data_criticality": 0.804,
+      "record_lifetime_years": 22.0
+    },
+    {
+      "id": "E-0145",
+      "source_id": "P-042",
+      "target_id": "P-002",
+      "flow_type": "quality_record",
+      "volume_weight": 0.88,
+      "data_criticality": 0.857,
+      "record_lifetime_years": 21.2
+    },
+    {
+      "id": "E-0146",
+      "source_id": "P-043",
+      "target_id": "P-024",
+      "flow_type": "partner_api",
+      "volume_weight": 0.894,
+      "data_criticality": 0.808,
+      "record_lifetime_years": 18.3
+    },
+    {
+      "id": "E-0147",
+      "source_id": "P-043",
+      "target_id": "P-027",
+      "flow_type": "partner_api",
+      "volume_weight": 0.851,
+      "data_criticality": 0.835,
+      "record_lifetime_years": 12.5
+    },
+    {
+      "id": "E-0148",
+      "source_id": "P-043",
+      "target_id": "P-011",
+      "flow_type": "partner_api",
+      "volume_weight": 1.082,
+      "data_criticality": 0.856,
+      "record_lifetime_years": 13.8
+    },
+    {
+      "id": "E-0149",
+      "source_id": "P-043",
+      "target_id": "P-007",
+      "flow_type": "partner_api",
+      "volume_weight": 0.985,
+      "data_criticality": 0.786,
+      "record_lifetime_years": 13.1
+    },
+    {
+      "id": "E-0150",
+      "source_id": "P-044",
+      "target_id": "P-048",
+      "flow_type": "certificate_of_origin",
+      "volume_weight": 1.237,
+      "data_criticality": 0.724,
+      "record_lifetime_years": 12.3
+    },
+    {
+      "id": "E-0151",
+      "source_id": "P-044",
+      "target_id": "P-039",
+      "flow_type": "quality_record",
+      "volume_weight": 1.145,
+      "data_criticality": 0.74,
+      "record_lifetime_years": 22.0
+    },
+    {
+      "id": "E-0152",
+      "source_id": "P-044",
+      "target_id": "P-043",
+      "flow_type": "device_identity",
+      "volume_weight": 0.988,
+      "data_criticality": 0.794,
+      "record_lifetime_years": 17.4
+    },
+    {
+      "id": "E-0153",
+      "source_id": "P-044",
+      "target_id": "P-006",
+      "flow_type": "signed_bill_of_lading",
+      "volume_weight": 1.061,
+      "data_criticality": 0.746,
+      "record_lifetime_years": 14.5
+    },
+    {
+      "id": "E-0154",
+      "source_id": "P-045",
+      "target_id": "P-007",
+      "flow_type": "device_identity",
+      "volume_weight": 1.274,
+      "data_criticality": 0.789,
+      "record_lifetime_years": 9.5
+    },
+    {
+      "id": "E-0155",
+      "source_id": "P-045",
+      "target_id": "P-029",
+      "flow_type": "device_identity",
+      "volume_weight": 0.84,
+      "data_criticality": 0.82,
+      "record_lifetime_years": 23.6
+    },
+    {
+      "id": "E-0156",
+      "source_id": "P-045",
+      "target_id": "P-022",
+      "flow_type": "signed_bill_of_lading",
+      "volume_weight": 1.117,
+      "data_criticality": 0.792,
+      "record_lifetime_years": 21.9
+    },
+    {
+      "id": "E-0157",
+      "source_id": "P-046",
+      "target_id": "P-002",
+      "flow_type": "device_identity",
+      "volume_weight": 0.82,
+      "data_criticality": 0.785,
+      "record_lifetime_years": 21.5
+    },
+    {
+      "id": "E-0158",
+      "source_id": "P-046",
+      "target_id": "P-018",
+      "flow_type": "partner_api",
+      "volume_weight": 1.251,
+      "data_criticality": 0.711,
+      "record_lifetime_years": 11.6
+    },
+    {
+      "id": "E-0159",
+      "source_id": "P-046",
+      "target_id": "P-021",
+      "flow_type": "device_identity",
+      "volume_weight": 0.859,
+      "data_criticality": 0.713,
+      "record_lifetime_years": 20.0
+    },
+    {
+      "id": "E-0160",
+      "source_id": "P-047",
+      "target_id": "P-008",
+      "flow_type": "certificate_of_origin",
+      "volume_weight": 0.999,
+      "data_criticality": 0.843,
+      "record_lifetime_years": 23.5
+    },
+    {
+      "id": "E-0161",
+      "source_id": "P-047",
+      "target_id": "P-001",
+      "flow_type": "certificate_of_origin",
+      "volume_weight": 0.955,
+      "data_criticality": 0.806,
+      "record_lifetime_years": 29.5
+    },
+    {
+      "id": "E-0162",
+      "source_id": "P-047",
+      "target_id": "P-040",
+      "flow_type": "signed_bill_of_lading",
+      "volume_weight": 1.282,
+      "data_criticality": 0.793,
+      "record_lifetime_years": 19.3
+    },
+    {
+      "id": "E-0163",
+      "source_id": "P-047",
+      "target_id": "P-045",
+      "flow_type": "partner_api",
+      "volume_weight": 1.215,
+      "data_criticality": 0.92,
+      "record_lifetime_years": 16.5
+    },
+    {
+      "id": "E-0164",
+      "source_id": "P-048",
+      "target_id": "P-047",
+      "flow_type": "device_identity",
+      "volume_weight": 1.072,
+      "data_criticality": 0.836,
+      "record_lifetime_years": 24.5
+    },
+    {
+      "id": "E-0165",
+      "source_id": "P-048",
+      "target_id": "P-040",
+      "flow_type": "quality_record",
+      "volume_weight": 1.041,
+      "data_criticality": 0.782,
+      "record_lifetime_years": 26.5
+    },
+    {
+      "id": "E-0166",
+      "source_id": "P-048",
+      "target_id": "P-029",
+      "flow_type": "device_identity",
+      "volume_weight": 0.981,
+      "data_criticality": 0.774,
+      "record_lifetime_years": 22.6
+    },
+    {
+      "id": "E-0167",
+      "source_id": "P-048",
+      "target_id": "P-018",
+      "flow_type": "quality_record",
+      "volume_weight": 1.19,
+      "data_criticality": 0.781,
+      "record_lifetime_years": 18.9
+    },
+    {
+      "id": "E-0168",
+      "source_id": "P-049",
+      "target_id": "P-041",
+      "flow_type": "device_identity",
+      "volume_weight": 0.903,
+      "data_criticality": 0.854,
+      "record_lifetime_years": 11.9
+    },
+    {
+      "id": "E-0169",
+      "source_id": "P-049",
+      "target_id": "P-010",
+      "flow_type": "partner_api",
+      "volume_weight": 1.268,
+      "data_criticality": 0.854,
+      "record_lifetime_years": 14.2
+    },
+    {
+      "id": "E-0170",
+      "source_id": "P-049",
+      "target_id": "P-045",
+      "flow_type": "device_identity",
+      "volume_weight": 0.825,
+      "data_criticality": 0.752,
+      "record_lifetime_years": 12.8
+    },
+    {
+      "id": "E-0171",
+      "source_id": "P-050",
+      "target_id": "P-003",
+      "flow_type": "signed_bill_of_lading",
+      "volume_weight": 0.901,
+      "data_criticality": 0.817,
+      "record_lifetime_years": 24.4
+    },
+    {
+      "id": "E-0172",
+      "source_id": "P-050",
+      "target_id": "P-008",
+      "flow_type": "partner_api",
+      "volume_weight": 1.232,
+      "data_criticality": 0.834,
+      "record_lifetime_years": 15.4
+    },
+    {
+      "id": "E-0173",
+      "source_id": "P-050",
+      "target_id": "P-007",
+      "flow_type": "signed_bill_of_lading",
+      "volume_weight": 0.913,
+      "data_criticality": 0.773,
+      "record_lifetime_years": 16.4
+    },
+    {
+      "id": "E-0174",
+      "source_id": "P-050",
+      "target_id": "P-010",
+      "flow_type": "signed_bill_of_lading",
+      "volume_weight": 0.989,
+      "data_criticality": 0.813,
+      "record_lifetime_years": 29.2
+    }
+  ],
+  "evidence": [
+    {
+      "id": "EV-0001",
+      "partner_id": "P-002",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.boreal-avionics.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-10-07",
+      "observed_value": {
+        "target": "kem",
+        "signal": "classical",
+        "tls_version": "TLSv1.3",
+        "key_exchange": "ECDHE-RSA",
+        "hybrid_kex_negotiated": false,
+        "age_years": 0.15
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0002",
+      "partner_id": "P-002",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.boreal-avionics.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-10-07",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "cert_signature_algorithm": "ECDSA-SHA256",
+        "cert_key_type": "EC",
+        "age_years": 0.15
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0003",
+      "partner_id": "P-002",
+      "type": "contract",
+      "source": "procurement_contract_metadata",
+      "reliability": 0.55,
+      "observed_at": "2026-06-02",
+      "observed_value": {
+        "target": "sig",
+        "signal": "migrating",
+        "pqc_clause_present": true,
+        "retention_years": 22.3,
+        "referenced_standards": [
+          "FIPS 204",
+          "FIPS 205"
+        ],
+        "age_years": 0.5
+      },
+      "notes": "Contractual cryptography and record-retention metadata."
+    },
+    {
+      "id": "EV-0004",
+      "partner_id": "P-009",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.ironleaf-cold-chain-logistics.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-04-30",
+      "observed_value": {
+        "target": "kem",
+        "signal": "hybrid",
+        "tls_version": "TLSv1.3",
+        "key_exchange": "X25519MLKEM768",
+        "hybrid_kex_negotiated": true,
+        "age_years": 0.59
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0005",
+      "partner_id": "P-009",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.ironleaf-cold-chain-logistics.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-04-30",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "cert_signature_algorithm": "ECDSA-SHA256",
+        "cert_key_type": "EC",
+        "age_years": 0.59
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0006",
+      "partner_id": "P-009",
+      "type": "attestation",
+      "source": "partner_portal_self_attestation",
+      "reliability": 0.75,
+      "observed_at": "2025-09-04",
+      "observed_value": {
+        "target": "kem",
+        "signal": "pqc",
+        "claimed_standard": "FIPS 203 ML-KEM-768",
+        "signed_by_officer": true,
+        "age_years": 1.24
+      },
+      "notes": "Self-reported partner attestation submitted via portal."
+    },
+    {
+      "id": "EV-0007",
+      "partner_id": "P-009",
+      "type": "attestation",
+      "source": "partner_portal_self_attestation",
+      "reliability": 0.75,
+      "observed_at": "2025-09-04",
+      "observed_value": {
+        "target": "sig",
+        "signal": "migrating",
+        "claimed_standard": "Dual-sign RSA + FIPS 204 ML-DSA",
+        "signed_by_officer": true,
+        "age_years": 1.24
+      },
+      "notes": "Self-reported partner attestation submitted via portal."
+    },
+    {
+      "id": "EV-0008",
+      "partner_id": "P-009",
+      "type": "contract",
+      "source": "procurement_contract_metadata",
+      "reliability": 0.55,
+      "observed_at": "2024-12-05",
+      "observed_value": {
+        "target": "sig",
+        "signal": "migrating",
+        "pqc_clause_present": true,
+        "retention_years": 22.5,
+        "referenced_standards": [
+          "FIPS 204",
+          "FIPS 205"
+        ],
+        "age_years": 1.99
+      },
+      "notes": "Contractual cryptography and record-retention metadata."
+    },
+    {
+      "id": "EV-0009",
+      "partner_id": "P-010",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.juniper-clinical-data.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-08-24",
+      "observed_value": {
+        "target": "kem",
+        "signal": "classical",
+        "tls_version": "TLSv1.3",
+        "key_exchange": "ECDHE-RSA",
+        "hybrid_kex_negotiated": false,
+        "age_years": 0.27
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0010",
+      "partner_id": "P-010",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.juniper-clinical-data.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-08-24",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "cert_signature_algorithm": "RSA-2048-SHA256",
+        "cert_key_type": "RSA",
+        "age_years": 0.27
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0011",
+      "partner_id": "P-010",
+      "type": "contract",
+      "source": "procurement_contract_metadata",
+      "reliability": 0.55,
+      "observed_at": "2026-02-12",
+      "observed_value": {
+        "target": "sig",
+        "signal": "migrating",
+        "pqc_clause_present": true,
+        "retention_years": 27.0,
+        "referenced_standards": [
+          "FIPS 204",
+          "FIPS 205"
+        ],
+        "age_years": 0.8
+      },
+      "notes": "Contractual cryptography and record-retention metadata."
+    },
+    {
+      "id": "EV-0012",
+      "partner_id": "P-011",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.kestrel-avionics.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-11-02",
+      "observed_value": {
+        "target": "kem",
+        "signal": "hybrid",
+        "tls_version": "TLSv1.3",
+        "key_exchange": "X25519MLKEM768",
+        "hybrid_kex_negotiated": true,
+        "age_years": 0.08
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0013",
+      "partner_id": "P-011",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.kestrel-avionics.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-11-02",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "cert_signature_algorithm": "RSA-2048-SHA256",
+        "cert_key_type": "RSA",
+        "age_years": 0.08
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0014",
+      "partner_id": "P-011",
+      "type": "contract",
+      "source": "procurement_contract_metadata",
+      "reliability": 0.55,
+      "observed_at": "2025-03-28",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "pqc_clause_present": false,
+        "retention_years": 19.7,
+        "referenced_standards": [
+          "RSA-2048",
+          "SHA-256"
+        ],
+        "age_years": 1.68
+      },
+      "notes": "Contractual cryptography and record-retention metadata."
+    },
+    {
+      "id": "EV-0015",
+      "partner_id": "P-013",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.meridian-cold-chain-logistics.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-09-19",
+      "observed_value": {
+        "target": "kem",
+        "signal": "classical",
+        "tls_version": "TLSv1.3",
+        "key_exchange": "X25519",
+        "hybrid_kex_negotiated": false,
+        "age_years": 0.2
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0016",
+      "partner_id": "P-013",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.meridian-cold-chain-logistics.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-09-19",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "cert_signature_algorithm": "ECDSA-SHA256",
+        "cert_key_type": "EC",
+        "age_years": 0.2
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0017",
+      "partner_id": "P-013",
+      "type": "attestation",
+      "source": "partner_portal_self_attestation",
+      "reliability": 0.75,
+      "observed_at": "2026-03-02",
+      "observed_value": {
+        "target": "kem",
+        "signal": "migrating",
+        "claimed_standard": "Hybrid X25519+ML-KEM-768 pilot",
+        "signed_by_officer": true,
+        "age_years": 0.75
+      },
+      "notes": "Self-reported partner attestation submitted via portal."
+    },
+    {
+      "id": "EV-0018",
+      "partner_id": "P-013",
+      "type": "attestation",
+      "source": "partner_portal_self_attestation",
+      "reliability": 0.75,
+      "observed_at": "2026-03-02",
+      "observed_value": {
+        "target": "sig",
+        "signal": "migrating",
+        "claimed_standard": "Dual-sign RSA + FIPS 204 ML-DSA",
+        "signed_by_officer": true,
+        "age_years": 0.75
+      },
+      "notes": "Self-reported partner attestation submitted via portal."
+    },
+    {
+      "id": "EV-0019",
+      "partner_id": "P-013",
+      "type": "questionnaire",
+      "source": "annual_vendor_security_questionnaire",
+      "reliability": 0.65,
+      "observed_at": "2025-02-05",
+      "observed_value": {
+        "target": "kem",
+        "signal": "classical",
+        "crypto_inventory_complete": true,
+        "hsm_firmware_pqc_capable": false,
+        "age_years": 1.82
+      },
+      "notes": "Vendor security questionnaire response; may lag recent changes or contradict attestation."
+    },
+    {
+      "id": "EV-0020",
+      "partner_id": "P-013",
+      "type": "questionnaire",
+      "source": "annual_vendor_security_questionnaire",
+      "reliability": 0.65,
+      "observed_at": "2025-02-05",
+      "observed_value": {
+        "target": "sig",
+        "signal": "pqc",
+        "crypto_inventory_complete": true,
+        "hsm_firmware_pqc_capable": true,
+        "age_years": 1.82
+      },
+      "notes": "Vendor security questionnaire response; may lag recent changes or contradict attestation."
+    },
+    {
+      "id": "EV-0021",
+      "partner_id": "P-013",
+      "type": "contract",
+      "source": "procurement_contract_metadata",
+      "reliability": 0.55,
+      "observed_at": "2026-03-24",
+      "observed_value": {
+        "target": "sig",
+        "signal": "migrating",
+        "pqc_clause_present": true,
+        "retention_years": 17.8,
+        "referenced_standards": [
+          "FIPS 204",
+          "FIPS 205"
+        ],
+        "age_years": 0.69
+      },
+      "notes": "Contractual cryptography and record-retention metadata."
+    },
+    {
+      "id": "EV-0022",
+      "partner_id": "P-014",
+      "type": "attestation",
+      "source": "partner_portal_self_attestation",
+      "reliability": 0.75,
+      "observed_at": "2026-03-24",
+      "observed_value": {
+        "target": "kem",
+        "signal": "classical",
+        "claimed_standard": "RSA-2048 / ECDHE",
+        "signed_by_officer": true,
+        "age_years": 0.69
+      },
+      "notes": "Self-reported partner attestation submitted via portal."
+    },
+    {
+      "id": "EV-0023",
+      "partner_id": "P-014",
+      "type": "attestation",
+      "source": "partner_portal_self_attestation",
+      "reliability": 0.75,
+      "observed_at": "2026-03-24",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "claimed_standard": "RSA-2048 / ECDSA P-256",
+        "signed_by_officer": true,
+        "age_years": 0.69
+      },
+      "notes": "Self-reported partner attestation submitted via portal."
+    },
+    {
+      "id": "EV-0024",
+      "partner_id": "P-014",
+      "type": "questionnaire",
+      "source": "annual_vendor_security_questionnaire",
+      "reliability": 0.65,
+      "observed_at": "2024-11-13",
+      "observed_value": {
+        "target": "kem",
+        "signal": "migrating",
+        "crypto_inventory_complete": false,
+        "hsm_firmware_pqc_capable": true,
+        "age_years": 2.05
+      },
+      "notes": "Vendor security questionnaire response; may lag recent changes or contradict attestation."
+    },
+    {
+      "id": "EV-0025",
+      "partner_id": "P-014",
+      "type": "questionnaire",
+      "source": "annual_vendor_security_questionnaire",
+      "reliability": 0.65,
+      "observed_at": "2024-11-13",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "crypto_inventory_complete": false,
+        "hsm_firmware_pqc_capable": false,
+        "age_years": 2.05
+      },
+      "notes": "Vendor security questionnaire response; may lag recent changes or contradict attestation."
+    },
+    {
+      "id": "EV-0026",
+      "partner_id": "P-014",
+      "type": "contract",
+      "source": "procurement_contract_metadata",
+      "reliability": 0.55,
+      "observed_at": "2024-04-15",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "pqc_clause_present": false,
+        "retention_years": 10.2,
+        "referenced_standards": [
+          "RSA-2048",
+          "SHA-256"
+        ],
+        "age_years": 2.63
+      },
+      "notes": "Contractual cryptography and record-retention metadata."
+    },
+    {
+      "id": "EV-0027",
+      "partner_id": "P-019",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.solstice-flight-dynamics.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-07-26",
+      "observed_value": {
+        "target": "kem",
+        "signal": "hybrid",
+        "tls_version": "TLSv1.3",
+        "key_exchange": "X25519MLKEM768",
+        "hybrid_kex_negotiated": true,
+        "age_years": 0.35
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0028",
+      "partner_id": "P-019",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.solstice-flight-dynamics.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-07-26",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "cert_signature_algorithm": "RSA-2048-SHA256",
+        "cert_key_type": "RSA",
+        "age_years": 0.35
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0029",
+      "partner_id": "P-019",
+      "type": "attestation",
+      "source": "partner_portal_self_attestation",
+      "reliability": 0.75,
+      "observed_at": "2025-09-19",
+      "observed_value": {
+        "target": "kem",
+        "signal": "classical",
+        "claimed_standard": "RSA-2048 / ECDHE",
+        "signed_by_officer": true,
+        "age_years": 1.2
+      },
+      "notes": "Self-reported partner attestation submitted via portal."
+    },
+    {
+      "id": "EV-0030",
+      "partner_id": "P-019",
+      "type": "attestation",
+      "source": "partner_portal_self_attestation",
+      "reliability": 0.75,
+      "observed_at": "2025-09-19",
+      "observed_value": {
+        "target": "sig",
+        "signal": "migrating",
+        "claimed_standard": "Dual-sign RSA + FIPS 204 ML-DSA",
+        "signed_by_officer": true,
+        "age_years": 1.2
+      },
+      "notes": "Self-reported partner attestation submitted via portal."
+    },
+    {
+      "id": "EV-0031",
+      "partner_id": "P-019",
+      "type": "questionnaire",
+      "source": "annual_vendor_security_questionnaire",
+      "reliability": 0.65,
+      "observed_at": "2026-02-27",
+      "observed_value": {
+        "target": "kem",
+        "signal": "classical",
+        "crypto_inventory_complete": false,
+        "hsm_firmware_pqc_capable": false,
+        "age_years": 0.76
+      },
+      "notes": "Vendor security questionnaire response; may lag recent changes or contradict attestation."
+    },
+    {
+      "id": "EV-0032",
+      "partner_id": "P-019",
+      "type": "questionnaire",
+      "source": "annual_vendor_security_questionnaire",
+      "reliability": 0.65,
+      "observed_at": "2026-02-27",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "crypto_inventory_complete": false,
+        "hsm_firmware_pqc_capable": false,
+        "age_years": 0.76
+      },
+      "notes": "Vendor security questionnaire response; may lag recent changes or contradict attestation."
+    },
+    {
+      "id": "EV-0033",
+      "partner_id": "P-019",
+      "type": "contract",
+      "source": "procurement_contract_metadata",
+      "reliability": 0.55,
+      "observed_at": "2025-01-06",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "pqc_clause_present": false,
+        "retention_years": 25.7,
+        "referenced_standards": [
+          "RSA-2048",
+          "SHA-256"
+        ],
+        "age_years": 1.9
+      },
+      "notes": "Contractual cryptography and record-retention metadata."
+    },
+    {
+      "id": "EV-0034",
+      "partner_id": "P-021",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.umbra-freight-network.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-09-01",
+      "observed_value": {
+        "target": "kem",
+        "signal": "hybrid",
+        "tls_version": "TLSv1.3",
+        "key_exchange": "X25519MLKEM768",
+        "hybrid_kex_negotiated": true,
+        "age_years": 0.25
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0035",
+      "partner_id": "P-021",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.umbra-freight-network.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-09-01",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "cert_signature_algorithm": "ECDSA-SHA256",
+        "cert_key_type": "EC",
+        "age_years": 0.25
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0036",
+      "partner_id": "P-021",
+      "type": "attestation",
+      "source": "partner_portal_self_attestation",
+      "reliability": 0.75,
+      "observed_at": "2025-09-08",
+      "observed_value": {
+        "target": "kem",
+        "signal": "migrating",
+        "claimed_standard": "Hybrid X25519+ML-KEM-768 pilot",
+        "signed_by_officer": true,
+        "age_years": 1.23
+      },
+      "notes": "Self-reported partner attestation submitted via portal."
+    },
+    {
+      "id": "EV-0037",
+      "partner_id": "P-021",
+      "type": "attestation",
+      "source": "partner_portal_self_attestation",
+      "reliability": 0.75,
+      "observed_at": "2025-09-08",
+      "observed_value": {
+        "target": "sig",
+        "signal": "migrating",
+        "claimed_standard": "Dual-sign RSA + FIPS 204 ML-DSA",
+        "signed_by_officer": true,
+        "age_years": 1.23
+      },
+      "notes": "Self-reported partner attestation submitted via portal."
+    },
+    {
+      "id": "EV-0038",
+      "partner_id": "P-021",
+      "type": "questionnaire",
+      "source": "annual_vendor_security_questionnaire",
+      "reliability": 0.65,
+      "observed_at": "2025-02-08",
+      "observed_value": {
+        "target": "kem",
+        "signal": "classical",
+        "crypto_inventory_complete": true,
+        "hsm_firmware_pqc_capable": false,
+        "age_years": 1.81
+      },
+      "notes": "Vendor security questionnaire response; may lag recent changes or contradict attestation."
+    },
+    {
+      "id": "EV-0039",
+      "partner_id": "P-021",
+      "type": "questionnaire",
+      "source": "annual_vendor_security_questionnaire",
+      "reliability": 0.65,
+      "observed_at": "2025-02-08",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "crypto_inventory_complete": true,
+        "hsm_firmware_pqc_capable": false,
+        "age_years": 1.81
+      },
+      "notes": "Vendor security questionnaire response; may lag recent changes or contradict attestation."
+    },
+    {
+      "id": "EV-0040",
+      "partner_id": "P-023",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.westbridge-care-systems.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-06-12",
+      "observed_value": {
+        "target": "kem",
+        "signal": "hybrid",
+        "tls_version": "TLSv1.3",
+        "key_exchange": "X25519MLKEM768",
+        "hybrid_kex_negotiated": true,
+        "age_years": 0.47
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0041",
+      "partner_id": "P-023",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.westbridge-care-systems.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-06-12",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "cert_signature_algorithm": "ECDSA-SHA256",
+        "cert_key_type": "EC",
+        "age_years": 0.47
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0042",
+      "partner_id": "P-023",
+      "type": "attestation",
+      "source": "partner_portal_self_attestation",
+      "reliability": 0.75,
+      "observed_at": "2026-01-14",
+      "observed_value": {
+        "target": "kem",
+        "signal": "pqc",
+        "claimed_standard": "FIPS 203 ML-KEM-768",
+        "signed_by_officer": true,
+        "age_years": 0.88
+      },
+      "notes": "Self-reported partner attestation submitted via portal."
+    },
+    {
+      "id": "EV-0043",
+      "partner_id": "P-023",
+      "type": "attestation",
+      "source": "partner_portal_self_attestation",
+      "reliability": 0.75,
+      "observed_at": "2026-01-14",
+      "observed_value": {
+        "target": "sig",
+        "signal": "pqc",
+        "claimed_standard": "FIPS 204 ML-DSA / FIPS 205 SLH-DSA",
+        "signed_by_officer": true,
+        "age_years": 0.88
+      },
+      "notes": "Self-reported partner attestation submitted via portal."
+    },
+    {
+      "id": "EV-0044",
+      "partner_id": "P-023",
+      "type": "questionnaire",
+      "source": "annual_vendor_security_questionnaire",
+      "reliability": 0.65,
+      "observed_at": "2025-02-12",
+      "observed_value": {
+        "target": "kem",
+        "signal": "classical",
+        "crypto_inventory_complete": true,
+        "hsm_firmware_pqc_capable": false,
+        "age_years": 1.8
+      },
+      "notes": "Vendor security questionnaire response; may lag recent changes or contradict attestation."
+    },
+    {
+      "id": "EV-0045",
+      "partner_id": "P-023",
+      "type": "questionnaire",
+      "source": "annual_vendor_security_questionnaire",
+      "reliability": 0.65,
+      "observed_at": "2025-02-12",
+      "observed_value": {
+        "target": "sig",
+        "signal": "migrating",
+        "crypto_inventory_complete": true,
+        "hsm_firmware_pqc_capable": true,
+        "age_years": 1.8
+      },
+      "notes": "Vendor security questionnaire response; may lag recent changes or contradict attestation."
+    },
+    {
+      "id": "EV-0046",
+      "partner_id": "P-025",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.yarrow-lims-software.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-05-25",
+      "observed_value": {
+        "target": "kem",
+        "signal": "classical",
+        "tls_version": "TLSv1.3",
+        "key_exchange": "ECDHE-RSA",
+        "hybrid_kex_negotiated": false,
+        "age_years": 0.52
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0047",
+      "partner_id": "P-025",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.yarrow-lims-software.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-05-25",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "cert_signature_algorithm": "RSA-2048-SHA256",
+        "cert_key_type": "RSA",
+        "age_years": 0.52
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0048",
+      "partner_id": "P-025",
+      "type": "attestation",
+      "source": "partner_portal_self_attestation",
+      "reliability": 0.75,
+      "observed_at": "2026-04-15",
+      "observed_value": {
+        "target": "kem",
+        "signal": "pqc",
+        "claimed_standard": "FIPS 203 ML-KEM-768",
+        "signed_by_officer": true,
+        "age_years": 0.63
+      },
+      "notes": "Self-reported partner attestation submitted via portal."
+    },
+    {
+      "id": "EV-0049",
+      "partner_id": "P-025",
+      "type": "attestation",
+      "source": "partner_portal_self_attestation",
+      "reliability": 0.75,
+      "observed_at": "2026-04-15",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "claimed_standard": "RSA-2048 / ECDSA P-256",
+        "signed_by_officer": true,
+        "age_years": 0.63
+      },
+      "notes": "Self-reported partner attestation submitted via portal."
+    },
+    {
+      "id": "EV-0050",
+      "partner_id": "P-025",
+      "type": "questionnaire",
+      "source": "annual_vendor_security_questionnaire",
+      "reliability": 0.65,
+      "observed_at": "2026-08-10",
+      "observed_value": {
+        "target": "kem",
+        "signal": "pqc",
+        "crypto_inventory_complete": false,
+        "hsm_firmware_pqc_capable": true,
+        "age_years": 0.31
+      },
+      "notes": "Vendor security questionnaire response; may lag recent changes or contradict attestation."
+    },
+    {
+      "id": "EV-0051",
+      "partner_id": "P-025",
+      "type": "questionnaire",
+      "source": "annual_vendor_security_questionnaire",
+      "reliability": 0.65,
+      "observed_at": "2026-08-10",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "crypto_inventory_complete": false,
+        "hsm_firmware_pqc_capable": false,
+        "age_years": 0.31
+      },
+      "notes": "Vendor security questionnaire response; may lag recent changes or contradict attestation."
+    },
+    {
+      "id": "EV-0052",
+      "partner_id": "P-025",
+      "type": "contract",
+      "source": "procurement_contract_metadata",
+      "reliability": 0.55,
+      "observed_at": "2026-03-13",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "pqc_clause_present": false,
+        "retention_years": 20.8,
+        "referenced_standards": [
+          "RSA-2048",
+          "SHA-256"
+        ],
+        "age_years": 0.72
+      },
+      "notes": "Contractual cryptography and record-retention metadata."
+    },
+    {
+      "id": "EV-0053",
+      "partner_id": "P-029",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.cinder-care-systems.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-09-01",
+      "observed_value": {
+        "target": "kem",
+        "signal": "classical",
+        "tls_version": "TLSv1.3",
+        "key_exchange": "X25519",
+        "hybrid_kex_negotiated": false,
+        "age_years": 0.25
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0054",
+      "partner_id": "P-029",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.cinder-care-systems.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-09-01",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "cert_signature_algorithm": "ECDSA-SHA256",
+        "cert_key_type": "EC",
+        "age_years": 0.25
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0055",
+      "partner_id": "P-029",
+      "type": "attestation",
+      "source": "partner_portal_self_attestation",
+      "reliability": 0.75,
+      "observed_at": "2026-08-21",
+      "observed_value": {
+        "target": "kem",
+        "signal": "migrating",
+        "claimed_standard": "Hybrid X25519+ML-KEM-768 pilot",
+        "signed_by_officer": true,
+        "age_years": 0.28
+      },
+      "notes": "Self-reported partner attestation submitted via portal."
+    },
+    {
+      "id": "EV-0056",
+      "partner_id": "P-029",
+      "type": "attestation",
+      "source": "partner_portal_self_attestation",
+      "reliability": 0.75,
+      "observed_at": "2026-08-21",
+      "observed_value": {
+        "target": "sig",
+        "signal": "pqc",
+        "claimed_standard": "FIPS 204 ML-DSA / FIPS 205 SLH-DSA",
+        "signed_by_officer": true,
+        "age_years": 0.28
+      },
+      "notes": "Self-reported partner attestation submitted via portal."
+    },
+    {
+      "id": "EV-0057",
+      "partner_id": "P-029",
+      "type": "questionnaire",
+      "source": "annual_vendor_security_questionnaire",
+      "reliability": 0.65,
+      "observed_at": "2025-01-10",
+      "observed_value": {
+        "target": "kem",
+        "signal": "classical",
+        "crypto_inventory_complete": true,
+        "hsm_firmware_pqc_capable": false,
+        "age_years": 1.89
+      },
+      "notes": "Vendor security questionnaire response; may lag recent changes or contradict attestation."
+    },
+    {
+      "id": "EV-0058",
+      "partner_id": "P-029",
+      "type": "questionnaire",
+      "source": "annual_vendor_security_questionnaire",
+      "reliability": 0.65,
+      "observed_at": "2025-01-10",
+      "observed_value": {
+        "target": "sig",
+        "signal": "pqc",
+        "crypto_inventory_complete": true,
+        "hsm_firmware_pqc_capable": true,
+        "age_years": 1.89
+      },
+      "notes": "Vendor security questionnaire response; may lag recent changes or contradict attestation."
+    },
+    {
+      "id": "EV-0059",
+      "partner_id": "P-030",
+      "type": "attestation",
+      "source": "partner_portal_self_attestation",
+      "reliability": 0.75,
+      "observed_at": "2026-09-04",
+      "observed_value": {
+        "target": "kem",
+        "signal": "migrating",
+        "claimed_standard": "Hybrid X25519+ML-KEM-768 pilot",
+        "signed_by_officer": true,
+        "age_years": 0.24
+      },
+      "notes": "Self-reported partner attestation submitted via portal."
+    },
+    {
+      "id": "EV-0060",
+      "partner_id": "P-030",
+      "type": "attestation",
+      "source": "partner_portal_self_attestation",
+      "reliability": 0.75,
+      "observed_at": "2026-09-04",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "claimed_standard": "RSA-2048 / ECDSA P-256",
+        "signed_by_officer": true,
+        "age_years": 0.24
+      },
+      "notes": "Self-reported partner attestation submitted via portal."
+    },
+    {
+      "id": "EV-0061",
+      "partner_id": "P-030",
+      "type": "questionnaire",
+      "source": "annual_vendor_security_questionnaire",
+      "reliability": 0.65,
+      "observed_at": "2024-12-23",
+      "observed_value": {
+        "target": "kem",
+        "signal": "migrating",
+        "crypto_inventory_complete": true,
+        "hsm_firmware_pqc_capable": true,
+        "age_years": 1.94
+      },
+      "notes": "Vendor security questionnaire response; may lag recent changes or contradict attestation."
+    },
+    {
+      "id": "EV-0062",
+      "partner_id": "P-030",
+      "type": "questionnaire",
+      "source": "annual_vendor_security_questionnaire",
+      "reliability": 0.65,
+      "observed_at": "2024-12-23",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "crypto_inventory_complete": true,
+        "hsm_firmware_pqc_capable": false,
+        "age_years": 1.94
+      },
+      "notes": "Vendor security questionnaire response; may lag recent changes or contradict attestation."
+    },
+    {
+      "id": "EV-0063",
+      "partner_id": "P-033",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.glacier-therapeutics.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-07-23",
+      "observed_value": {
+        "target": "kem",
+        "signal": "classical",
+        "tls_version": "TLSv1.3",
+        "key_exchange": "ECDHE-RSA",
+        "hybrid_kex_negotiated": false,
+        "age_years": 0.36
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0064",
+      "partner_id": "P-033",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.glacier-therapeutics.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-07-23",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "cert_signature_algorithm": "RSA-2048-SHA256",
+        "cert_key_type": "RSA",
+        "age_years": 0.36
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0065",
+      "partner_id": "P-033",
+      "type": "attestation",
+      "source": "partner_portal_self_attestation",
+      "reliability": 0.75,
+      "observed_at": "2025-10-18",
+      "observed_value": {
+        "target": "kem",
+        "signal": "classical",
+        "claimed_standard": "RSA-2048 / ECDHE",
+        "signed_by_officer": true,
+        "age_years": 1.12
+      },
+      "notes": "Self-reported partner attestation submitted via portal."
+    },
+    {
+      "id": "EV-0066",
+      "partner_id": "P-033",
+      "type": "attestation",
+      "source": "partner_portal_self_attestation",
+      "reliability": 0.75,
+      "observed_at": "2025-10-18",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "claimed_standard": "RSA-2048 / ECDSA P-256",
+        "signed_by_officer": true,
+        "age_years": 1.12
+      },
+      "notes": "Self-reported partner attestation submitted via portal."
+    },
+    {
+      "id": "EV-0067",
+      "partner_id": "P-033",
+      "type": "questionnaire",
+      "source": "annual_vendor_security_questionnaire",
+      "reliability": 0.65,
+      "observed_at": "2024-10-18",
+      "observed_value": {
+        "target": "kem",
+        "signal": "classical",
+        "crypto_inventory_complete": false,
+        "hsm_firmware_pqc_capable": false,
+        "age_years": 2.12
+      },
+      "notes": "Vendor security questionnaire response; may lag recent changes or contradict attestation."
+    },
+    {
+      "id": "EV-0068",
+      "partner_id": "P-033",
+      "type": "questionnaire",
+      "source": "annual_vendor_security_questionnaire",
+      "reliability": 0.65,
+      "observed_at": "2024-10-18",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "crypto_inventory_complete": false,
+        "hsm_firmware_pqc_capable": false,
+        "age_years": 2.12
+      },
+      "notes": "Vendor security questionnaire response; may lag recent changes or contradict attestation."
+    },
+    {
+      "id": "EV-0069",
+      "partner_id": "P-033",
+      "type": "contract",
+      "source": "procurement_contract_metadata",
+      "reliability": 0.55,
+      "observed_at": "2023-12-17",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "pqc_clause_present": false,
+        "retention_years": 17.2,
+        "referenced_standards": [
+          "RSA-2048",
+          "SHA-256"
+        ],
+        "age_years": 2.96
+      },
+      "notes": "Contractual cryptography and record-retention metadata."
+    },
+    {
+      "id": "EV-0070",
+      "partner_id": "P-036",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.krypton-tooling-group.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-09-04",
+      "observed_value": {
+        "target": "kem",
+        "signal": "hybrid",
+        "tls_version": "TLSv1.3",
+        "key_exchange": "X25519MLKEM768",
+        "hybrid_kex_negotiated": true,
+        "age_years": 0.24
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0071",
+      "partner_id": "P-036",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.krypton-tooling-group.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-09-04",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "cert_signature_algorithm": "ECDSA-SHA256",
+        "cert_key_type": "EC",
+        "age_years": 0.24
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0072",
+      "partner_id": "P-036",
+      "type": "questionnaire",
+      "source": "annual_vendor_security_questionnaire",
+      "reliability": 0.65,
+      "observed_at": "2026-02-08",
+      "observed_value": {
+        "target": "kem",
+        "signal": "pqc",
+        "crypto_inventory_complete": true,
+        "hsm_firmware_pqc_capable": true,
+        "age_years": 0.81
+      },
+      "notes": "Vendor security questionnaire response; may lag recent changes or contradict attestation."
+    },
+    {
+      "id": "EV-0073",
+      "partner_id": "P-036",
+      "type": "questionnaire",
+      "source": "annual_vendor_security_questionnaire",
+      "reliability": 0.65,
+      "observed_at": "2026-02-08",
+      "observed_value": {
+        "target": "sig",
+        "signal": "pqc",
+        "crypto_inventory_complete": true,
+        "hsm_firmware_pqc_capable": true,
+        "age_years": 0.81
+      },
+      "notes": "Vendor security questionnaire response; may lag recent changes or contradict attestation."
+    },
+    {
+      "id": "EV-0074",
+      "partner_id": "P-038",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.monarch-pharma-intermediates.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-11-13",
+      "observed_value": {
+        "target": "kem",
+        "signal": "hybrid",
+        "tls_version": "TLSv1.3",
+        "key_exchange": "X25519MLKEM768",
+        "hybrid_kex_negotiated": true,
+        "age_years": 0.05
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0075",
+      "partner_id": "P-038",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.monarch-pharma-intermediates.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-11-13",
+      "observed_value": {
+        "target": "sig",
+        "signal": "pqc",
+        "cert_signature_algorithm": "ML-DSA-65",
+        "cert_key_type": "ML-DSA",
+        "age_years": 0.05
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0076",
+      "partner_id": "P-038",
+      "type": "questionnaire",
+      "source": "annual_vendor_security_questionnaire",
+      "reliability": 0.65,
+      "observed_at": "2024-11-02",
+      "observed_value": {
+        "target": "kem",
+        "signal": "migrating",
+        "crypto_inventory_complete": true,
+        "hsm_firmware_pqc_capable": true,
+        "age_years": 2.08
+      },
+      "notes": "Vendor security questionnaire response; may lag recent changes or contradict attestation."
+    },
+    {
+      "id": "EV-0077",
+      "partner_id": "P-038",
+      "type": "questionnaire",
+      "source": "annual_vendor_security_questionnaire",
+      "reliability": 0.65,
+      "observed_at": "2024-11-02",
+      "observed_value": {
+        "target": "sig",
+        "signal": "migrating",
+        "crypto_inventory_complete": true,
+        "hsm_firmware_pqc_capable": true,
+        "age_years": 2.08
+      },
+      "notes": "Vendor security questionnaire response; may lag recent changes or contradict attestation."
+    },
+    {
+      "id": "EV-0078",
+      "partner_id": "P-038",
+      "type": "contract",
+      "source": "procurement_contract_metadata",
+      "reliability": 0.55,
+      "observed_at": "2024-04-15",
+      "observed_value": {
+        "target": "sig",
+        "signal": "pqc",
+        "pqc_clause_present": true,
+        "retention_years": 25.6,
+        "referenced_standards": [
+          "FIPS 204",
+          "FIPS 205"
+        ],
+        "age_years": 2.63
+      },
+      "notes": "Contractual cryptography and record-retention metadata."
+    },
+    {
+      "id": "EV-0079",
+      "partner_id": "P-039",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.northstar-assemblies.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-11-16",
+      "observed_value": {
+        "target": "kem",
+        "signal": "classical",
+        "tls_version": "TLSv1.3",
+        "key_exchange": "ECDHE-RSA",
+        "hybrid_kex_negotiated": false,
+        "age_years": 0.04
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0080",
+      "partner_id": "P-039",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.northstar-assemblies.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-11-16",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "cert_signature_algorithm": "RSA-2048-SHA256",
+        "cert_key_type": "RSA",
+        "age_years": 0.04
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0081",
+      "partner_id": "P-039",
+      "type": "questionnaire",
+      "source": "annual_vendor_security_questionnaire",
+      "reliability": 0.65,
+      "observed_at": "2025-09-12",
+      "observed_value": {
+        "target": "kem",
+        "signal": "migrating",
+        "crypto_inventory_complete": false,
+        "hsm_firmware_pqc_capable": true,
+        "age_years": 1.22
+      },
+      "notes": "Vendor security questionnaire response; may lag recent changes or contradict attestation."
+    },
+    {
+      "id": "EV-0082",
+      "partner_id": "P-039",
+      "type": "questionnaire",
+      "source": "annual_vendor_security_questionnaire",
+      "reliability": 0.65,
+      "observed_at": "2025-09-12",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "crypto_inventory_complete": false,
+        "hsm_firmware_pqc_capable": false,
+        "age_years": 1.22
+      },
+      "notes": "Vendor security questionnaire response; may lag recent changes or contradict attestation."
+    },
+    {
+      "id": "EV-0083",
+      "partner_id": "P-039",
+      "type": "contract",
+      "source": "procurement_contract_metadata",
+      "reliability": 0.55,
+      "observed_at": "2024-12-05",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "pqc_clause_present": false,
+        "retention_years": 10.0,
+        "referenced_standards": [
+          "RSA-2048",
+          "SHA-256"
+        ],
+        "age_years": 1.99
+      },
+      "notes": "Contractual cryptography and record-retention metadata."
+    },
+    {
+      "id": "EV-0084",
+      "partner_id": "P-042",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.quartz-propulsion-works.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-05-14",
+      "observed_value": {
+        "target": "kem",
+        "signal": "hybrid",
+        "tls_version": "TLSv1.3",
+        "key_exchange": "X25519MLKEM768",
+        "hybrid_kex_negotiated": true,
+        "age_years": 0.55
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0085",
+      "partner_id": "P-042",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.quartz-propulsion-works.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-05-14",
+      "observed_value": {
+        "target": "sig",
+        "signal": "pqc",
+        "cert_signature_algorithm": "ML-DSA-65",
+        "cert_key_type": "ML-DSA",
+        "age_years": 0.55
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0086",
+      "partner_id": "P-042",
+      "type": "attestation",
+      "source": "partner_portal_self_attestation",
+      "reliability": 0.75,
+      "observed_at": "2026-09-12",
+      "observed_value": {
+        "target": "kem",
+        "signal": "migrating",
+        "claimed_standard": "Hybrid X25519+ML-KEM-768 pilot",
+        "signed_by_officer": true,
+        "age_years": 0.22
+      },
+      "notes": "Self-reported partner attestation submitted via portal."
+    },
+    {
+      "id": "EV-0087",
+      "partner_id": "P-042",
+      "type": "attestation",
+      "source": "partner_portal_self_attestation",
+      "reliability": 0.75,
+      "observed_at": "2026-09-12",
+      "observed_value": {
+        "target": "sig",
+        "signal": "pqc",
+        "claimed_standard": "FIPS 204 ML-DSA / FIPS 205 SLH-DSA",
+        "signed_by_officer": true,
+        "age_years": 0.22
+      },
+      "notes": "Self-reported partner attestation submitted via portal."
+    }
+  ]
+}

@@ -1,0 +1,1659 @@
+{
+  "cache_type": "synthetic_offline_scan_cache",
+  "note": "Maturity signal, not proof of signing or PKI posture.",
+  "openssl_3_5_plus_detected": false,
+  "openssl_info": "openssl not installed",
+  "count": 100,
+  "evidence": [
+    {
+      "id": "EV-0001",
+      "partner_id": "P-001",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.aurelia-flight-dynamics.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-06-20",
+      "observed_value": {
+        "target": "kem",
+        "signal": "classical",
+        "tls_version": "TLSv1.2",
+        "key_exchange": "ECDHE-RSA",
+        "hybrid_kex_negotiated": false,
+        "age_years": 0.45
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0002",
+      "partner_id": "P-001",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.aurelia-flight-dynamics.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-06-20",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "cert_signature_algorithm": "RSA-2048-SHA256",
+        "cert_key_type": "RSA",
+        "age_years": 0.45
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0008",
+      "partner_id": "P-002",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.boreal-industrial-corp.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-06-05",
+      "observed_value": {
+        "target": "kem",
+        "signal": "classical",
+        "tls_version": "TLSv1.2",
+        "key_exchange": "X25519",
+        "hybrid_kex_negotiated": false,
+        "age_years": 0.49
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0009",
+      "partner_id": "P-002",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.boreal-industrial-corp.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-06-05",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "cert_signature_algorithm": "RSA-2048-SHA256",
+        "cert_key_type": "RSA",
+        "age_years": 0.49
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0015",
+      "partner_id": "P-003",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.cobalt-avionics.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-08-06",
+      "observed_value": {
+        "target": "kem",
+        "signal": "hybrid",
+        "tls_version": "TLSv1.3",
+        "key_exchange": "X25519MLKEM768",
+        "hybrid_kex_negotiated": true,
+        "age_years": 0.32
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0016",
+      "partner_id": "P-003",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.cobalt-avionics.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-08-06",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "cert_signature_algorithm": "ECDSA-SHA256",
+        "cert_key_type": "EC",
+        "age_years": 0.32
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0022",
+      "partner_id": "P-004",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.dalton-precision-works.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-10-15",
+      "observed_value": {
+        "target": "kem",
+        "signal": "classical",
+        "tls_version": "TLSv1.2",
+        "key_exchange": "X25519",
+        "hybrid_kex_negotiated": false,
+        "age_years": 0.13
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0023",
+      "partner_id": "P-004",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.dalton-precision-works.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-10-15",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "cert_signature_algorithm": "RSA-2048-SHA256",
+        "cert_key_type": "RSA",
+        "age_years": 0.13
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0029",
+      "partner_id": "P-005",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.evergreen-meddevices.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-06-23",
+      "observed_value": {
+        "target": "kem",
+        "signal": "classical",
+        "tls_version": "TLSv1.2",
+        "key_exchange": "X25519",
+        "hybrid_kex_negotiated": false,
+        "age_years": 0.44
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0030",
+      "partner_id": "P-005",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.evergreen-meddevices.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-06-23",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "cert_signature_algorithm": "RSA-2048-SHA256",
+        "cert_key_type": "RSA",
+        "age_years": 0.44
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0036",
+      "partner_id": "P-006",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.falcon-care-systems.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-10-07",
+      "observed_value": {
+        "target": "kem",
+        "signal": "hybrid",
+        "tls_version": "TLSv1.3",
+        "key_exchange": "X25519MLKEM768",
+        "hybrid_kex_negotiated": true,
+        "age_years": 0.15
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0037",
+      "partner_id": "P-006",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.falcon-care-systems.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-10-07",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "cert_signature_algorithm": "ECDSA-SHA256",
+        "cert_key_type": "EC",
+        "age_years": 0.15
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0043",
+      "partner_id": "P-007",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.granite-semiconductors.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-06-27",
+      "observed_value": {
+        "target": "kem",
+        "signal": "hybrid",
+        "tls_version": "TLSv1.3",
+        "key_exchange": "X25519MLKEM768",
+        "hybrid_kex_negotiated": true,
+        "age_years": 0.43
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0044",
+      "partner_id": "P-007",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.granite-semiconductors.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-06-27",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "cert_signature_algorithm": "RSA-2048-SHA256",
+        "cert_key_type": "RSA",
+        "age_years": 0.43
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0050",
+      "partner_id": "P-008",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.harbor-avionics.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-11-05",
+      "observed_value": {
+        "target": "kem",
+        "signal": "hybrid",
+        "tls_version": "TLSv1.3",
+        "key_exchange": "X25519MLKEM768",
+        "hybrid_kex_negotiated": true,
+        "age_years": 0.07
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0051",
+      "partner_id": "P-008",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.harbor-avionics.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-11-05",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "cert_signature_algorithm": "ECDSA-SHA256",
+        "cert_key_type": "EC",
+        "age_years": 0.07
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0057",
+      "partner_id": "P-009",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.ironleaf-meddevices.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-07-12",
+      "observed_value": {
+        "target": "kem",
+        "signal": "classical",
+        "tls_version": "TLSv1.3",
+        "key_exchange": "X25519",
+        "hybrid_kex_negotiated": false,
+        "age_years": 0.39
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0058",
+      "partner_id": "P-009",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.ironleaf-meddevices.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-07-12",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "cert_signature_algorithm": "ECDSA-SHA256",
+        "cert_key_type": "EC",
+        "age_years": 0.39
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0064",
+      "partner_id": "P-010",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.juniper-therapeutics.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-09-15",
+      "observed_value": {
+        "target": "kem",
+        "signal": "classical",
+        "tls_version": "TLSv1.3",
+        "key_exchange": "ECDHE-RSA",
+        "hybrid_kex_negotiated": false,
+        "age_years": 0.21
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0065",
+      "partner_id": "P-010",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.juniper-therapeutics.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-09-15",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "cert_signature_algorithm": "RSA-2048-SHA256",
+        "cert_key_type": "RSA",
+        "age_years": 0.21
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0071",
+      "partner_id": "P-011",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.kestrel-biolabs.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-09-15",
+      "observed_value": {
+        "target": "kem",
+        "signal": "classical",
+        "tls_version": "TLSv1.3",
+        "key_exchange": "X25519",
+        "hybrid_kex_negotiated": false,
+        "age_years": 0.21
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0072",
+      "partner_id": "P-011",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.kestrel-biolabs.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-09-15",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "cert_signature_algorithm": "RSA-2048-SHA256",
+        "cert_key_type": "RSA",
+        "age_years": 0.21
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0078",
+      "partner_id": "P-012",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.larkfield-lims-software.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-07-26",
+      "observed_value": {
+        "target": "kem",
+        "signal": "classical",
+        "tls_version": "TLSv1.3",
+        "key_exchange": "X25519",
+        "hybrid_kex_negotiated": false,
+        "age_years": 0.35
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0079",
+      "partner_id": "P-012",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.larkfield-lims-software.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-07-26",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "cert_signature_algorithm": "ECDSA-SHA256",
+        "cert_key_type": "EC",
+        "age_years": 0.35
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0085",
+      "partner_id": "P-013",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.meridian-industrial-corp.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-04-30",
+      "observed_value": {
+        "target": "kem",
+        "signal": "hybrid",
+        "tls_version": "TLSv1.3",
+        "key_exchange": "X25519MLKEM768",
+        "hybrid_kex_negotiated": true,
+        "age_years": 0.59
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0086",
+      "partner_id": "P-013",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.meridian-industrial-corp.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-04-30",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "cert_signature_algorithm": "RSA-2048-SHA256",
+        "cert_key_type": "RSA",
+        "age_years": 0.59
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0092",
+      "partner_id": "P-014",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.nimbus-cold-chain-logistics.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-07-30",
+      "observed_value": {
+        "target": "kem",
+        "signal": "classical",
+        "tls_version": "TLSv1.2",
+        "key_exchange": "X25519",
+        "hybrid_kex_negotiated": false,
+        "age_years": 0.34
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0093",
+      "partner_id": "P-014",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.nimbus-cold-chain-logistics.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-07-30",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "cert_signature_algorithm": "RSA-2048-SHA256",
+        "cert_key_type": "RSA",
+        "age_years": 0.34
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0099",
+      "partner_id": "P-015",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.orchid-circuitry.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-09-19",
+      "observed_value": {
+        "target": "kem",
+        "signal": "classical",
+        "tls_version": "TLSv1.3",
+        "key_exchange": "X25519",
+        "hybrid_kex_negotiated": false,
+        "age_years": 0.2
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0100",
+      "partner_id": "P-015",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.orchid-circuitry.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-09-19",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "cert_signature_algorithm": "RSA-2048-SHA256",
+        "cert_key_type": "RSA",
+        "age_years": 0.2
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0106",
+      "partner_id": "P-016",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.pinegate-care-systems.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-11-13",
+      "observed_value": {
+        "target": "kem",
+        "signal": "hybrid",
+        "tls_version": "TLSv1.3",
+        "key_exchange": "X25519MLKEM768",
+        "hybrid_kex_negotiated": true,
+        "age_years": 0.05
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0107",
+      "partner_id": "P-016",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.pinegate-care-systems.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-11-13",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "cert_signature_algorithm": "ECDSA-SHA256",
+        "cert_key_type": "EC",
+        "age_years": 0.05
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0113",
+      "partner_id": "P-017",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.quillon-clinical-data.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-10-18",
+      "observed_value": {
+        "target": "kem",
+        "signal": "hybrid",
+        "tls_version": "TLSv1.3",
+        "key_exchange": "X25519MLKEM768",
+        "hybrid_kex_negotiated": true,
+        "age_years": 0.12
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0114",
+      "partner_id": "P-017",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.quillon-clinical-data.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-10-18",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "cert_signature_algorithm": "RSA-2048-SHA256",
+        "cert_key_type": "RSA",
+        "age_years": 0.12
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0120",
+      "partner_id": "P-018",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.redwood-cloud-hosting.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-05-03",
+      "observed_value": {
+        "target": "kem",
+        "signal": "classical",
+        "tls_version": "TLSv1.2",
+        "key_exchange": "ECDHE-RSA",
+        "hybrid_kex_negotiated": false,
+        "age_years": 0.58
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0121",
+      "partner_id": "P-018",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.redwood-cloud-hosting.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-05-03",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "cert_signature_algorithm": "RSA-2048-SHA256",
+        "cert_key_type": "RSA",
+        "age_years": 0.58
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0127",
+      "partner_id": "P-019",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.solstice-care-systems.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-06-23",
+      "observed_value": {
+        "target": "kem",
+        "signal": "classical",
+        "tls_version": "TLSv1.2",
+        "key_exchange": "X25519",
+        "hybrid_kex_negotiated": false,
+        "age_years": 0.44
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0128",
+      "partner_id": "P-019",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.solstice-care-systems.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-06-23",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "cert_signature_algorithm": "RSA-2048-SHA256",
+        "cert_key_type": "RSA",
+        "age_years": 0.44
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0134",
+      "partner_id": "P-020",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.tessera-api-platforms.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-10-11",
+      "observed_value": {
+        "target": "kem",
+        "signal": "classical",
+        "tls_version": "TLSv1.3",
+        "key_exchange": "ECDHE-RSA",
+        "hybrid_kex_negotiated": false,
+        "age_years": 0.14
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0135",
+      "partner_id": "P-020",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.tessera-api-platforms.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-10-11",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "cert_signature_algorithm": "RSA-2048-SHA256",
+        "cert_key_type": "RSA",
+        "age_years": 0.14
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0141",
+      "partner_id": "P-021",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.umbra-pharma-intermediates.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-09-08",
+      "observed_value": {
+        "target": "kem",
+        "signal": "classical",
+        "tls_version": "TLSv1.2",
+        "key_exchange": "ECDHE-RSA",
+        "hybrid_kex_negotiated": false,
+        "age_years": 0.23
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0142",
+      "partner_id": "P-021",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.umbra-pharma-intermediates.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-09-08",
+      "observed_value": {
+        "target": "sig",
+        "signal": "pqc",
+        "cert_signature_algorithm": "ML-DSA-65",
+        "cert_key_type": "ML-DSA",
+        "age_years": 0.23
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0148",
+      "partner_id": "P-022",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.veloran-circuitry.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-05-07",
+      "observed_value": {
+        "target": "kem",
+        "signal": "classical",
+        "tls_version": "TLSv1.2",
+        "key_exchange": "ECDHE-RSA",
+        "hybrid_kex_negotiated": false,
+        "age_years": 0.57
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0149",
+      "partner_id": "P-022",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.veloran-circuitry.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-05-07",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "cert_signature_algorithm": "RSA-2048-SHA256",
+        "cert_key_type": "RSA",
+        "age_years": 0.57
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0155",
+      "partner_id": "P-023",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.westbridge-assemblies.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-11-16",
+      "observed_value": {
+        "target": "kem",
+        "signal": "hybrid",
+        "tls_version": "TLSv1.3",
+        "key_exchange": "X25519MLKEM768",
+        "hybrid_kex_negotiated": true,
+        "age_years": 0.04
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0156",
+      "partner_id": "P-023",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.westbridge-assemblies.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-11-16",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "cert_signature_algorithm": "ECDSA-SHA256",
+        "cert_key_type": "EC",
+        "age_years": 0.04
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0162",
+      "partner_id": "P-024",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.xylan-assemblies.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-07-26",
+      "observed_value": {
+        "target": "kem",
+        "signal": "classical",
+        "tls_version": "TLSv1.3",
+        "key_exchange": "ECDHE-RSA",
+        "hybrid_kex_negotiated": false,
+        "age_years": 0.35
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0163",
+      "partner_id": "P-024",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.xylan-assemblies.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-07-26",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "cert_signature_algorithm": "RSA-2048-SHA256",
+        "cert_key_type": "RSA",
+        "age_years": 0.35
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0169",
+      "partner_id": "P-025",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.yarrow-aerosystems.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-06-02",
+      "observed_value": {
+        "target": "kem",
+        "signal": "classical",
+        "tls_version": "TLSv1.2",
+        "key_exchange": "ECDHE-RSA",
+        "hybrid_kex_negotiated": false,
+        "age_years": 0.5
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0170",
+      "partner_id": "P-025",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.yarrow-aerosystems.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-06-02",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "cert_signature_algorithm": "RSA-2048-SHA256",
+        "cert_key_type": "RSA",
+        "age_years": 0.5
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0176",
+      "partner_id": "P-026",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.zenith-avionics.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-10-11",
+      "observed_value": {
+        "target": "kem",
+        "signal": "hybrid",
+        "tls_version": "TLSv1.3",
+        "key_exchange": "X25519MLKEM768",
+        "hybrid_kex_negotiated": true,
+        "age_years": 0.14
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0177",
+      "partner_id": "P-026",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.zenith-avionics.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-10-11",
+      "observed_value": {
+        "target": "sig",
+        "signal": "pqc",
+        "cert_signature_algorithm": "ML-DSA-65",
+        "cert_key_type": "ML-DSA",
+        "age_years": 0.14
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0183",
+      "partner_id": "P-027",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.alder-propulsion-works.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-06-05",
+      "observed_value": {
+        "target": "kem",
+        "signal": "hybrid",
+        "tls_version": "TLSv1.3",
+        "key_exchange": "X25519MLKEM768",
+        "hybrid_kex_negotiated": true,
+        "age_years": 0.49
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0184",
+      "partner_id": "P-027",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.alder-propulsion-works.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-06-05",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "cert_signature_algorithm": "ECDSA-SHA256",
+        "cert_key_type": "EC",
+        "age_years": 0.49
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0190",
+      "partner_id": "P-028",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.bluecrest-biolabs.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-07-19",
+      "observed_value": {
+        "target": "kem",
+        "signal": "classical",
+        "tls_version": "TLSv1.3",
+        "key_exchange": "ECDHE-RSA",
+        "hybrid_kex_negotiated": false,
+        "age_years": 0.37
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0191",
+      "partner_id": "P-028",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.bluecrest-biolabs.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-07-19",
+      "observed_value": {
+        "target": "sig",
+        "signal": "pqc",
+        "cert_signature_algorithm": "ML-DSA-65",
+        "cert_key_type": "ML-DSA",
+        "age_years": 0.37
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0197",
+      "partner_id": "P-029",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.cinder-avionics.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-07-15",
+      "observed_value": {
+        "target": "kem",
+        "signal": "hybrid",
+        "tls_version": "TLSv1.3",
+        "key_exchange": "X25519MLKEM768",
+        "hybrid_kex_negotiated": true,
+        "age_years": 0.38
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0198",
+      "partner_id": "P-029",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.cinder-avionics.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-07-15",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "cert_signature_algorithm": "RSA-2048-SHA256",
+        "cert_key_type": "RSA",
+        "age_years": 0.38
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0204",
+      "partner_id": "P-030",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.driftside-tooling-group.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-09-12",
+      "observed_value": {
+        "target": "kem",
+        "signal": "classical",
+        "tls_version": "TLSv1.2",
+        "key_exchange": "X25519",
+        "hybrid_kex_negotiated": false,
+        "age_years": 0.22
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0205",
+      "partner_id": "P-030",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.driftside-tooling-group.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-09-12",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "cert_signature_algorithm": "RSA-2048-SHA256",
+        "cert_key_type": "RSA",
+        "age_years": 0.22
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0211",
+      "partner_id": "P-031",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.echelon-semiconductors.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-11-20",
+      "observed_value": {
+        "target": "kem",
+        "signal": "classical",
+        "tls_version": "TLSv1.2",
+        "key_exchange": "ECDHE-RSA",
+        "hybrid_kex_negotiated": false,
+        "age_years": 0.03
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0212",
+      "partner_id": "P-031",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.echelon-semiconductors.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-11-20",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "cert_signature_algorithm": "RSA-2048-SHA256",
+        "cert_key_type": "RSA",
+        "age_years": 0.03
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0218",
+      "partner_id": "P-032",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.fernwood-clinical-data.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-11-02",
+      "observed_value": {
+        "target": "kem",
+        "signal": "classical",
+        "tls_version": "TLSv1.3",
+        "key_exchange": "ECDHE-RSA",
+        "hybrid_kex_negotiated": false,
+        "age_years": 0.08
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0219",
+      "partner_id": "P-032",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.fernwood-clinical-data.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-11-02",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "cert_signature_algorithm": "ECDSA-SHA256",
+        "cert_key_type": "EC",
+        "age_years": 0.08
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0225",
+      "partner_id": "P-033",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.glacier-identity-services.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-05-25",
+      "observed_value": {
+        "target": "kem",
+        "signal": "classical",
+        "tls_version": "TLSv1.3",
+        "key_exchange": "X25519",
+        "hybrid_kex_negotiated": false,
+        "age_years": 0.52
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0226",
+      "partner_id": "P-033",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.glacier-identity-services.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-05-25",
+      "observed_value": {
+        "target": "sig",
+        "signal": "pqc",
+        "cert_signature_algorithm": "ML-DSA-65",
+        "cert_key_type": "ML-DSA",
+        "age_years": 0.52
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0232",
+      "partner_id": "P-034",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.helios-cargo-services.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-09-01",
+      "observed_value": {
+        "target": "kem",
+        "signal": "classical",
+        "tls_version": "TLSv1.3",
+        "key_exchange": "X25519",
+        "hybrid_kex_negotiated": false,
+        "age_years": 0.25
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0233",
+      "partner_id": "P-034",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.helios-cargo-services.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-09-01",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "cert_signature_algorithm": "RSA-2048-SHA256",
+        "cert_key_type": "RSA",
+        "age_years": 0.25
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0239",
+      "partner_id": "P-035",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.indigo-cloud-hosting.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-11-05",
+      "observed_value": {
+        "target": "kem",
+        "signal": "hybrid",
+        "tls_version": "TLSv1.3",
+        "key_exchange": "X25519MLKEM768",
+        "hybrid_kex_negotiated": true,
+        "age_years": 0.07
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0240",
+      "partner_id": "P-035",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.indigo-cloud-hosting.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-11-05",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "cert_signature_algorithm": "RSA-2048-SHA256",
+        "cert_key_type": "RSA",
+        "age_years": 0.07
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0246",
+      "partner_id": "P-036",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.krypton-circuitry.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-05-14",
+      "observed_value": {
+        "target": "kem",
+        "signal": "classical",
+        "tls_version": "TLSv1.3",
+        "key_exchange": "X25519",
+        "hybrid_kex_negotiated": false,
+        "age_years": 0.55
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0247",
+      "partner_id": "P-036",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.krypton-circuitry.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-05-14",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "cert_signature_algorithm": "ECDSA-SHA256",
+        "cert_key_type": "EC",
+        "age_years": 0.55
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0253",
+      "partner_id": "P-037",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.lattice-circuitry.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-07-01",
+      "observed_value": {
+        "target": "kem",
+        "signal": "hybrid",
+        "tls_version": "TLSv1.3",
+        "key_exchange": "X25519MLKEM768",
+        "hybrid_kex_negotiated": true,
+        "age_years": 0.42
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0254",
+      "partner_id": "P-037",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.lattice-circuitry.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-07-01",
+      "observed_value": {
+        "target": "sig",
+        "signal": "pqc",
+        "cert_signature_algorithm": "ML-DSA-65",
+        "cert_key_type": "ML-DSA",
+        "age_years": 0.42
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0260",
+      "partner_id": "P-038",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.monarch-cloud-hosting.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-10-15",
+      "observed_value": {
+        "target": "kem",
+        "signal": "hybrid",
+        "tls_version": "TLSv1.3",
+        "key_exchange": "X25519MLKEM768",
+        "hybrid_kex_negotiated": true,
+        "age_years": 0.13
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0261",
+      "partner_id": "P-038",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.monarch-cloud-hosting.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-10-15",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "cert_signature_algorithm": "RSA-2048-SHA256",
+        "cert_key_type": "RSA",
+        "age_years": 0.13
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0267",
+      "partner_id": "P-039",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.northstar-diagnostics.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-05-11",
+      "observed_value": {
+        "target": "kem",
+        "signal": "classical",
+        "tls_version": "TLSv1.3",
+        "key_exchange": "ECDHE-RSA",
+        "hybrid_kex_negotiated": false,
+        "age_years": 0.56
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0268",
+      "partner_id": "P-039",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.northstar-diagnostics.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-05-11",
+      "observed_value": {
+        "target": "sig",
+        "signal": "pqc",
+        "cert_signature_algorithm": "ML-DSA-65",
+        "cert_key_type": "ML-DSA",
+        "age_years": 0.56
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0274",
+      "partner_id": "P-040",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.onyx-freight-network.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-05-07",
+      "observed_value": {
+        "target": "kem",
+        "signal": "hybrid",
+        "tls_version": "TLSv1.3",
+        "key_exchange": "X25519MLKEM768",
+        "hybrid_kex_negotiated": true,
+        "age_years": 0.57
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0275",
+      "partner_id": "P-040",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.onyx-freight-network.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-05-07",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "cert_signature_algorithm": "RSA-2048-SHA256",
+        "cert_key_type": "RSA",
+        "age_years": 0.57
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0281",
+      "partner_id": "P-041",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.polaris-flight-dynamics.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-10-07",
+      "observed_value": {
+        "target": "kem",
+        "signal": "hybrid",
+        "tls_version": "TLSv1.3",
+        "key_exchange": "X25519MLKEM768",
+        "hybrid_kex_negotiated": true,
+        "age_years": 0.15
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0282",
+      "partner_id": "P-041",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.polaris-flight-dynamics.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-10-07",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "cert_signature_algorithm": "ECDSA-SHA256",
+        "cert_key_type": "EC",
+        "age_years": 0.15
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0288",
+      "partner_id": "P-042",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.quartz-pharma-intermediates.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-08-28",
+      "observed_value": {
+        "target": "kem",
+        "signal": "hybrid",
+        "tls_version": "TLSv1.3",
+        "key_exchange": "X25519MLKEM768",
+        "hybrid_kex_negotiated": true,
+        "age_years": 0.26
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0289",
+      "partner_id": "P-042",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.quartz-pharma-intermediates.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-08-28",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "cert_signature_algorithm": "RSA-2048-SHA256",
+        "cert_key_type": "RSA",
+        "age_years": 0.26
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0295",
+      "partner_id": "P-043",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.riverstone-circuitry.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-10-18",
+      "observed_value": {
+        "target": "kem",
+        "signal": "classical",
+        "tls_version": "TLSv1.3",
+        "key_exchange": "X25519",
+        "hybrid_kex_negotiated": false,
+        "age_years": 0.12
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0296",
+      "partner_id": "P-043",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.riverstone-circuitry.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-10-18",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "cert_signature_algorithm": "ECDSA-SHA256",
+        "cert_key_type": "EC",
+        "age_years": 0.12
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0302",
+      "partner_id": "P-044",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.silverline-freight-network.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-07-04",
+      "observed_value": {
+        "target": "kem",
+        "signal": "classical",
+        "tls_version": "TLSv1.3",
+        "key_exchange": "X25519",
+        "hybrid_kex_negotiated": false,
+        "age_years": 0.41
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0303",
+      "partner_id": "P-044",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.silverline-freight-network.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-07-04",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "cert_signature_algorithm": "RSA-2048-SHA256",
+        "cert_key_type": "RSA",
+        "age_years": 0.41
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0309",
+      "partner_id": "P-045",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.titan-api-platforms.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-07-26",
+      "observed_value": {
+        "target": "kem",
+        "signal": "classical",
+        "tls_version": "TLSv1.3",
+        "key_exchange": "X25519",
+        "hybrid_kex_negotiated": false,
+        "age_years": 0.35
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0310",
+      "partner_id": "P-045",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.titan-api-platforms.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-07-26",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "cert_signature_algorithm": "RSA-2048-SHA256",
+        "cert_key_type": "RSA",
+        "age_years": 0.35
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0316",
+      "partner_id": "P-046",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.valence-circuitry.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-11-09",
+      "observed_value": {
+        "target": "kem",
+        "signal": "hybrid",
+        "tls_version": "TLSv1.3",
+        "key_exchange": "X25519MLKEM768",
+        "hybrid_kex_negotiated": true,
+        "age_years": 0.06
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0317",
+      "partner_id": "P-046",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.valence-circuitry.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-11-09",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "cert_signature_algorithm": "ECDSA-SHA256",
+        "cert_key_type": "EC",
+        "age_years": 0.06
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0323",
+      "partner_id": "P-047",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.windward-therapeutics.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-09-23",
+      "observed_value": {
+        "target": "kem",
+        "signal": "classical",
+        "tls_version": "TLSv1.3",
+        "key_exchange": "ECDHE-RSA",
+        "hybrid_kex_negotiated": false,
+        "age_years": 0.19
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0324",
+      "partner_id": "P-047",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.windward-therapeutics.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-09-23",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "cert_signature_algorithm": "ECDSA-SHA256",
+        "cert_key_type": "EC",
+        "age_years": 0.19
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0330",
+      "partner_id": "P-048",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.zircon-sensor-components.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-10-15",
+      "observed_value": {
+        "target": "kem",
+        "signal": "hybrid",
+        "tls_version": "TLSv1.3",
+        "key_exchange": "X25519MLKEM768",
+        "hybrid_kex_negotiated": true,
+        "age_years": 0.13
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0331",
+      "partner_id": "P-048",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.zircon-sensor-components.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-10-15",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "cert_signature_algorithm": "RSA-2048-SHA256",
+        "cert_key_type": "RSA",
+        "age_years": 0.13
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0337",
+      "partner_id": "P-049",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.cascade-propulsion-works.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-04-30",
+      "observed_value": {
+        "target": "kem",
+        "signal": "hybrid",
+        "tls_version": "TLSv1.3",
+        "key_exchange": "X25519MLKEM768",
+        "hybrid_kex_negotiated": true,
+        "age_years": 0.59
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0338",
+      "partner_id": "P-049",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.cascade-propulsion-works.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-04-30",
+      "observed_value": {
+        "target": "sig",
+        "signal": "pqc",
+        "cert_signature_algorithm": "ML-DSA-65",
+        "cert_key_type": "ML-DSA",
+        "age_years": 0.59
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0344",
+      "partner_id": "P-050",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.beacon-clinical-data.example.net",
+      "reliability": 0.45,
+      "observed_at": "2026-11-20",
+      "observed_value": {
+        "target": "kem",
+        "signal": "classical",
+        "tls_version": "TLSv1.3",
+        "key_exchange": "X25519",
+        "hybrid_kex_negotiated": false,
+        "age_years": 0.03
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    },
+    {
+      "id": "EV-0345",
+      "partner_id": "P-050",
+      "type": "tls_scan",
+      "source": "public_tls_scanner:api.beacon-clinical-data.example.net",
+      "reliability": 0.3,
+      "observed_at": "2026-11-20",
+      "observed_value": {
+        "target": "sig",
+        "signal": "classical",
+        "cert_signature_algorithm": "ECDSA-SHA256",
+        "cert_key_type": "EC",
+        "age_years": 0.03
+      },
+      "notes": "Maturity signal, not proof of signing or PKI posture."
+    }
+  ]
+}

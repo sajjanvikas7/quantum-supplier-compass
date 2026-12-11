@@ -35,3 +35,6 @@ use the editor.
 - `src/components/SupplierMap.tsx` (React Flow) loads only via `React.lazy` inside `<ClientOnly>`. Why: it measures the DOM and must not run during SSR.
 - The map lays nodes out from the measured container width at zoom 1 with pan/zoom off. Why: stays readable on phones and does not trap page scrolling.
 - The slider year and selected supplier are URL search params (`years`, `supplier`). Why: views are shareable.
+- Colours are oklch tokens in `src/styles.css` with the user's hex in a trailing comment; motion classes (`risk-node`, `node-intro`, `detail-enter/leave`) and the reduced-motion kill switch live there too. Why: one place for the design system.
+- Light mode is the default; dark applies only when the visitor chose it (saved in `localStorage.theme`). Why: user wants light for demo rooms.
+- Edge arrowheads use one marker with `fill="context-stroke"`; do not reorder edges on selection. Why: lets colour and opacity transition smoothly.

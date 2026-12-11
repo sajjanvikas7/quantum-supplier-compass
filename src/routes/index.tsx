@@ -1,5 +1,15 @@
 import { ClientOnly, createFileRoute } from "@tanstack/react-router";
-import { lazy, useCallback, useMemo, useState, type ReactNode } from "react";
+import {
+  lazy,
+  useCallback,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
+
+import { AnimatedPercent } from "@/components/AnimatedPercent";
 
 import { ThemeToggle } from "@/components/ThemeToggle";
 import {
@@ -50,40 +60,48 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const focusRing =
-  "outline-hidden focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card";
-
-function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
+function Panel({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
     <section
-      className={`rounded-xl border border-border bg-card p-5 text-card-foreground shadow-card sm:p-6 ${className}`}
+      className={`rounded-md border border-border bg-card p-5 text-card-foreground sm:p-6 ${className}`}
     >
       {children}
     </section>
   );
 }
 
+const sectionHeading = "font-serif text-[22px] leading-tight";
+
+/** Risk reading for lists: crisp when we are sure, dashed with a soft halo when we are not. */
 function RiskPill({ supplier }: { supplier: ScoredSupplier }) {
   const color = `var(--risk-${supplier.band})`;
   return (
     <span
-      className={`inline-flex h-7 w-14 shrink-0 items-center justify-center rounded-full border-2 font-mono text-xs font-semibold ${
+      className={`risk-node inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2 py-0.5 text-[13px] font-medium tabular-nums ${
         supplier.unsure ? "border-dashed" : "border-solid"
       }`}
       style={{
         borderColor: color,
-        background: supplier.unsure ? `color-mix(in oklab, ${color} 35%, transparent)` : color,
-        color: supplier.unsure ? "var(--foreground)" : `var(--risk-${supplier.band}-foreground)`,
+        boxShadow: supplier.unsure
+          ? `0 0 8px 1px color-mix(in oklab, ${color} 35%, transparent)`
+          : "0 0 0 0 transparent",
       }}
     >
-      {percent(supplier.adjusted)}
+      <span
+        aria-hidden
+        className="risk-node h-2 w-2 rounded-full"
+        style={{
+          background: supplier.unsure ? `color-mix(in oklab, ${color} 35%, var(--card))` : color,
+        }}
+      />
+      <AnimatedPercent value={supplier.adjusted} />
     </span>
   );
 }
 
 function ActionBadge({ label }: { label: string }) {
   return (
-    <span className="inline-flex items-center rounded-full bg-accent px-2.5 py-0.5 text-xs font-medium text-accent-foreground">
+    <span className="inline-flex items-center rounded-full border border-primary px-2.5 py-0.5 text-[13px] font-medium text-primary">
       {label}
     </span>
   );
@@ -102,19 +120,17 @@ function Bar({
 }) {
   return (
     <div>
-      <div className="flex items-baseline justify-between gap-3 text-sm">
+      <div className="flex items-baseline justify-between gap-3">
         <span className="font-medium">{label}</span>
-        <span className="text-muted-foreground">
-          <span className="font-mono font-semibold text-foreground">{percent(value)}</span>
-          {" · "}
+        <span className="flex items-baseline gap-2 text-[13px] text-muted-foreground">
           {note}
+          <span className="font-serif text-[28px] leading-none text-foreground">
+            <AnimatedPercent value={value} />
+          </span>
         </span>
       </div>
-      <div className="mt-2 h-2 overflow-hidden rounded-full bg-muted" aria-hidden>
-        <div
-          className="h-full rounded-full transition-[width] duration-300"
-          style={{ width: percent(value), background: color }}
-        />
+      <div className="mt-2 h-1 bg-border" aria-hidden>
+        <div className="risk-fill h-full" style={{ width: percent(value), background: color }} />
       </div>
     </div>
   );
@@ -134,18 +150,18 @@ function Chips({
   empty: string;
 }) {
   const items = ids.map((id) => byId.get(id)).filter((s): s is ScoredSupplier => Boolean(s));
-  if (items.length === 0) return <p className="mt-2 text-sm text-muted-foreground">{empty}</p>;
+  if (items.length === 0) return <p className="mt-2 text-muted-foreground">{empty}</p>;
   return (
-    <ul className="mt-2 flex flex-wrap gap-2">
+    <ul className="mt-3 flex flex-wrap gap-2">
       {items.map((s) => (
         <li key={s.id}>
           <button
             type="button"
             onClick={() => onSelect(s.id)}
-            className={`inline-flex items-center gap-2 rounded-full border border-border bg-background px-3 py-1 text-left text-sm transition-colors hover:bg-accent ${focusRing}`}
+            className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-border px-3 py-1 text-left text-[13px] font-medium transition-colors hover:border-primary hover:text-primary"
           >
             <span
-              className="h-2.5 w-2.5 shrink-0 rounded-full"
+              className="h-2 w-2 shrink-0 rounded-full"
               style={{ background: `var(--risk-${s.band})` }}
               aria-hidden
             />
@@ -162,12 +178,144 @@ function LegendDot({ band, unsure = false }: { band: RiskBand; unsure?: boolean 
   return (
     <span
       aria-hidden
-      className={`inline-block h-4 w-4 shrink-0 rounded-full border-2 ${unsure ? "border-dashed" : "border-solid"}`}
+      className={`inline-block h-4 w-4 shrink-0 rounded-full border ${unsure ? "border-dashed" : "border-solid"}`}
       style={{
         borderColor: color,
-        background: unsure ? `color-mix(in oklab, ${color} 35%, transparent)` : color,
+        background: unsure ? `color-mix(in oklab, ${color} 35%, var(--card))` : color,
+        boxShadow: unsure ? `0 0 7px 2px color-mix(in oklab, ${color} 35%, transparent)` : "none",
       }}
     />
+  );
+}
+
+function DetailContent({
+  supplier,
+  byId,
+  onSelect,
+  ghost = false,
+}: {
+  supplier: ScoredSupplier;
+  byId: Map<string, ScoredSupplier>;
+  onSelect: (id: string) => void;
+  ghost?: boolean;
+}) {
+  const action = ACTIONS[supplier.recommended_action];
+  return (
+    <>
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <h2
+          className="font-serif text-[28px] leading-tight"
+          {...(ghost ? {} : { "data-testid": "detail-name" })}
+        >
+          {supplier.name}
+        </h2>
+        <span className="inline-flex items-center rounded-full border border-border px-2.5 py-0.5 text-[13px] text-muted-foreground">
+          Tier {supplier.tier}
+        </span>
+      </div>
+
+      <div className="mt-5 flex flex-col gap-5">
+        <Bar
+          label="Risk"
+          value={supplier.adjusted}
+          color={`var(--risk-${supplier.band})`}
+          note={BAND_WORD[supplier.band]}
+        />
+        <Bar
+          label="How sure we are"
+          value={supplier.confidence}
+          color="var(--primary)"
+          note={confidenceWord(supplier.confidence)}
+        />
+      </div>
+
+      <p className="mt-6">{supplier.reason}</p>
+
+      <div className="mt-6 border-t border-border pt-5">
+        <h3 className="font-semibold">What we still do not know</h3>
+        {supplier.missing_evidence.length > 0 ? (
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-muted-foreground">
+            {supplier.missing_evidence.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        ) : (
+          <p className="mt-2 text-muted-foreground">Nothing outstanding.</p>
+        )}
+      </div>
+
+      <div className="mt-5 border-t border-border pt-5">
+        <h3 className="font-semibold">Recommended action</h3>
+        <p className="mt-3">
+          <ActionBadge label={action.label} />
+        </p>
+        <p className="mt-2 text-muted-foreground">{action.explanation}</p>
+      </div>
+
+      <div className="mt-5 border-t border-border pt-5">
+        <h3 className="font-semibold">If this supplier lags, these are affected</h3>
+        <Chips
+          ids={affectedBy(supplier.id, connections)}
+          byId={byId}
+          onSelect={onSelect}
+          empty="No other supplier on the map relies on this one."
+        />
+      </div>
+
+      <div className="mt-5 border-t border-border pt-5">
+        <h3 className="font-semibold">This supplier relies on</h3>
+        <Chips
+          ids={reliesOn(supplier.id, connections)}
+          byId={byId}
+          onSelect={onSelect}
+          empty="No other supplier on the map."
+        />
+      </div>
+    </>
+  );
+}
+
+/** Shows the selected supplier; the previous one fades out on top while the new one fades in. */
+function DetailPanel({
+  supplier,
+  byId,
+  onSelect,
+}: {
+  supplier: ScoredSupplier;
+  byId: Map<string, ScoredSupplier>;
+  onSelect: (id: string) => void;
+}) {
+  const shown = useRef(supplier);
+  const [leaving, setLeaving] = useState<ScoredSupplier | null>(null);
+
+  useLayoutEffect(() => {
+    const previous = shown.current;
+    shown.current = supplier;
+    if (previous.id === supplier.id) return;
+    setLeaving(previous);
+    const timer = window.setTimeout(() => setLeaving(null), 200);
+    return () => window.clearTimeout(timer);
+  }, [supplier]);
+
+  return (
+    <Panel>
+      <p className="text-[13px] text-muted-foreground">Supplier detail</p>
+      <div className="relative mt-1">
+        <div key={supplier.id} className="detail-enter" aria-live="polite">
+          <DetailContent supplier={supplier} byId={byId} onSelect={onSelect} />
+        </div>
+        {leaving && (
+          <div
+            key={`leaving-${leaving.id}`}
+            aria-hidden
+            inert
+            className="detail-leave pointer-events-none absolute inset-0 overflow-hidden bg-card"
+          >
+            <DetailContent supplier={leaving} byId={byId} onSelect={onSelect} ghost />
+          </div>
+        )}
+      </div>
+    </Panel>
   );
 }
 
@@ -209,37 +357,38 @@ function Index() {
   };
 
   if (!selected) return null;
-  const action = ACTIONS[selected.recommended_action];
-  const mapHeight = 5 * 108 + 40;
+  const mapHeight = 5 * 116 + 48 + 12;
 
   return (
     <div className="min-h-screen bg-background">
       <header className="border-b border-border bg-card">
-        <div className="mx-auto flex max-w-7xl items-start justify-between gap-4 px-4 py-6 sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-7xl items-start justify-between gap-4 px-4 py-8 sm:px-6 lg:px-8">
           <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-              <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{TITLE}</h1>
-              <span className="inline-flex items-center rounded-full border border-warning-border bg-warning px-2.5 py-0.5 text-xs font-medium text-warning-foreground">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+              <h1 className="font-serif text-[32px] leading-[1.1] sm:text-[40px]">{TITLE}</h1>
+              <span className="inline-flex items-center rounded-full border border-warning-border px-2.5 py-0.5 text-[13px] font-medium text-warning-foreground">
                 Synthetic demo data
               </span>
             </div>
-            <p className="mt-2 max-w-3xl text-base text-muted-foreground">{DESCRIPTION}</p>
+            <p className="mt-3 max-w-2xl text-muted-foreground">{DESCRIPTION}</p>
           </div>
-          <ThemeToggle />
+          <div className="pt-2">
+            <ThemeToggle />
+          </div>
         </div>
       </header>
 
-      <main className="mx-auto grid max-w-7xl gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] lg:px-8 lg:py-8">
-        <div className="flex min-w-0 flex-col gap-6">
-          <Card>
-            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-              <label htmlFor="years" className="text-base font-medium sm:text-lg">
+      <main className="mx-auto grid max-w-7xl gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] lg:px-8">
+        <div className="flex min-w-0 flex-col gap-8">
+          <Panel>
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
+              <label htmlFor="years" className={sectionHeading}>
                 A quantum computer that can break today's encryption arrives in{" "}
-                <span className="font-mono font-semibold text-primary">{years}</span> years
+                <span className="text-primary tabular-nums">{years}</span> years
               </label>
               <span
                 data-testid="outlook"
-                className="inline-flex items-center rounded-full bg-secondary px-3 py-1 text-sm font-medium text-secondary-foreground"
+                className="inline-flex items-center rounded-full border border-border px-3 py-0.5 text-[13px] font-medium"
               >
                 {outlookLabel(years)}
               </span>
@@ -253,30 +402,30 @@ function Index() {
               value={years}
               onChange={(e) => changeYears(Number(e.target.value))}
               aria-valuetext={`${years} years, ${outlookLabel(years).toLowerCase()}`}
-              className="mt-5 h-2 w-full cursor-pointer accent-primary"
+              className="year-slider mt-5"
             />
-            <div className="mt-2 flex justify-between text-xs text-muted-foreground">
+            <div className="mt-1 flex justify-between text-[13px] text-muted-foreground">
               <span>{YEARS_MIN} years · sooner</span>
               <span>{YEARS_MAX} years · later</span>
             </div>
-            <p className="mt-3 text-sm text-muted-foreground">
+            <p className="mt-4 text-muted-foreground">
               The sooner it arrives, the higher every supplier's risk. Move the slider to see how the
               picture changes.
             </p>
-          </Card>
+          </Panel>
 
-          <Card>
-            <h2 className="text-lg font-semibold">Supplier network</h2>
-            <p className="mt-1 text-sm text-muted-foreground">
+          <Panel>
+            <h2 className={sectionHeading}>Supplier network</h2>
+            <p className="mt-1 text-muted-foreground">
               Arrows point from a supplier to the suppliers that rely on it. Select a supplier to
               see its details.
             </p>
-            <div className="mt-4">
+            <div className="mt-5">
               <ClientOnly
                 fallback={
                   <div
                     style={{ height: mapHeight }}
-                    className="flex items-center justify-center rounded-lg bg-muted text-sm text-muted-foreground"
+                    className="flex items-center justify-center rounded-xs border border-border text-[13px] text-muted-foreground"
                   >
                     Loading the supplier map…
                   </div>
@@ -292,7 +441,7 @@ function Index() {
             </div>
             <ul
               aria-label="Legend"
-              className="mt-4 flex flex-wrap gap-x-5 gap-y-2 border-t border-border pt-4 text-sm text-muted-foreground"
+              className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-muted-foreground"
             >
               <li className="flex items-center gap-2">
                 <LegendDot band="low" /> Green = lower risk (below 40%)
@@ -304,118 +453,58 @@ function Index() {
                 <LegendDot band="high" /> Red = high risk (65% or more)
               </li>
               <li className="flex items-center gap-2">
-                <LegendDot band="mid" /> Solid = we are fairly sure
+                <LegendDot band="mid" /> Crisp = we are fairly sure
               </li>
               <li className="flex items-center gap-2">
-                <LegendDot band="mid" unsure /> Faded and dashed = we are not sure
+                <LegendDot band="mid" unsure /> Soft and dashed = we are not sure
               </li>
             </ul>
-          </Card>
+          </Panel>
         </div>
 
-        <div className="flex min-w-0 flex-col gap-6">
-          <Card>
-            <h2 className="text-lg font-semibold">Top 5 things to do</h2>
-            <p className="mt-1 text-sm text-muted-foreground">
+        <div className="flex min-w-0 flex-col gap-8">
+          <Panel>
+            <h2 className={sectionHeading}>Top 5 things to do</h2>
+            <p className="mt-1 text-muted-foreground">
               Highest risk first, with more weight where we are more sure.
             </p>
-            <ol className="mt-4 flex flex-col gap-2">
-              {top.map((s) => {
+            <ol className="mt-4 border-b border-border">
+              {top.map((s, index) => {
                 const isSelected = s.id === selected.id;
                 return (
-                  <li key={s.id}>
+                  <li key={s.id} className="border-t border-border">
                     <button
                       type="button"
                       onClick={() => select(s.id)}
                       aria-pressed={isSelected}
-                      className={`grid w-full grid-cols-[auto_minmax(0,1fr)] gap-x-3 rounded-lg border p-3 text-left transition-colors ${focusRing} ${
-                        isSelected
-                          ? "border-primary bg-accent"
-                          : "border-border bg-background hover:bg-accent/60"
+                      className={`grid w-full cursor-pointer grid-cols-[2rem_minmax(0,1fr)] gap-x-3 px-2 py-4 text-left transition-colors ${
+                        isSelected ? "bg-accent" : "hover:bg-accent/50"
                       }`}
                     >
-                      <RiskPill supplier={s} />
+                      <span
+                        aria-hidden
+                        className={`font-serif text-[40px] leading-[0.9] ${
+                          isSelected ? "text-primary" : "text-muted-foreground"
+                        }`}
+                      >
+                        {index + 1}
+                      </span>
                       <span className="min-w-0">
-                        <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                          <span className="font-medium">{s.name}</span>
+                        <span className="flex flex-wrap items-center gap-x-2 gap-y-1.5">
+                          <span className="font-semibold">{s.name}</span>
+                          <RiskPill supplier={s} />
                           <ActionBadge label={ACTIONS[s.recommended_action].label} />
                         </span>
-                        <span className="mt-1 block text-sm text-muted-foreground">{s.reason}</span>
+                        <span className="mt-1.5 block text-muted-foreground">{s.reason}</span>
                       </span>
                     </button>
                   </li>
                 );
               })}
             </ol>
-          </Card>
+          </Panel>
 
-          <Card>
-            <div aria-live="polite">
-              <p className="text-sm font-medium text-muted-foreground">Supplier detail</p>
-              <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
-                <h2 className="text-xl font-semibold" data-testid="detail-name">
-                  {selected.name}
-                </h2>
-                <span className="inline-flex items-center rounded-full border border-border px-2.5 py-0.5 text-xs font-medium text-muted-foreground">
-                  Tier {selected.tier}
-                </span>
-              </div>
-            </div>
-
-            <div className="mt-5 flex flex-col gap-4">
-              <Bar
-                label="Risk"
-                value={selected.adjusted}
-                color={`var(--risk-${selected.band})`}
-                note={BAND_WORD[selected.band]}
-              />
-              <Bar
-                label="How sure we are"
-                value={selected.confidence}
-                color="var(--primary)"
-                note={confidenceWord(selected.confidence)}
-              />
-            </div>
-
-            <p className="mt-5 text-sm leading-relaxed">{selected.reason}</p>
-
-            <h3 className="mt-5 text-sm font-semibold">What we still do not know</h3>
-            {selected.missing_evidence.length > 0 ? (
-              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-muted-foreground">
-                {selected.missing_evidence.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            ) : (
-              <p className="mt-2 text-sm text-muted-foreground">Nothing outstanding.</p>
-            )}
-
-            <div className="mt-5 rounded-lg bg-muted p-4">
-              <h3 className="text-sm font-semibold">Recommended action</h3>
-              <p className="mt-2">
-                <ActionBadge label={action.label} />
-              </p>
-              <p className="mt-2 text-sm text-muted-foreground">{action.explanation}</p>
-            </div>
-
-            <h3 className="mt-5 text-sm font-semibold">
-              If this supplier lags, these are affected
-            </h3>
-            <Chips
-              ids={affectedBy(selected.id, connections)}
-              byId={byId}
-              onSelect={select}
-              empty="No other supplier on the map relies on this one."
-            />
-
-            <h3 className="mt-5 text-sm font-semibold">This supplier relies on</h3>
-            <Chips
-              ids={reliesOn(selected.id, connections)}
-              byId={byId}
-              onSelect={select}
-              empty="No other supplier on the map."
-            />
-          </Card>
+          <DetailPanel supplier={selected} byId={byId} onSelect={select} />
         </div>
       </main>
     </div>

@@ -3,6 +3,8 @@ import { describe, expect, it } from "vitest";
 import {
   adjustedRisk,
   affectedBy,
+  applyAttestation,
+  askNextItems,
   confidenceWord,
   connections,
   isUnsure,
@@ -10,9 +12,11 @@ import {
   priorityScore,
   reliesOn,
   riskBand,
+  runSensitivity,
   scoreSuppliers,
   suppliers,
   topPriorities,
+  upgradeImpact,
 } from "@/lib/risk";
 
 describe("adjusted risk", () => {
@@ -73,5 +77,52 @@ describe("connections", () => {
   it("treats the target as relying on the source", () => {
     expect(affectedBy("S13", connections).sort()).toEqual(["S03", "S08", "S10"]);
     expect(reliesOn("S04", connections).sort()).toEqual(["S08", "S10", "S11"]);
+  });
+});
+
+describe("ask next", () => {
+  it("ranks low-confidence suppliers with missing evidence first and skips complete ones", () => {
+    const items = askNextItems(scoreSuppliers(suppliers, 15), connections);
+    expect(items).toHaveLength(5);
+    expect(items.every((item) => item.expectedReduction > 0)).toBe(true);
+    expect(items.some((item) => item.supplierId === "S05" || item.supplierId === "S11")).toBe(false);
+    expect(items[0]?.effort).toBe("Low");
+  });
+});
+
+describe("upgrade impact", () => {
+  it("marks counterparties as needs_change, unknown, or compatible", () => {
+    const impact = upgradeImpact("S08", scoreSuppliers(suppliers, 15), connections);
+    const byId = new Map(impact.map((item) => [item.supplierId, item]));
+    expect(byId.get("S11")?.status).toBe("compatible");
+    expect(byId.get("S01")?.status).toBe("needs_change");
+
+    const s05Impact = upgradeImpact("S05", scoreSuppliers(suppliers, 15), connections);
+    expect(s05Impact.find((item) => item.supplierId === "S09")?.status).toBe("unknown");
+  });
+});
+
+describe("sensitivity analysis", () => {
+  it("evaluates Top-5 stability and reports stay rates between 0 and 1", () => {
+    const result = runSensitivity(suppliers, 15);
+    expect(result.totalCount).toBe(5);
+    expect(result.stableCount).toBeGreaterThanOrEqual(0);
+    expect(result.stableCount).toBeLessThanOrEqual(5);
+    expect(result.items.every((i) => i.stayRate >= 0 && i.stayRate <= 1)).toBe(true);
+    expect(result.items[0]?.status).toBe("Stable");
+  });
+});
+
+describe("live attestation", () => {
+  it("raises confidence above 0.5 and adjusts risk and missing evidence", () => {
+    const s03 = suppliers.find((s) => s.id === "S03")!;
+    expect(isUnsure(s03.confidence)).toBe(true);
+
+    const updated = applyAttestation(s03, "pqc_ready", "Signed audit received");
+    expect(isUnsure(updated.confidence)).toBe(false);
+    expect(updated.confidence).toBeGreaterThan(s03.confidence);
+    expect(updated.risk).toBeLessThan(s03.risk);
+    expect(updated.missing_evidence).toEqual([]);
+    expect(updated.recommended_action).toBe("monitor");
   });
 });

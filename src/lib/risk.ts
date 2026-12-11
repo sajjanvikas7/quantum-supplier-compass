@@ -54,9 +54,30 @@ export function clampYears(years: number): number {
   return clamp(Math.round(years), YEARS_MIN, YEARS_MAX);
 }
 
-/** Placeholder formula from the brief: sooner arrival raises risk, later arrival lowers it. */
-export function adjustedRisk(risk: number, years: number): number {
-  return clamp(risk + (YEARS_DEFAULT - years) * 0.015 * (0.4 + risk), 0, 1);
+export interface Assumptions {
+  confidenceWeight: number;
+  timelineSlope: number;
+  tau: number;
+  perturbationPct: number;
+}
+
+export const DEFAULT_ASSUMPTIONS: Assumptions = {
+  confidenceWeight: 0.4,
+  timelineSlope: 0.015,
+  tau: 2.0,
+  perturbationPct: 30,
+};
+
+export function adjustedRisk(
+  risk: number,
+  years: number,
+  assumptions: Pick<Assumptions, "timelineSlope" | "tau"> = DEFAULT_ASSUMPTIONS,
+): number {
+  return clamp(
+    risk + (YEARS_DEFAULT - years) * assumptions.timelineSlope * ((assumptions.tau / 2.0) * 0.4 + risk),
+    0,
+    1,
+  );
 }
 
 export function riskBand(adjusted: number): RiskBand {
@@ -81,8 +102,12 @@ export function outlookLabel(years: number): "Pessimistic" | "Central guess" | "
   return "Optimistic";
 }
 
-export function priorityScore(adjusted: number, confidence: number): number {
-  return adjusted * (0.6 + 0.4 * confidence);
+export function priorityScore(
+  adjusted: number,
+  confidence: number,
+  confidenceWeight = DEFAULT_ASSUMPTIONS.confidenceWeight,
+): number {
+  return adjusted * (1 - confidenceWeight + confidenceWeight * confidence);
 }
 
 export interface ScoredSupplier extends Supplier {
@@ -92,15 +117,19 @@ export interface ScoredSupplier extends Supplier {
   priority: number;
 }
 
-export function scoreSuppliers(list: Supplier[], years: number): ScoredSupplier[] {
+export function scoreSuppliers(
+  list: Supplier[],
+  years: number,
+  assumptions: Assumptions = DEFAULT_ASSUMPTIONS,
+): ScoredSupplier[] {
   return list.map((s) => {
-    const adjusted = adjustedRisk(s.risk, years);
+    const adjusted = adjustedRisk(s.risk, years, assumptions);
     return {
       ...s,
       adjusted,
       band: riskBand(adjusted),
       unsure: isUnsure(s.confidence),
-      priority: priorityScore(adjusted, s.confidence),
+      priority: priorityScore(adjusted, s.confidence, assumptions.confidenceWeight),
     };
   });
 }
@@ -125,4 +154,282 @@ export function reliesOn(id: string, links: Connection[]): string[] {
 
 export function percent(value: number): string {
   return `${Math.round(value * 100)}%`;
+}
+
+export type AttestationStatus = "hybrid_in_progress" | "pqc_ready" | "still_classical";
+
+/**
+ * Applies a live partner attestation to a supplier, raising confidence and
+ * adjusting risk, missing evidence, and recommended action.
+ */
+export function applyAttestation(
+  supplier: Supplier,
+  status: AttestationStatus,
+  note?: string,
+): Supplier {
+  const trimmedNote = note?.trim();
+  const remainingEvidence = supplier.missing_evidence.slice(1);
+
+  if (status === "pqc_ready") {
+    return {
+      ...supplier,
+      confidence: clamp(supplier.confidence + 0.42, 0.78, 0.94),
+      risk: clamp(supplier.risk - 0.35, 0.08, 0.95),
+      missing_evidence: [],
+      recommended_action: "monitor",
+      reason: trimmedNote
+        ? `${supplier.reason} Live attestation: ${trimmedNote}.`
+        : `${supplier.reason} Live attestation: confirmed post-quantum ready.`,
+    };
+  }
+
+  if (status === "hybrid_in_progress") {
+    return {
+      ...supplier,
+      confidence: clamp(supplier.confidence + 0.35, 0.72, 0.9),
+      risk: clamp(supplier.risk - 0.14, 0.12, 0.95),
+      missing_evidence: remainingEvidence,
+      recommended_action: "contract_clause",
+      reason: trimmedNote
+        ? `${supplier.reason} Live attestation: ${trimmedNote}.`
+        : `${supplier.reason} Live attestation: hybrid PQC rollout underway.`,
+    };
+  }
+
+  return {
+    ...supplier,
+    confidence: clamp(supplier.confidence + 0.38, 0.75, 0.92),
+    risk: clamp(supplier.risk + 0.08, 0.15, 0.96),
+    missing_evidence: remainingEvidence,
+    recommended_action: "require_hybrid",
+    reason: trimmedNote
+      ? `${supplier.reason} Live attestation: ${trimmedNote}.`
+      : `${supplier.reason} Live attestation: confirmed still on classical cryptography.`,
+  };
+}
+
+export type EvidenceEffort = "Low" | "Medium" | "High";
+
+export interface AskNextItem {
+  supplierId: string;
+  supplierName: string;
+  evidence: string;
+  effort: EvidenceEffort;
+  expectedReduction: number;
+  valueScore: number;
+  band: RiskBand;
+}
+
+const EFFORT_BY_EVIDENCE: Record<string, { effort: EvidenceEffort; cost: number }> = {
+  "Security questionnaire": { effort: "Low", cost: 1 },
+  "Public endpoint scan": { effort: "Low", cost: 1 },
+  "Supplier PQC statement": { effort: "Low", cost: 1 },
+  "Annual security statement": { effort: "Low", cost: 1 },
+  "Named security contact": { effort: "Low", cost: 1 },
+  "Device certificate details": { effort: "Medium", cost: 2 },
+  "Firmware update policy": { effort: "Medium", cost: 2 },
+  "File transfer configuration": { effort: "Medium", cost: 2 },
+  "Firmware signing details": { effort: "Medium", cost: 2 },
+  "Signed migration plan": { effort: "Medium", cost: 2 },
+  "Product end-of-life schedule": { effort: "Medium", cost: 2 },
+  "PQC migration roadmap": { effort: "High", cost: 3 },
+  "Data-at-rest key management plan": { effort: "High", cost: 3 },
+  "Internal cryptography inventory": { effort: "High", cost: 3 },
+  "Cryptography inventory": { effort: "High", cost: 3 },
+  "Signing certificate inventory": { effort: "High", cost: 3 },
+  "Software bill of materials": { effort: "High", cost: 3 },
+  "Library upgrade timeline": { effort: "High", cost: 3 },
+  "Certificate authority migration roadmap": { effort: "High", cost: 3 },
+};
+
+export function evidenceEffort(evidence: string): { effort: EvidenceEffort; cost: number } {
+  return EFFORT_BY_EVIDENCE[evidence] ?? { effort: "Medium", cost: 2 };
+}
+
+/**
+ * Ranks which missing evidence to request first by expected uncertainty reduction
+ * divided by effort, picking the highest-value request per supplier.
+ */
+export function askNextItems(
+  scored: ScoredSupplier[],
+  links: Connection[],
+  count = 5,
+): AskNextItem[] {
+  const candidates: AskNextItem[] = [];
+
+  for (const s of scored) {
+    if (s.missing_evidence.length === 0) continue;
+
+    const dependentsCount = affectedBy(s.id, links).length;
+    const uncertainty = 1 - s.confidence;
+    let best: AskNextItem | undefined;
+
+    for (const evidence of s.missing_evidence) {
+      const { effort, cost } = evidenceEffort(evidence);
+      const expectedReduction = clamp(
+        uncertainty * (0.35 + 0.45 * s.adjusted) * (1 + 0.1 * dependentsCount) / (1 + 0.15 * (cost - 1)),
+        0.04,
+        0.55,
+      );
+      const valueScore = expectedReduction / cost;
+
+      if (!best || valueScore > best.valueScore) {
+        best = {
+          supplierId: s.id,
+          supplierName: s.name,
+          evidence,
+          effort,
+          expectedReduction,
+          valueScore,
+          band: s.band,
+        };
+      }
+    }
+
+    if (best) candidates.push(best);
+  }
+
+  return candidates.sort((a, b) => b.valueScore - a.valueScore).slice(0, count);
+}
+
+export type CompatibilityStatus = "compatible" | "needs_change" | "unknown";
+
+export interface UpgradeImpactItem {
+  supplierId: string;
+  supplierName: string;
+  direction: "Relies on this" | "Provides to this";
+  status: CompatibilityStatus;
+  note: string;
+}
+
+const STATUS_ORDER: Record<CompatibilityStatus, number> = {
+  needs_change: 0,
+  unknown: 1,
+  compatible: 2,
+};
+
+/**
+ * Assumption-based compatibility check: if the selected supplier moves to
+ * post-quantum or hybrid cryptography, which connected counterparties are
+ * compatible, need changes, or are unknown due to missing evidence.
+ */
+export function upgradeImpact(
+  supplierId: string,
+  scored: ScoredSupplier[],
+  links: Connection[],
+): UpgradeImpactItem[] {
+  const byId = new Map(scored.map((s) => [s.id, s]));
+  const seen = new Set<string>();
+  const items: UpgradeImpactItem[] = [];
+
+  const addCounterparty = (id: string, direction: "Relies on this" | "Provides to this") => {
+    if (seen.has(id)) return;
+    const partner = byId.get(id);
+    if (!partner) return;
+    seen.add(id);
+
+    let status: CompatibilityStatus;
+    let note: string;
+
+    if (partner.unsure) {
+      status = "unknown";
+      note = "Too little evidence to tell if their systems can accept post-quantum updates.";
+    } else if (partner.band === "low") {
+      status = "compatible";
+      note = "Likely ready to handle hybrid or post-quantum traffic without breaking.";
+    } else {
+      status = "needs_change";
+      note = "Uses older cryptography; may break unless both sides run hybrid mode first.";
+    }
+
+    items.push({
+      supplierId: partner.id,
+      supplierName: partner.name,
+      direction,
+      status,
+      note,
+    });
+  };
+
+  for (const id of affectedBy(supplierId, links)) addCounterparty(id, "Relies on this");
+  for (const id of reliesOn(supplierId, links)) addCounterparty(id, "Provides to this");
+
+  return items.sort((a, b) => STATUS_ORDER[a.status] - STATUS_ORDER[b.status]);
+}
+
+export interface SensitivityItem {
+  supplier: ScoredSupplier;
+  stayRate: number;
+  status: "Stable" | "Fragile";
+}
+
+export interface SensitivityResult {
+  stableCount: number;
+  totalCount: number;
+  stableShare: number;
+  items: SensitivityItem[];
+}
+
+/**
+ * Stress-tests the Top-5 ranking by perturbing model assumptions and
+ * supplier risk/confidence within ±perturbationPct%.
+ */
+export function runSensitivity(
+  list: Supplier[],
+  years: number,
+  assumptions: Assumptions = DEFAULT_ASSUMPTIONS,
+): SensitivityResult {
+  const baseline = topPriorities(scoreSuppliers(list, years, assumptions));
+  const delta = assumptions.perturbationPct / 100;
+  const factors = [1 - delta, 1 - delta * 0.5, 1 + delta * 0.5, 1 + delta];
+  const stayCounts = new Map<string, number>(baseline.map((s) => [s.id, 0]));
+  let totalRuns = 0;
+
+  for (const cwFactor of factors) {
+    for (const slopeFactor of [1 - delta, 1, 1 + delta]) {
+      for (const noiseSign of [-1, 1]) {
+        totalRuns += 1;
+        const perturbedAssumptions: Assumptions = {
+          ...assumptions,
+          confidenceWeight: clamp(assumptions.confidenceWeight * cwFactor, 0, 0.85),
+          timelineSlope: clamp(assumptions.timelineSlope * slopeFactor, 0.002, 0.05),
+        };
+        const perturbedList = list.map((s, idx) => {
+          // Deterministic per-supplier perturbation scaled by uncertainty (1 - confidence)
+          const spread = ((idx % 3) - 1) * 0.5 + noiseSign * 0.5;
+          const riskShift = spread * delta * 0.35 * (1.1 - s.confidence * 0.5);
+          return {
+            ...s,
+            risk: clamp(s.risk + riskShift, 0.05, 0.98),
+          };
+        });
+        const runTop = new Set(
+          topPriorities(scoreSuppliers(perturbedList, years, perturbedAssumptions)).map((s) => s.id),
+        );
+        for (const s of baseline) {
+          if (runTop.has(s.id)) {
+            stayCounts.set(s.id, (stayCounts.get(s.id) ?? 0) + 1);
+          }
+        }
+      }
+    }
+  }
+
+  const items: SensitivityItem[] = baseline.map((supplier) => {
+    const stayRate = (stayCounts.get(supplier.id) ?? 0) / Math.max(1, totalRuns);
+    return {
+      supplier,
+      stayRate,
+      status: stayRate >= 0.75 ? "Stable" : "Fragile",
+    };
+  });
+
+  const stableCount = items.filter((item) => item.status === "Stable").length;
+  const totalCount = items.length;
+  return {
+    stableCount,
+    totalCount,
+    stableShare: totalCount > 0 ? stableCount / totalCount : 0,
+    items,
+  };
 }

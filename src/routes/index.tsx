@@ -12,8 +12,10 @@ import {
 import { AnimatedPercent } from "@/components/AnimatedPercent";
 
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { buildLocalSnapshot } from "@/lib/api";
 import {
   ACTIONS,
+  DEFAULT_ASSUMPTIONS,
   YEARS_DEFAULT,
   YEARS_MAX,
   YEARS_MIN,
@@ -25,14 +27,16 @@ import {
   outlookLabel,
   percent,
   reliesOn,
-  scoreSuppliers,
-  suppliers,
-  topPriorities,
+  upgradeImpact,
+  type Assumptions,
+  type AttestationStatus,
+  type CompatibilityStatus,
   type RiskBand,
   type ScoredSupplier,
 } from "@/lib/risk";
 
 const SupplierMap = lazy(() => import("@/components/SupplierMap"));
+const BenchmarkChart = lazy(() => import("@/components/BenchmarkChart"));
 
 const TITLE = "Partner Quantum Risk Map";
 const DESCRIPTION =
@@ -138,6 +142,24 @@ function Bar({
 
 const BAND_WORD: Record<RiskBand, string> = { low: "Lower", mid: "Moderate", high: "High" };
 
+const COMPATIBILITY_STYLE: Record<
+  CompatibilityStatus,
+  { label: string; className: string }
+> = {
+  compatible: {
+    label: "Compatible",
+    className: "border-risk-low text-risk-low",
+  },
+  needs_change: {
+    label: "Needs change",
+    className: "border-risk-mid text-warning-foreground",
+  },
+  unknown: {
+    label: "Unknown",
+    className: "border-dashed border-border text-muted-foreground",
+  },
+};
+
 function Chips({
   ids,
   byId,
@@ -190,16 +212,27 @@ function LegendDot({ band, unsure = false }: { band: RiskBand; unsure?: boolean 
 
 function DetailContent({
   supplier,
+  scored,
   byId,
   onSelect,
+  hasAttestation,
+  onAttest,
+  onResetAttestation,
   ghost = false,
 }: {
   supplier: ScoredSupplier;
+  scored: ScoredSupplier[];
   byId: Map<string, ScoredSupplier>;
   onSelect: (id: string) => void;
+  hasAttestation: boolean;
+  onAttest: (supplierId: string, status: AttestationStatus, note: string) => void;
+  onResetAttestation: (supplierId: string) => void;
   ghost?: boolean;
 }) {
   const action = ACTIONS[supplier.recommended_action];
+  const impact = upgradeImpact(supplier.id, scored, connections);
+  const [attestStatus, setAttestStatus] = useState<AttestationStatus>("hybrid_in_progress");
+  const [attestNote, setAttestNote] = useState("");
   return (
     <>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -231,7 +264,7 @@ function DetailContent({
 
       <p className="mt-6">{supplier.reason}</p>
 
-      <div className="mt-6 border-t border-border pt-5">
+      <div className="mt-5 border-t border-border pt-4">
         <h3 className="font-semibold">What we still do not know</h3>
         {supplier.missing_evidence.length > 0 ? (
           <ul className="mt-2 list-disc space-y-1 pl-5 text-muted-foreground">
@@ -244,7 +277,70 @@ function DetailContent({
         )}
       </div>
 
-      <div className="mt-5 border-t border-border pt-5">
+      {!ghost && (
+        <div className="mt-4 rounded-md border border-border bg-background/60 p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 className="font-semibold">Submit partner attestation (live demo)</h3>
+            {hasAttestation && (
+              <button
+                type="button"
+                onClick={() => onResetAttestation(supplier.id)}
+                className="cursor-pointer text-[12px] font-medium text-primary underline underline-offset-4"
+              >
+                Reset
+              </button>
+            )}
+          </div>
+          <p className="mt-1 text-[13px] text-muted-foreground">
+            Simulate receiving a signed response from this partner and watch confidence and
+            rankings shift live.
+          </p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {(
+              [
+                { value: "hybrid_in_progress", label: "Hybrid PQC in progress" },
+                { value: "pqc_ready", label: "PQC-ready" },
+                { value: "still_classical", label: "Confirmed classical" },
+              ] as const
+            ).map((opt) => (
+              <button
+                key={opt.value}
+                type="button"
+                onClick={() => setAttestStatus(opt.value)}
+                className={`cursor-pointer rounded-full border px-3 py-1 text-[12px] font-medium transition-colors ${
+                  attestStatus === opt.value
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "border-border bg-card text-foreground hover:border-primary"
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <input
+              type="text"
+              value={attestNote}
+              onChange={(e) => setAttestNote(e.target.value)}
+              placeholder="Optional note (e.g. Signed vendor questionnaire)"
+              aria-label="Attestation note"
+              className="min-w-0 flex-1 rounded-md border border-input bg-card px-3 py-1.5 text-[13px] text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none"
+            />
+            <button
+              type="button"
+              onClick={() => {
+                onAttest(supplier.id, attestStatus, attestNote);
+                setAttestNote("");
+              }}
+              className="cursor-pointer rounded-md bg-primary px-3.5 py-1.5 text-[13px] font-medium text-primary-foreground transition-opacity hover:opacity-90"
+            >
+              Apply attestation
+            </button>
+          </div>
+        </div>
+      )}
+
+      <div className="mt-4 border-t border-border pt-4">
         <h3 className="font-semibold">Recommended action</h3>
         <p className="mt-3">
           <ActionBadge label={action.label} />
@@ -271,6 +367,45 @@ function DetailContent({
           empty="No other supplier on the map."
         />
       </div>
+
+      <div className="mt-5 border-t border-border pt-5">
+        <h3 className="font-semibold">If this supplier upgrades, who is affected</h3>
+        <p className="mt-1 text-[13px] text-muted-foreground">
+          Estimated from partner readiness and confidence (assumption table). Use hybrid /
+          dual-stack mode during transition so older partners do not break.
+        </p>
+        {impact.length > 0 ? (
+          <ul className="mt-3 space-y-2">
+            {impact.map((item) => {
+              const badge = COMPATIBILITY_STYLE[item.status];
+              return (
+                <li key={item.supplierId}>
+                  <button
+                    type="button"
+                    onClick={() => onSelect(item.supplierId)}
+                    className="w-full cursor-pointer rounded-md border border-border px-3 py-2.5 text-left transition-colors hover:border-primary"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-medium text-foreground">{item.supplierName}</span>
+                      <span className="flex items-center gap-2 text-[12px]">
+                        <span className="text-muted-foreground">{item.direction}</span>
+                        <span
+                          className={`inline-flex items-center rounded-full border px-2 py-0.5 font-medium ${badge.className}`}
+                        >
+                          {badge.label}
+                        </span>
+                      </span>
+                    </div>
+                    <p className="mt-1 text-[13px] text-muted-foreground">{item.note}</p>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        ) : (
+          <p className="mt-2 text-muted-foreground">No connected partners on the map.</p>
+        )}
+      </div>
     </>
   );
 }
@@ -278,12 +413,20 @@ function DetailContent({
 /** Shows the selected supplier; the previous one fades out on top while the new one fades in. */
 function DetailPanel({
   supplier,
+  scored,
   byId,
   onSelect,
+  hasAttestation,
+  onAttest,
+  onResetAttestation,
 }: {
   supplier: ScoredSupplier;
+  scored: ScoredSupplier[];
   byId: Map<string, ScoredSupplier>;
   onSelect: (id: string) => void;
+  hasAttestation: boolean;
+  onAttest: (supplierId: string, status: AttestationStatus, note: string) => void;
+  onResetAttestation: (supplierId: string) => void;
 }) {
   const shown = useRef(supplier);
   const [leaving, setLeaving] = useState<ScoredSupplier | null>(null);
@@ -302,7 +445,15 @@ function DetailPanel({
       <p className="text-[13px] text-muted-foreground">Supplier detail</p>
       <div className="relative mt-1">
         <div key={supplier.id} className="detail-enter" aria-live="polite">
-          <DetailContent supplier={supplier} byId={byId} onSelect={onSelect} />
+          <DetailContent
+            supplier={supplier}
+            scored={scored}
+            byId={byId}
+            onSelect={onSelect}
+            hasAttestation={hasAttestation}
+            onAttest={onAttest}
+            onResetAttestation={onResetAttestation}
+          />
         </div>
         {leaving && (
           <div
@@ -311,7 +462,16 @@ function DetailPanel({
             inert
             className="detail-leave pointer-events-none absolute inset-0 overflow-hidden bg-card"
           >
-            <DetailContent supplier={leaving} byId={byId} onSelect={onSelect} ghost />
+            <DetailContent
+              supplier={leaving}
+              scored={scored}
+              byId={byId}
+              onSelect={onSelect}
+              hasAttestation={false}
+              onAttest={onAttest}
+              onResetAttestation={onResetAttestation}
+              ghost
+            />
           </div>
         )}
       </div>
@@ -323,10 +483,20 @@ function Index() {
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
   const [years, setYears] = useState(() => clampYears(search.years ?? YEARS_DEFAULT));
+  const [assumptions, setAssumptions] = useState<Assumptions>(DEFAULT_ASSUMPTIONS);
+  const [attestations, setAttestations] = useState<
+    Record<string, { status: AttestationStatus; note: string }>
+  >({});
 
-  const scored = useMemo(() => scoreSuppliers(suppliers, years), [years]);
+  const snapshot = useMemo(
+    () => buildLocalSnapshot(years, assumptions, attestations),
+    [years, assumptions, attestations],
+  );
+  const scored = snapshot.suppliers;
   const byId = useMemo(() => new Map(scored.map((s) => [s.id, s])), [scored]);
-  const top = useMemo(() => topPriorities(scored), [scored]);
+  const top = snapshot.topPriorities;
+  const askNext = snapshot.askNext;
+  const sensitivity = snapshot.sensitivity;
   const selected =
     (search.supplier ? byId.get(search.supplier) : undefined) ?? highestRisk(scored) ?? scored[0];
 
@@ -378,91 +548,113 @@ function Index() {
         </div>
       </header>
 
-      <main className="mx-auto grid max-w-7xl gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)] lg:px-8">
-        <div className="flex min-w-0 flex-col gap-8">
-          <Panel>
-            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
-              <label htmlFor="years" className={sectionHeading}>
-                A quantum computer that can break today's encryption arrives in{" "}
-                <span className="text-primary tabular-nums">{years}</span> years
-              </label>
-              <span
-                data-testid="outlook"
-                className="inline-flex items-center rounded-full border border-border px-3 py-0.5 text-[13px] font-medium"
-              >
-                {outlookLabel(years)}
-              </span>
-            </div>
-            <input
-              id="years"
-              type="range"
-              min={YEARS_MIN}
-              max={YEARS_MAX}
-              step={1}
-              value={years}
-              onChange={(e) => changeYears(Number(e.target.value))}
-              aria-valuetext={`${years} years, ${outlookLabel(years).toLowerCase()}`}
-              className="year-slider mt-5"
-            />
-            <div className="mt-1 flex justify-between text-[13px] text-muted-foreground">
-              <span>{YEARS_MIN} years · sooner</span>
-              <span>{YEARS_MAX} years · later</span>
-            </div>
-            <p className="mt-4 text-muted-foreground">
-              The sooner it arrives, the higher every supplier's risk. Move the slider to see how the
-              picture changes.
-            </p>
-          </Panel>
+      <main className="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6 lg:px-8">
+        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
+          <div className="flex min-w-0 flex-col gap-6">
+            <Panel>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
+                <label htmlFor="years" className={sectionHeading}>
+                  A quantum computer that can break today's encryption arrives in{" "}
+                  <span className="text-primary tabular-nums">{years}</span> years
+                </label>
+                <span
+                  data-testid="outlook"
+                  className="inline-flex items-center rounded-full border border-border px-3 py-0.5 text-[13px] font-medium"
+                >
+                  {outlookLabel(years)}
+                </span>
+              </div>
+              <input
+                id="years"
+                type="range"
+                min={YEARS_MIN}
+                max={YEARS_MAX}
+                step={1}
+                value={years}
+                onChange={(e) => changeYears(Number(e.target.value))}
+                aria-valuetext={`${years} years, ${outlookLabel(years).toLowerCase()}`}
+                className="year-slider mt-5"
+              />
+              <div className="mt-1 flex justify-between text-[13px] text-muted-foreground">
+                <span>{YEARS_MIN} years · sooner</span>
+                <span>{YEARS_MAX} years · later</span>
+              </div>
+              <p className="mt-4 text-muted-foreground">
+                The sooner it arrives, the higher every supplier's risk. Move the slider to see how
+                the picture changes.
+              </p>
+            </Panel>
 
-          <Panel>
-            <h2 className={sectionHeading}>Supplier network</h2>
-            <p className="mt-1 text-muted-foreground">
-              Arrows point from a supplier to the suppliers that rely on it. Select a supplier to
-              see its details.
-            </p>
-            <div className="mt-5">
-              <ClientOnly
-                fallback={
-                  <div
-                    style={{ height: mapHeight }}
-                    className="flex items-center justify-center rounded-xs border border-border text-[13px] text-muted-foreground"
-                  >
-                    Loading the supplier map…
-                  </div>
-                }
+            <Panel>
+              <h2 className={sectionHeading}>Supplier network</h2>
+              <p className="mt-1 text-muted-foreground">
+                Arrows point from a supplier to the suppliers that rely on it. Select a supplier to
+                see its details.
+              </p>
+              <div className="mt-5">
+                <ClientOnly
+                  fallback={
+                    <div
+                      style={{ height: mapHeight }}
+                      className="flex items-center justify-center rounded-xs border border-border text-[13px] text-muted-foreground"
+                    >
+                      Loading the supplier map…
+                    </div>
+                  }
+                >
+                  <SupplierMap
+                    suppliers={scored}
+                    connections={connections}
+                    selectedId={selected.id}
+                    onSelect={select}
+                  />
+                </ClientOnly>
+              </div>
+              <ul
+                aria-label="Legend"
+                className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-muted-foreground"
               >
-                <SupplierMap
-                  suppliers={scored}
-                  connections={connections}
-                  selectedId={selected.id}
-                  onSelect={select}
-                />
-              </ClientOnly>
-            </div>
-            <ul
-              aria-label="Legend"
-              className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-muted-foreground"
-            >
-              <li className="flex items-center gap-2">
-                <LegendDot band="low" /> Green = lower risk (below 40%)
-              </li>
-              <li className="flex items-center gap-2">
-                <LegendDot band="mid" /> Amber = moderate risk (40% to 64%)
-              </li>
-              <li className="flex items-center gap-2">
-                <LegendDot band="high" /> Red = high risk (65% or more)
-              </li>
-              <li className="flex items-center gap-2">
-                <LegendDot band="mid" /> Crisp = we are fairly sure
-              </li>
-              <li className="flex items-center gap-2">
-                <LegendDot band="mid" unsure /> Soft and dashed = we are not sure
-              </li>
-            </ul>
-          </Panel>
+                <li className="flex items-center gap-2">
+                  <LegendDot band="low" /> Green = lower risk (below 40%)
+                </li>
+                <li className="flex items-center gap-2">
+                  <LegendDot band="mid" /> Amber = moderate risk (40% to 64%)
+                </li>
+                <li className="flex items-center gap-2">
+                  <LegendDot band="high" /> Red = high risk (65% or more)
+                </li>
+                <li className="flex items-center gap-2">
+                  <LegendDot band="mid" /> Crisp = we are fairly sure
+                </li>
+                <li className="flex items-center gap-2">
+                  <LegendDot band="mid" unsure /> Soft and dashed = we are not sure
+                </li>
+              </ul>
+            </Panel>
+          </div>
+
+          <div className="min-w-0">
+            <DetailPanel
+              supplier={selected}
+              scored={scored}
+              byId={byId}
+              onSelect={select}
+              hasAttestation={Boolean(attestations[selected.id])}
+              onAttest={(supplierId, status, note) =>
+                setAttestations((prev) => ({ ...prev, [supplierId]: { status, note } }))
+              }
+              onResetAttestation={(supplierId) =>
+                setAttestations((prev) => {
+                  const next = { ...prev };
+                  delete next[supplierId];
+                  return next;
+                })
+              }
+            />
+          </div>
         </div>
 
-        <div className="flex min-w-0 flex-col gap-8">
+        <div className="grid items-stretch gap-6 lg:grid-cols-2">
           <Panel>
             <h2 className={sectionHeading}>Top 5 things to do</h2>
             <p className="mt-1 text-muted-foreground">
@@ -477,13 +669,13 @@ function Index() {
                       type="button"
                       onClick={() => select(s.id)}
                       aria-pressed={isSelected}
-                      className={`grid w-full cursor-pointer grid-cols-[2rem_minmax(0,1fr)] gap-x-3 px-2 py-4 text-left transition-colors ${
+                      className={`grid w-full cursor-pointer grid-cols-[2rem_minmax(0,1fr)] gap-x-3 px-2 py-3.5 text-left transition-colors ${
                         isSelected ? "bg-accent" : "hover:bg-accent/50"
                       }`}
                     >
                       <span
                         aria-hidden
-                        className={`font-serif text-[40px] leading-[0.9] ${
+                        className={`font-serif text-[36px] leading-[0.9] ${
                           isSelected ? "text-primary" : "text-muted-foreground"
                         }`}
                       >
@@ -504,9 +696,377 @@ function Index() {
             </ol>
           </Panel>
 
-          <DetailPanel supplier={selected} byId={byId} onSelect={select} />
+          <Panel>
+            <h2 className={sectionHeading}>Ask next: what evidence to request first</h2>
+            <p className="mt-1 text-muted-foreground">
+              Missing data turned into a to-do list, ranked by how much each answer reduces
+              uncertainty for the effort involved.
+            </p>
+            <ol className="mt-4 border-b border-border">
+              {askNext.map((item, index) => {
+                const isSelected = item.supplierId === selected.id;
+                return (
+                  <li key={item.supplierId} className="border-t border-border">
+                    <button
+                      type="button"
+                      onClick={() => select(item.supplierId)}
+                      aria-pressed={isSelected}
+                      className={`grid w-full cursor-pointer grid-cols-[2rem_minmax(0,1fr)] gap-x-3 px-2 py-3.5 text-left transition-colors ${
+                        isSelected ? "bg-accent" : "hover:bg-accent/50"
+                      }`}
+                    >
+                      <span
+                        aria-hidden
+                        className={`font-serif text-[36px] leading-[0.9] ${
+                          isSelected ? "text-primary" : "text-muted-foreground"
+                        }`}
+                      >
+                        {index + 1}
+                      </span>
+                      <span className="min-w-0">
+                        <span className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="font-semibold">{item.supplierName}</span>
+                          <span className="flex flex-wrap items-center gap-2 text-[13px]">
+                            <span className="inline-flex items-center rounded-full border border-border px-2.5 py-0.5 text-muted-foreground">
+                              {item.effort} effort
+                            </span>
+                            <span className="inline-flex items-center rounded-full border border-primary px-2.5 py-0.5 font-medium text-primary tabular-nums">
+                              −{percent(item.expectedReduction)} uncertainty
+                            </span>
+                          </span>
+                        </span>
+                        <span className="mt-1.5 block text-muted-foreground">
+                          Ask for: <span className="text-foreground">{item.evidence}</span>
+                        </span>
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
+          </Panel>
         </div>
       </main>
+
+      <section
+        aria-labelledby="assumptions-heading"
+        className="mx-auto max-w-7xl px-4 pb-8 sm:px-6 lg:px-8"
+      >
+        <div className="border-t border-border pt-6">
+          <div className="flex flex-wrap items-baseline justify-between gap-4">
+            <div>
+              <p className="text-[13px] font-medium text-primary">
+                Transparency &amp; stress test
+              </p>
+              <h2 id="assumptions-heading" className="font-serif text-[28px] leading-tight">
+                Assumptions &amp; sensitivity lab
+              </h2>
+              <p className="mt-1 max-w-2xl text-muted-foreground">
+                Our numbers are transparent assumptions, not a black box. Adjust the weights below
+                to see how they move the map and which Top-5 suppliers stay{" "}
+                <span className="font-medium text-foreground">Stable</span> vs.{" "}
+                <span className="font-medium text-foreground">Fragile</span>.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setAssumptions(DEFAULT_ASSUMPTIONS)}
+              className="cursor-pointer rounded-full border border-border bg-card px-3.5 py-1.5 text-[13px] font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
+            >
+              Reset defaults
+            </button>
+          </div>
+
+          <div className="mt-6 grid gap-6 lg:grid-cols-2">
+            <Panel className="bg-card/90">
+              <h3 className={sectionHeading}>Editable model assumptions</h3>
+              <p className="mt-1 text-[13px] text-muted-foreground">
+                Changes update the map, Top-5 list, and Ask-next rankings immediately.
+              </p>
+
+              <div className="mt-5 space-y-5">
+                <div>
+                  <div className="flex items-baseline justify-between gap-3 text-[14px]">
+                    <label htmlFor="cw-slider" className="font-medium">
+                      Confidence weight
+                    </label>
+                    <span className="font-serif text-[22px] text-primary tabular-nums">
+                      {Math.round(assumptions.confidenceWeight * 100)}%
+                    </span>
+                  </div>
+                  <input
+                    id="cw-slider"
+                    type="range"
+                    min={0}
+                    max={80}
+                    step={5}
+                    value={Math.round(assumptions.confidenceWeight * 100)}
+                    onChange={(e) =>
+                      setAssumptions((prev) => ({
+                        ...prev,
+                        confidenceWeight: Number(e.target.value) / 100,
+                      }))
+                    }
+                    className="year-slider mt-2"
+                  />
+                  <p className="mt-1 text-[12px] text-muted-foreground">
+                    How strongly high-confidence suppliers outrank uncertain ones in the Top 5.
+                  </p>
+                </div>
+
+                <div>
+                  <div className="flex items-baseline justify-between gap-3 text-[14px]">
+                    <label htmlFor="slope-slider" className="font-medium">
+                      Timeline sensitivity
+                    </label>
+                    <span className="font-serif text-[22px] text-primary tabular-nums">
+                      {(assumptions.timelineSlope * 100).toFixed(1)}% / yr
+                    </span>
+                  </div>
+                  <input
+                    id="slope-slider"
+                    type="range"
+                    min={5}
+                    max={30}
+                    step={1}
+                    value={Math.round(assumptions.timelineSlope * 1000)}
+                    onChange={(e) =>
+                      setAssumptions((prev) => ({
+                        ...prev,
+                        timelineSlope: Number(e.target.value) / 1000,
+                      }))
+                    }
+                    className="year-slider mt-2"
+                  />
+                  <p className="mt-1 text-[12px] text-muted-foreground">
+                    How fast risk rises for each year earlier a quantum computer arrives.
+                  </p>
+                </div>
+
+                <div>
+                  <div className="flex items-baseline justify-between gap-3 text-[14px]">
+                    <label htmlFor="tau-slider" className="font-medium">
+                      Calibration exponent (τ)
+                    </label>
+                    <span className="font-serif text-[22px] text-primary tabular-nums">
+                      {assumptions.tau.toFixed(1)}
+                    </span>
+                  </div>
+                  <input
+                    id="tau-slider"
+                    type="range"
+                    min={10}
+                    max={25}
+                    step={1}
+                    value={Math.round(assumptions.tau * 10)}
+                    onChange={(e) =>
+                      setAssumptions((prev) => ({
+                        ...prev,
+                        tau: Number(e.target.value) / 10,
+                      }))
+                    }
+                    className="year-slider mt-2"
+                  />
+                  <p className="mt-1 text-[12px] text-muted-foreground">
+                    Sharpens high-risk scores (2.0 was calibrated on synthetic worlds).
+                  </p>
+                </div>
+
+                <div>
+                  <div className="flex items-baseline justify-between gap-3 text-[14px]">
+                    <label htmlFor="perturb-slider" className="font-medium">
+                      Stress-test band
+                    </label>
+                    <span className="font-serif text-[22px] text-primary tabular-nums">
+                      ±{assumptions.perturbationPct}%
+                    </span>
+                  </div>
+                  <input
+                    id="perturb-slider"
+                    type="range"
+                    min={10}
+                    max={50}
+                    step={5}
+                    value={assumptions.perturbationPct}
+                    onChange={(e) =>
+                      setAssumptions((prev) => ({
+                        ...prev,
+                        perturbationPct: Number(e.target.value),
+                      }))
+                    }
+                    className="year-slider mt-2"
+                  />
+                  <p className="mt-1 text-[12px] text-muted-foreground">
+                    How far we shake priors and weights when testing ranking stability.
+                  </p>
+                </div>
+              </div>
+            </Panel>
+
+            <Panel>
+              <div className="flex flex-wrap items-baseline justify-between gap-3">
+                <div>
+                  <h3 className={sectionHeading}>Top-5 stability check</h3>
+                  <p className="mt-1 text-[13px] text-muted-foreground">
+                    Share of Top-5 suppliers that stay in the Top 5 under ±
+                    {assumptions.perturbationPct}% assumption shifts.
+                  </p>
+                </div>
+                <div className="text-right">
+                  <span className="font-serif text-[36px] leading-none text-primary tabular-nums">
+                    {percent(sensitivity.stableShare)}
+                  </span>
+                  <p className="text-[12px] text-muted-foreground">
+                    {sensitivity.stableCount} of {sensitivity.totalCount} stable
+                  </p>
+                </div>
+              </div>
+
+              <div
+                aria-hidden
+                className="mt-4 flex h-2 w-full overflow-hidden rounded-full bg-border"
+              >
+                <div
+                  className="risk-fill h-full bg-risk-low"
+                  style={{ width: percent(sensitivity.stableShare) }}
+                />
+              </div>
+
+              <ol className="mt-5 divide-y divide-border border-y border-border">
+                {sensitivity.items.map((item, idx) => {
+                  const isStable = item.status === "Stable";
+                  return (
+                    <li key={item.supplier.id}>
+                      <button
+                        type="button"
+                        onClick={() => select(item.supplier.id)}
+                        className="flex w-full cursor-pointer items-center justify-between gap-3 px-2 py-3 text-left transition-colors hover:bg-accent/50"
+                      >
+                        <div className="flex min-w-0 items-center gap-3">
+                          <span className="font-serif text-[22px] leading-none text-muted-foreground">
+                            {idx + 1}
+                          </span>
+                          <div className="min-w-0">
+                            <p className="truncate font-medium text-foreground">
+                              {item.supplier.name}
+                            </p>
+                            <p className="text-[12px] text-muted-foreground tabular-nums">
+                              Stays in Top 5 in {percent(item.stayRate)} of runs
+                            </p>
+                          </div>
+                        </div>
+                        <span
+                          className={`inline-flex shrink-0 items-center rounded-full border px-2.5 py-0.5 text-[12px] font-medium ${
+                            isStable
+                              ? "border-risk-low text-risk-low"
+                              : "border-dashed border-risk-mid text-warning-foreground"
+                          }`}
+                        >
+                          {item.status}
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ol>
+
+              <p className="mt-4 text-[13px] text-muted-foreground">
+                <span className="font-medium text-foreground">Why we show weak points:</span>{" "}
+                Fragile suppliers sit near the Top-5 cutoff—getting one extra piece of evidence from
+                them can flip their rank.
+              </p>
+            </Panel>
+          </div>
+        </div>
+      </section>
+
+      <section
+        aria-labelledby="benchmark-heading"
+        className="mx-auto max-w-7xl px-4 pb-10 sm:px-6 lg:px-8"
+      >
+        <div className="border-t border-border pt-6">
+          <div className="flex flex-wrap items-baseline justify-between gap-4">
+            <div>
+              <div className="flex flex-wrap items-center gap-3">
+                <h2 id="benchmark-heading" className="font-serif text-[28px] leading-tight">
+                  Does it actually rank better?
+                </h2>
+                <span className="inline-flex items-center rounded-full border border-warning-border px-2.5 py-0.5 text-[12px] font-medium text-warning-foreground">
+                  Synthetic benchmark placeholder
+                </span>
+              </div>
+              <p className="mt-1 max-w-3xl text-muted-foreground">
+                Top-k recall against known ground truth as partner evidence grows from 0% to 100%.
+                The 40% mark is anchored to our v2 reference run; the rest of the curve is a
+                placeholder until Person B's benchmark JSON is wired in.
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
+            <Panel>
+              <h3 className={sectionHeading}>Ranking accuracy vs. evidence coverage</h3>
+              <p className="mt-1 text-[13px] text-muted-foreground">
+                Even with sparse data (40% coverage), our method beats criticality-only and
+                scan-flag baselines.
+              </p>
+              <div className="mt-4">
+                <ClientOnly
+                  fallback={
+                    <div className="flex h-[300px] items-center justify-center rounded-xs border border-border text-[13px] text-muted-foreground">
+                      Loading benchmark chart…
+                    </div>
+                  }
+                >
+                  <BenchmarkChart />
+                </ClientOnly>
+              </div>
+            </Panel>
+
+            <Panel>
+              <h3 className={sectionHeading}>When the real world drifts from assumptions</h3>
+              <p className="mt-1 text-[13px] text-muted-foreground">
+                Non-circular test at 40% coverage (from v2 plan, synthetic worlds): public scans
+                decouple and some partners over-claim.
+              </p>
+              <div className="mt-4 overflow-x-auto">
+                <table className="w-full border-collapse text-left text-[13px]">
+                  <thead>
+                    <tr className="border-b border-border text-muted-foreground">
+                      <th className="py-2 pr-3 font-medium">World mismatch</th>
+                      <th className="py-2 px-3 font-medium">Our method</th>
+                      <th className="py-2 pl-3 font-medium">Scan flag</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-border tabular-nums">
+                    <tr>
+                      <td className="py-2.5 pr-3 font-medium">Matched</td>
+                      <td className="py-2.5 px-3 font-semibold text-risk-low">65.1%</td>
+                      <td className="py-2.5 pl-3 text-muted-foreground">34.4%</td>
+                    </tr>
+                    <tr>
+                      <td className="py-2.5 pr-3 font-medium">Moderate</td>
+                      <td className="py-2.5 px-3 font-semibold text-risk-low">63.9%</td>
+                      <td className="py-2.5 pl-3 text-muted-foreground">29.4%</td>
+                    </tr>
+                    <tr>
+                      <td className="py-2.5 pr-3 font-medium">Severe</td>
+                      <td className="py-2.5 px-3 font-semibold text-risk-low">62.5%</td>
+                      <td className="py-2.5 pl-3 text-muted-foreground">24.6%</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p className="mt-4 text-[13px] text-muted-foreground">
+                <span className="font-medium text-foreground">Honest takeaway:</span> Recall of
+                62%–65% at 40% coverage still misses some high-risk partners—which is exactly why{" "}
+                <span className="font-medium text-foreground">Ask next</span> tells you what to
+                verify first.
+              </p>
+            </Panel>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

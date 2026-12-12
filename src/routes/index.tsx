@@ -16,8 +16,9 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import {
   IS_LIVE_API_ENABLED,
   buildLocalSnapshot,
-  fetchBackendHealth,
+  fetchLiveSnapshot,
   submitAttestationToApi,
+  type NetworkSnapshot,
 } from "@/lib/api";
 import {
   ACTIONS,
@@ -222,6 +223,7 @@ function LegendDot({ band, unsure = false }: { band: RiskBand; unsure?: boolean 
 function DetailContent({
   supplier,
   scored,
+  activeConnections,
   byId,
   onSelect,
   hasAttestation,
@@ -231,6 +233,7 @@ function DetailContent({
 }: {
   supplier: ScoredSupplier;
   scored: ScoredSupplier[];
+  activeConnections: typeof connections;
   byId: Map<string, ScoredSupplier>;
   onSelect: (id: string) => void;
   hasAttestation: boolean;
@@ -239,7 +242,7 @@ function DetailContent({
   ghost?: boolean;
 }) {
   const action = ACTIONS[supplier.recommended_action];
-  const impact = upgradeImpact(supplier.id, scored, connections);
+  const impact = upgradeImpact(supplier.id, scored, activeConnections);
   const [attestStatus, setAttestStatus] = useState<AttestationStatus>("hybrid_in_progress");
   const [attestNote, setAttestNote] = useState("");
   return (
@@ -360,7 +363,7 @@ function DetailContent({
       <div className="mt-5 border-t border-border pt-5">
         <h3 className="font-semibold">If this supplier lags, these are affected</h3>
         <Chips
-          ids={affectedBy(supplier.id, connections)}
+          ids={affectedBy(supplier.id, activeConnections)}
           byId={byId}
           onSelect={onSelect}
           empty="No other supplier on the map relies on this one."
@@ -370,7 +373,7 @@ function DetailContent({
       <div className="mt-5 border-t border-border pt-5">
         <h3 className="font-semibold">This supplier relies on</h3>
         <Chips
-          ids={reliesOn(supplier.id, connections)}
+          ids={reliesOn(supplier.id, activeConnections)}
           byId={byId}
           onSelect={onSelect}
           empty="No other supplier on the map."
@@ -423,6 +426,7 @@ function DetailContent({
 function DetailPanel({
   supplier,
   scored,
+  activeConnections,
   byId,
   onSelect,
   hasAttestation,
@@ -431,6 +435,7 @@ function DetailPanel({
 }: {
   supplier: ScoredSupplier;
   scored: ScoredSupplier[];
+  activeConnections: typeof connections;
   byId: Map<string, ScoredSupplier>;
   onSelect: (id: string) => void;
   hasAttestation: boolean;
@@ -457,6 +462,7 @@ function DetailPanel({
           <DetailContent
             supplier={supplier}
             scored={scored}
+            activeConnections={activeConnections}
             byId={byId}
             onSelect={onSelect}
             hasAttestation={hasAttestation}
@@ -474,6 +480,7 @@ function DetailPanel({
             <DetailContent
               supplier={leaving}
               scored={scored}
+              activeConnections={activeConnections}
               byId={byId}
               onSelect={onSelect}
               hasAttestation={false}
@@ -498,32 +505,64 @@ function Index() {
   const [attestations, setAttestations] = useState<
     Record<string, { status: AttestationStatus; note: string }>
   >({});
-  const [backendConnected, setBackendConnected] = useState(false);
+  const [liveSnapshot, setLiveSnapshot] = useState<NetworkSnapshot | null>(null);
+  const [liveVersion, setLiveVersion] = useState(0);
 
   useEffect(() => {
     if (!IS_LIVE_API_ENABLED) return;
     let active = true;
-    void fetchBackendHealth().then((res) => {
-      if (active) setBackendConnected(Boolean(res));
-    });
+    void fetchLiveSnapshot(years, assumptions, mandateScope, mandateYear)
+      .then((snap) => {
+        if (active) setLiveSnapshot(snap);
+      })
+      .catch(() => {
+        if (active) setLiveSnapshot(null);
+      });
     return () => {
       active = false;
     };
-  }, []);
+  }, [years, assumptions, mandateScope, mandateYear, liveVersion]);
 
-  const snapshot = useMemo(
+  const backendConnected = Boolean(liveSnapshot);
+  const localSnapshot = useMemo(
     () => buildLocalSnapshot(years, assumptions, attestations),
     [years, assumptions, attestations],
   );
+  const snapshot = liveSnapshot ?? localSnapshot;
+  const activeConnections = snapshot.connections;
+
   const mandateSim = useMemo(
-    () => simulateMandate(snapshot.suppliers, connections, mandateScope, mandateYear),
-    [snapshot.suppliers, mandateScope, mandateYear],
+    () =>
+      liveSnapshot
+        ? {
+            suppliers: liveSnapshot.suppliers,
+            summary: {
+              scope: mandateScope,
+              targetYear: mandateYear,
+              newlyProtected: liveSnapshot.suppliers.filter((s) => s.band === "low").length,
+              bridgeNeeded: liveSnapshot.suppliers.filter((s) => s.band !== "low").length,
+              baselineAvgRisk:
+                liveSnapshot.suppliers.reduce((sum, s) => sum + s.adjusted, 0) /
+                Math.max(1, liveSnapshot.suppliers.length),
+              residualAvgRisk:
+                liveSnapshot.suppliers.reduce((sum, s) => sum + s.adjusted, 0) /
+                Math.max(1, liveSnapshot.suppliers.length),
+              mandatedIds: [],
+            },
+          }
+        : simulateMandate(localSnapshot.suppliers, activeConnections, mandateScope, mandateYear),
+    [liveSnapshot, localSnapshot.suppliers, activeConnections, mandateScope, mandateYear],
   );
   const scored = mandateSim.suppliers;
   const byId = useMemo(() => new Map(scored.map((s) => [s.id, s])), [scored]);
   const top = useMemo(
-    () => (mandateScope === "none" ? snapshot.topPriorities : topPriorities(scored)),
-    [mandateScope, snapshot.topPriorities, scored],
+    () =>
+      liveSnapshot
+        ? liveSnapshot.topPriorities
+        : mandateScope === "none"
+          ? localSnapshot.topPriorities
+          : topPriorities(scored),
+    [liveSnapshot, mandateScope, localSnapshot.topPriorities, scored],
   );
   const askNext = snapshot.askNext;
   const sensitivity = snapshot.sensitivity;
@@ -583,7 +622,9 @@ function Index() {
                       backendConnected ? "bg-risk-low" : "bg-muted-foreground"
                     }`}
                   />
-                  {backendConnected ? "FastAPI connected" : "Offline fallback"}
+                  {backendConnected
+                    ? `Live Python engine (${scored.length} partners)`
+                    : `Offline fallback (${scored.length} partners)`}
                 </span>
               )}
             </div>
@@ -651,7 +692,7 @@ function Index() {
                 >
                   <SupplierMap
                     suppliers={scored}
-                    connections={connections}
+                    connections={activeConnections}
                     selectedId={selected.id}
                     onSelect={select}
                   />
@@ -770,13 +811,16 @@ function Index() {
             <DetailPanel
               supplier={selected}
               scored={scored}
+              activeConnections={activeConnections}
               byId={byId}
               onSelect={select}
               hasAttestation={Boolean(attestations[selected.id])}
               onAttest={(supplierId, status, note) => {
                 setAttestations((prev) => ({ ...prev, [supplierId]: { status, note } }));
                 if (backendConnected) {
-                  void submitAttestationToApi(supplierId, status, note).catch(() => {});
+                  void submitAttestationToApi(supplierId, status, note)
+                    .then(() => setLiveVersion((v) => v + 1))
+                    .catch(() => {});
                 }
               }}
               onResetAttestation={(supplierId) =>
@@ -1128,7 +1172,9 @@ function Index() {
                   Does it actually rank better?
                 </h2>
                 <span className="inline-flex items-center rounded-full border border-warning-border px-2.5 py-0.5 text-[12px] font-medium text-warning-foreground">
-                  Synthetic benchmark placeholder
+                  {snapshot.benchmarkCurve
+                    ? "Person B benchmark (synthetic worlds)"
+                    : "Synthetic benchmark placeholder"}
                 </span>
               </div>
               <p className="mt-1 max-w-3xl text-muted-foreground">
@@ -1154,7 +1200,7 @@ function Index() {
                     </div>
                   }
                 >
-                  <BenchmarkChart />
+                  <BenchmarkChart data={snapshot.benchmarkCurve} />
                 </ClientOnly>
               </div>
             </Panel>

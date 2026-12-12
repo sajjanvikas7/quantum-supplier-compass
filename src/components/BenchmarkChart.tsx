@@ -32,11 +32,12 @@ export const BENCHMARK_CURVE: BenchmarkPoint[] = [
   { coverage: 100, ours: 0.89, oursNoPrior: 0.88, criticalityOnly: 0.5, scanFlag: 0.34 },
 ];
 
-export default function BenchmarkChart() {
+export default function BenchmarkChart({ data }: { data?: BenchmarkPoint[] }) {
+  const chartData = data && data.length > 0 ? data : BENCHMARK_CURVE;
   return (
     <div className="h-[300px] w-full">
       <ResponsiveContainer width="100%" height="100%">
-        <LineChart data={BENCHMARK_CURVE} margin={{ top: 12, right: 16, left: 0, bottom: 8 }}>
+        <LineChart data={chartData} margin={{ top: 12, right: 16, left: 0, bottom: 8 }}>
           <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" />
           <XAxis
             dataKey="coverage"

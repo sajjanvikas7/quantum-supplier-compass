@@ -136,7 +136,7 @@ export default function SupplierMap({ suppliers, connections, selectedId, onSele
   }, []);
 
   const narrow = width < 520;
-  const rowGap = narrow ? 128 : 116;
+  const rowGap = suppliers.length > 20 ? 96 : narrow ? 128 : 116;
   const nodeWidth = Math.max(88, Math.min(168, Math.floor((width - 2 * INSET) / 3) - 6));
   const maxRows = Math.max(
     ...[1, 2, 3].map((tier) => suppliers.filter((s) => s.tier === tier).length),

@@ -129,15 +129,24 @@ export async function fetchBackendHealth(): Promise<{ status: string } | null> {
   }
 }
 
+export function toBackendPartnerId(partnerId: string): string {
+  const match = /^S(\d{2})$/i.exec(partnerId.trim());
+  if (match) {
+    return `P-0${match[1]}`;
+  }
+  return partnerId;
+}
+
 export async function submitAttestationToApi(
   partnerId: string,
   status: AttestationStatus,
   note: string,
 ): Promise<unknown | null> {
   if (!IS_LIVE_API_ENABLED) return null;
+  const backendPartnerId = toBackendPartnerId(partnerId);
   const item: EvidenceItem = {
-    id: `ev-${partnerId}-${Date.now()}`,
-    partner_id: partnerId,
+    id: `ev-${backendPartnerId}-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+    partner_id: backendPartnerId,
     type: "attestation",
     source: "partner_portal",
     reliability: 0.85,

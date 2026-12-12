@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Supplier PQC Attestation Portal</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    body { margin: 0; padding: 2rem; background: #0f172a; color: #e2e8f0; }
+    .container { max-width: 640px; margin: 0 auto; background: #1e293b; padding: 2rem; border-radius: 12px; border: 1px solid #334155; }
+    h1 { margin-top: 0; font-size: 1.5rem; color: #f8fafc; }
+    p.sub { color: #94a3b8; font-size: 0.95rem; margin-bottom: 1.5rem; }
+    label { display: block; margin-top: 1rem; margin-bottom: 0.35rem; font-weight: 600; font-size: 0.9rem; color: #cbd5e1; }
+    select, input, textarea { width: 100%; padding: 0.6rem 0.75rem; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #f8fafc; font-size: 0.95rem; }
+    button { margin-top: 1.5rem; width: 100%; padding: 0.75rem; border: none; border-radius: 8px; background: #3b82f6; color: white; font-weight: 700; font-size: 1rem; cursor: pointer; }
+    button:hover { background: #2563eb; }
+    .result { margin-top: 1.5rem; padding: 1rem; border-radius: 8px; background: #0f172a; border: 1px solid #334155; display: none; }
+    .result.ok { border-color: #22c55e; }
+    .result.err { border-color: #ef4444; color: #fca5a5; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 0.75rem; }
+    .card { background: #1e293b; padding: 0.75rem; border-radius: 6px; }
+    .card h3 { margin: 0 0 0.4rem 0; font-size: 0.85rem; color: #94a3b8; text-transform: uppercase; }
+    .stat { font-size: 0.95rem; margin: 0.2rem 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Supplier PQC Attestation Portal</h1>
+    <p class="sub">Submit a partner attestation or questionnaire response to update quantum-readiness confidence and ranking.</p>
+
+    <form id="attestation-form">
+      <label for="partner_id">Partner</label>
+      <select id="partner_id" name="partner_id" required></select>
+
+      <label for="type">Evidence Type</label>
+      <select id="type" name="type">
+        <option value="attestation">Signed Attestation (high reliability)</option>
+        <option value="questionnaire">Self-Reported Questionnaire</option>
+      </select>
+
+      <label for="target">Cryptographic Target</label>
+      <select id="target" name="target">
+        <option value="sig">Digital Signatures (FIPS 204 ML-DSA / FIPS 205 SLH-DSA)</option>
+        <option value="kem">Key Exchange (FIPS 203 ML-KEM)</option>
+      </select>
+
+      <label for="value">Reported PQC Status</label>
+      <select id="value" name="value">
+        <option value="pqc">PQC-ready (NIST FIPS 203/204/205 or hybrid deployed)</option>
+        <option value="migrating">Transitioning (active migration roadmap)</option>
+        <option value="classical">Classical only (RSA / ECDSA / ECDH)</option>
+      </select>
+
+      <label for="reliability">Source Reliability (0.0 - 1.0)</label>
+      <input id="reliability" name="reliability" type="number" min="0" max="1" step="0.05" value="0.85" required />
+
+      <label for="source">Source / Signer Name</label>
+      <input id="source" name="source" type="text" value="supplier_security_portal" required />
+
+      <label for="notes">Notes (optional)</label>
+      <textarea id="notes" name="notes" rows="2" placeholder="e.g. Signed attestation covering document signing PKI"></textarea>
+
+      <button type="submit">Submit Attestation &amp; Recompute</button>
+    </form>
+
+    <div id="result" class="result"></div>
+  </div>
+
+  <script>
+    async function loadPartners() {
+      const res = await fetch("/network");
+      const data = await res.json();
+      const select = document.getElementById("partner_id");
+      select.innerHTML = "";
+      data.partners.forEach(p => {
+        const opt = document.createElement("option");
+        opt.value = p.id;
+        opt.textContent = `${p.id} — ${p.name} (Tier ${p.tier})`;
+        select.appendChild(opt);
+      });
+    }
+
+    document.getElementById("attestation-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const resultBox = document.getElementById("result");
+      const payload = {
+        id: `EV-PORTAL-${Date.now()}`,
+        partner_id: document.getElementById("partner_id").value,
+        type: document.getElementById("type").value,
+        source: document.getElementById("source").value,
+        reliability: parseFloat(document.getElementById("reliability").value),
+        observed_at: new Date().toISOString(),
+        observed_value: {
+          target: document.getElementById("target").value,
+          value: document.getElementById("value").value,
+          age_years: 0.0
+        },
+        notes: document.getElementById("notes").value || null
+      };
+
+      const res = await fetch("/evidence", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const body = await res.json();
+      resultBox.style.display = "block";
+
+      if (!res.ok) {
+        resultBox.className = "result err";
+        resultBox.textContent = `Error (${res.status}): ${body.detail || JSON.stringify(body)}`;
+        return;
+      }
+
+      const b = body.before;
+      const a = body.after;
+      resultBox.className = "result ok";
+      resultBox.innerHTML = `
+        <strong>Attestation accepted (${payload.id}) — Assessments recomputed</strong>
+        <div class="grid">
+          <div class="card">
+            <h3>Before</h3>
+            <div class="stat">Confidence: ${(b.assessment.confidence * 100).toFixed(1)}%</div>
+            <div class="stat">Risk (central): ${b.assessment.risk.central.toFixed(3)}</div>
+            <div class="stat">Rank: #${b.rank}</div>
+          </div>
+          <div class="card">
+            <h3>After</h3>
+            <div class="stat">Confidence: ${(a.assessment.confidence * 100).toFixed(1)}%</div>
+            <div class="stat">Risk (central): ${a.assessment.risk.central.toFixed(3)}</div>
+            <div class="stat">Rank: #${a.rank}</div>
+          </div>
+        </div>
+      `;
+    });
+
+    loadPartners();
+  </script>
+</body>
+</html>

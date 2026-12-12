@@ -1,7 +1,7 @@
 import time
 import numpy as np
 from engine import *
-from .synth import make_world, true_risk
+from synth import make_world, true_risk
 
 def tiny():
     a = Partner("A", "A", 2, 5.0, [Flow("a1", "quality_record", "B", 25, 1, 1)])

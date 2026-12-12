@@ -1,0 +1,904 @@
+{
+  "synthetic_disclaimer": "Synthetic-data benchmark curve measuring Person A's engine vs baselines across 0% to 100% evidence coverage.",
+  "settings": {
+    "n_suppliers": 50,
+    "top_k": 10,
+    "n_worlds": 40,
+    "seed": 8000,
+    "mismatch_level": "moderate",
+    "tau": 1.0
+  },
+  "curve": [
+    {
+      "coverage": 0.0,
+      "methods": {
+        "our_method": {
+          "display_name": "Our Method (Person A Engine)",
+          "top_k_recall": {
+            "mean": 0.7575,
+            "std": 0.1217,
+            "ci_half_width": 0.0389,
+            "ci_low": 0.7186,
+            "ci_high": 0.7964,
+            "n": 40
+          },
+          "spearman": {
+            "mean": 0.6314,
+            "std": 0.1098,
+            "ci_half_width": 0.0351,
+            "ci_low": 0.5963,
+            "ci_high": 0.6665,
+            "n": 40
+          }
+        },
+        "our_method_no_priors": {
+          "display_name": "Our Method, No Priors",
+          "top_k_recall": {
+            "mean": 0.7475,
+            "std": 0.1132,
+            "ci_half_width": 0.0362,
+            "ci_low": 0.7113,
+            "ci_high": 0.7837,
+            "n": 40
+          },
+          "spearman": {
+            "mean": 0.6016,
+            "std": 0.128,
+            "ci_half_width": 0.041,
+            "ci_low": 0.5607,
+            "ci_high": 0.6426,
+            "n": 40
+          }
+        },
+        "criticality_only": {
+          "display_name": "Criticality Only",
+          "top_k_recall": {
+            "mean": 0.5275,
+            "std": 0.1467,
+            "ci_half_width": 0.0469,
+            "ci_low": 0.4806,
+            "ci_high": 0.5744,
+            "n": 40
+          },
+          "spearman": {
+            "mean": 0.3494,
+            "std": 0.1553,
+            "ci_half_width": 0.0497,
+            "ci_low": 0.2997,
+            "ci_high": 0.3991,
+            "n": 40
+          }
+        },
+        "naive_rsa_scan": {
+          "display_name": "Naive 'RSA = Vulnerable' Scan Flag",
+          "top_k_recall": {
+            "mean": 0.2075,
+            "std": 0.1071,
+            "ci_half_width": 0.0343,
+            "ci_low": 0.1732,
+            "ci_high": 0.2418,
+            "n": 40
+          },
+          "spearman": {
+            "mean": 0.0011,
+            "std": 0.1625,
+            "ci_half_width": 0.052,
+            "ci_low": -0.0508,
+            "ci_high": 0.0531,
+            "n": 40
+          }
+        }
+      }
+    },
+    {
+      "coverage": 0.1,
+      "methods": {
+        "our_method": {
+          "display_name": "Our Method (Person A Engine)",
+          "top_k_recall": {
+            "mean": 0.7525,
+            "std": 0.1154,
+            "ci_half_width": 0.0369,
+            "ci_low": 0.7156,
+            "ci_high": 0.7894,
+            "n": 40
+          },
+          "spearman": {
+            "mean": 0.6612,
+            "std": 0.1031,
+            "ci_half_width": 0.033,
+            "ci_low": 0.6282,
+            "ci_high": 0.6941,
+            "n": 40
+          }
+        },
+        "our_method_no_priors": {
+          "display_name": "Our Method, No Priors",
+          "top_k_recall": {
+            "mean": 0.705,
+            "std": 0.1154,
+            "ci_half_width": 0.0369,
+            "ci_low": 0.6681,
+            "ci_high": 0.7419,
+            "n": 40
+          },
+          "spearman": {
+            "mean": 0.6304,
+            "std": 0.1184,
+            "ci_half_width": 0.0379,
+            "ci_low": 0.5925,
+            "ci_high": 0.6682,
+            "n": 40
+          }
+        },
+        "criticality_only": {
+          "display_name": "Criticality Only",
+          "top_k_recall": {
+            "mean": 0.5275,
+            "std": 0.1467,
+            "ci_half_width": 0.0469,
+            "ci_low": 0.4806,
+            "ci_high": 0.5744,
+            "n": 40
+          },
+          "spearman": {
+            "mean": 0.3494,
+            "std": 0.1553,
+            "ci_half_width": 0.0497,
+            "ci_low": 0.2997,
+            "ci_high": 0.3991,
+            "n": 40
+          }
+        },
+        "naive_rsa_scan": {
+          "display_name": "Naive 'RSA = Vulnerable' Scan Flag",
+          "top_k_recall": {
+            "mean": 0.21,
+            "std": 0.1033,
+            "ci_half_width": 0.033,
+            "ci_low": 0.177,
+            "ci_high": 0.243,
+            "n": 40
+          },
+          "spearman": {
+            "mean": 0.0161,
+            "std": 0.1544,
+            "ci_half_width": 0.0494,
+            "ci_low": -0.0332,
+            "ci_high": 0.0655,
+            "n": 40
+          }
+        }
+      }
+    },
+    {
+      "coverage": 0.2,
+      "methods": {
+        "our_method": {
+          "display_name": "Our Method (Person A Engine)",
+          "top_k_recall": {
+            "mean": 0.7475,
+            "std": 0.1219,
+            "ci_half_width": 0.039,
+            "ci_low": 0.7085,
+            "ci_high": 0.7865,
+            "n": 40
+          },
+          "spearman": {
+            "mean": 0.6847,
+            "std": 0.1017,
+            "ci_half_width": 0.0325,
+            "ci_low": 0.6522,
+            "ci_high": 0.7172,
+            "n": 40
+          }
+        },
+        "our_method_no_priors": {
+          "display_name": "Our Method, No Priors",
+          "top_k_recall": {
+            "mean": 0.665,
+            "std": 0.1424,
+            "ci_half_width": 0.0455,
+            "ci_low": 0.6195,
+            "ci_high": 0.7105,
+            "n": 40
+          },
+          "spearman": {
+            "mean": 0.6549,
+            "std": 0.1085,
+            "ci_half_width": 0.0347,
+            "ci_low": 0.6202,
+            "ci_high": 0.6896,
+            "n": 40
+          }
+        },
+        "criticality_only": {
+          "display_name": "Criticality Only",
+          "top_k_recall": {
+            "mean": 0.5275,
+            "std": 0.1467,
+            "ci_half_width": 0.0469,
+            "ci_low": 0.4806,
+            "ci_high": 0.5744,
+            "n": 40
+          },
+          "spearman": {
+            "mean": 0.3494,
+            "std": 0.1553,
+            "ci_half_width": 0.0497,
+            "ci_low": 0.2997,
+            "ci_high": 0.3991,
+            "n": 40
+          }
+        },
+        "naive_rsa_scan": {
+          "display_name": "Naive 'RSA = Vulnerable' Scan Flag",
+          "top_k_recall": {
+            "mean": 0.22,
+            "std": 0.1091,
+            "ci_half_width": 0.0349,
+            "ci_low": 0.1851,
+            "ci_high": 0.2549,
+            "n": 40
+          },
+          "spearman": {
+            "mean": 0.0573,
+            "std": 0.1367,
+            "ci_half_width": 0.0437,
+            "ci_low": 0.0136,
+            "ci_high": 0.101,
+            "n": 40
+          }
+        }
+      }
+    },
+    {
+      "coverage": 0.3,
+      "methods": {
+        "our_method": {
+          "display_name": "Our Method (Person A Engine)",
+          "top_k_recall": {
+            "mean": 0.71,
+            "std": 0.115,
+            "ci_half_width": 0.0368,
+            "ci_low": 0.6732,
+            "ci_high": 0.7468,
+            "n": 40
+          },
+          "spearman": {
+            "mean": 0.6939,
+            "std": 0.0888,
+            "ci_half_width": 0.0284,
+            "ci_low": 0.6655,
+            "ci_high": 0.7223,
+            "n": 40
+          }
+        },
+        "our_method_no_priors": {
+          "display_name": "Our Method, No Priors",
+          "top_k_recall": {
+            "mean": 0.62,
+            "std": 0.1285,
+            "ci_half_width": 0.0411,
+            "ci_low": 0.5789,
+            "ci_high": 0.6611,
+            "n": 40
+          },
+          "spearman": {
+            "mean": 0.6648,
+            "std": 0.0968,
+            "ci_half_width": 0.031,
+            "ci_low": 0.6338,
+            "ci_high": 0.6957,
+            "n": 40
+          }
+        },
+        "criticality_only": {
+          "display_name": "Criticality Only",
+          "top_k_recall": {
+            "mean": 0.5275,
+            "std": 0.1467,
+            "ci_half_width": 0.0469,
+            "ci_low": 0.4806,
+            "ci_high": 0.5744,
+            "n": 40
+          },
+          "spearman": {
+            "mean": 0.3494,
+            "std": 0.1553,
+            "ci_half_width": 0.0497,
+            "ci_low": 0.2997,
+            "ci_high": 0.3991,
+            "n": 40
+          }
+        },
+        "naive_rsa_scan": {
+          "display_name": "Naive 'RSA = Vulnerable' Scan Flag",
+          "top_k_recall": {
+            "mean": 0.225,
+            "std": 0.1316,
+            "ci_half_width": 0.0421,
+            "ci_low": 0.1829,
+            "ci_high": 0.2671,
+            "n": 40
+          },
+          "spearman": {
+            "mean": 0.0591,
+            "std": 0.1735,
+            "ci_half_width": 0.0555,
+            "ci_low": 0.0036,
+            "ci_high": 0.1146,
+            "n": 40
+          }
+        }
+      }
+    },
+    {
+      "coverage": 0.4,
+      "methods": {
+        "our_method": {
+          "display_name": "Our Method (Person A Engine)",
+          "top_k_recall": {
+            "mean": 0.7175,
+            "std": 0.101,
+            "ci_half_width": 0.0323,
+            "ci_low": 0.6852,
+            "ci_high": 0.7498,
+            "n": 40
+          },
+          "spearman": {
+            "mean": 0.7305,
+            "std": 0.0618,
+            "ci_half_width": 0.0198,
+            "ci_low": 0.7107,
+            "ci_high": 0.7503,
+            "n": 40
+          }
+        },
+        "our_method_no_priors": {
+          "display_name": "Our Method, No Priors",
+          "top_k_recall": {
+            "mean": 0.6025,
+            "std": 0.1476,
+            "ci_half_width": 0.0472,
+            "ci_low": 0.5553,
+            "ci_high": 0.6497,
+            "n": 40
+          },
+          "spearman": {
+            "mean": 0.6949,
+            "std": 0.0702,
+            "ci_half_width": 0.0225,
+            "ci_low": 0.6724,
+            "ci_high": 0.7173,
+            "n": 40
+          }
+        },
+        "criticality_only": {
+          "display_name": "Criticality Only",
+          "top_k_recall": {
+            "mean": 0.5275,
+            "std": 0.1467,
+            "ci_half_width": 0.0469,
+            "ci_low": 0.4806,
+            "ci_high": 0.5744,
+            "n": 40
+          },
+          "spearman": {
+            "mean": 0.3494,
+            "std": 0.1553,
+            "ci_half_width": 0.0497,
+            "ci_low": 0.2997,
+            "ci_high": 0.3991,
+            "n": 40
+          }
+        },
+        "naive_rsa_scan": {
+          "display_name": "Naive 'RSA = Vulnerable' Scan Flag",
+          "top_k_recall": {
+            "mean": 0.2325,
+            "std": 0.1248,
+            "ci_half_width": 0.0399,
+            "ci_low": 0.1926,
+            "ci_high": 0.2724,
+            "n": 40
+          },
+          "spearman": {
+            "mean": 0.1301,
+            "std": 0.1537,
+            "ci_half_width": 0.0492,
+            "ci_low": 0.0809,
+            "ci_high": 0.1792,
+            "n": 40
+          }
+        }
+      }
+    },
+    {
+      "coverage": 0.5,
+      "methods": {
+        "our_method": {
+          "display_name": "Our Method (Person A Engine)",
+          "top_k_recall": {
+            "mean": 0.725,
+            "std": 0.1056,
+            "ci_half_width": 0.0338,
+            "ci_low": 0.6912,
+            "ci_high": 0.7588,
+            "n": 40
+          },
+          "spearman": {
+            "mean": 0.7559,
+            "std": 0.093,
+            "ci_half_width": 0.0297,
+            "ci_low": 0.7261,
+            "ci_high": 0.7856,
+            "n": 40
+          }
+        },
+        "our_method_no_priors": {
+          "display_name": "Our Method, No Priors",
+          "top_k_recall": {
+            "mean": 0.5975,
+            "std": 0.1,
+            "ci_half_width": 0.032,
+            "ci_low": 0.5655,
+            "ci_high": 0.6295,
+            "n": 40
+          },
+          "spearman": {
+            "mean": 0.7254,
+            "std": 0.0939,
+            "ci_half_width": 0.03,
+            "ci_low": 0.6954,
+            "ci_high": 0.7555,
+            "n": 40
+          }
+        },
+        "criticality_only": {
+          "display_name": "Criticality Only",
+          "top_k_recall": {
+            "mean": 0.5275,
+            "std": 0.1467,
+            "ci_half_width": 0.0469,
+            "ci_low": 0.4806,
+            "ci_high": 0.5744,
+            "n": 40
+          },
+          "spearman": {
+            "mean": 0.3494,
+            "std": 0.1553,
+            "ci_half_width": 0.0497,
+            "ci_low": 0.2997,
+            "ci_high": 0.3991,
+            "n": 40
+          }
+        },
+        "naive_rsa_scan": {
+          "display_name": "Naive 'RSA = Vulnerable' Scan Flag",
+          "top_k_recall": {
+            "mean": 0.2825,
+            "std": 0.113,
+            "ci_half_width": 0.0361,
+            "ci_low": 0.2464,
+            "ci_high": 0.3186,
+            "n": 40
+          },
+          "spearman": {
+            "mean": 0.1678,
+            "std": 0.152,
+            "ci_half_width": 0.0486,
+            "ci_low": 0.1191,
+            "ci_high": 0.2164,
+            "n": 40
+          }
+        }
+      }
+    },
+    {
+      "coverage": 0.6,
+      "methods": {
+        "our_method": {
+          "display_name": "Our Method (Person A Engine)",
+          "top_k_recall": {
+            "mean": 0.7625,
+            "std": 0.1125,
+            "ci_half_width": 0.036,
+            "ci_low": 0.7265,
+            "ci_high": 0.7985,
+            "n": 40
+          },
+          "spearman": {
+            "mean": 0.7805,
+            "std": 0.0702,
+            "ci_half_width": 0.0224,
+            "ci_low": 0.758,
+            "ci_high": 0.8029,
+            "n": 40
+          }
+        },
+        "our_method_no_priors": {
+          "display_name": "Our Method, No Priors",
+          "top_k_recall": {
+            "mean": 0.62,
+            "std": 0.1224,
+            "ci_half_width": 0.0391,
+            "ci_low": 0.5809,
+            "ci_high": 0.6591,
+            "n": 40
+          },
+          "spearman": {
+            "mean": 0.7458,
+            "std": 0.0655,
+            "ci_half_width": 0.021,
+            "ci_low": 0.7248,
+            "ci_high": 0.7667,
+            "n": 40
+          }
+        },
+        "criticality_only": {
+          "display_name": "Criticality Only",
+          "top_k_recall": {
+            "mean": 0.5275,
+            "std": 0.1467,
+            "ci_half_width": 0.0469,
+            "ci_low": 0.4806,
+            "ci_high": 0.5744,
+            "n": 40
+          },
+          "spearman": {
+            "mean": 0.3494,
+            "std": 0.1553,
+            "ci_half_width": 0.0497,
+            "ci_low": 0.2997,
+            "ci_high": 0.3991,
+            "n": 40
+          }
+        },
+        "naive_rsa_scan": {
+          "display_name": "Naive 'RSA = Vulnerable' Scan Flag",
+          "top_k_recall": {
+            "mean": 0.27,
+            "std": 0.1244,
+            "ci_half_width": 0.0398,
+            "ci_low": 0.2302,
+            "ci_high": 0.3098,
+            "n": 40
+          },
+          "spearman": {
+            "mean": 0.1688,
+            "std": 0.1569,
+            "ci_half_width": 0.0502,
+            "ci_low": 0.1186,
+            "ci_high": 0.219,
+            "n": 40
+          }
+        }
+      }
+    },
+    {
+      "coverage": 0.7,
+      "methods": {
+        "our_method": {
+          "display_name": "Our Method (Person A Engine)",
+          "top_k_recall": {
+            "mean": 0.7325,
+            "std": 0.0944,
+            "ci_half_width": 0.0302,
+            "ci_low": 0.7023,
+            "ci_high": 0.7627,
+            "n": 40
+          },
+          "spearman": {
+            "mean": 0.7984,
+            "std": 0.0832,
+            "ci_half_width": 0.0266,
+            "ci_low": 0.7718,
+            "ci_high": 0.825,
+            "n": 40
+          }
+        },
+        "our_method_no_priors": {
+          "display_name": "Our Method, No Priors",
+          "top_k_recall": {
+            "mean": 0.6225,
+            "std": 0.1,
+            "ci_half_width": 0.032,
+            "ci_low": 0.5905,
+            "ci_high": 0.6545,
+            "n": 40
+          },
+          "spearman": {
+            "mean": 0.7679,
+            "std": 0.0758,
+            "ci_half_width": 0.0242,
+            "ci_low": 0.7437,
+            "ci_high": 0.7921,
+            "n": 40
+          }
+        },
+        "criticality_only": {
+          "display_name": "Criticality Only",
+          "top_k_recall": {
+            "mean": 0.5275,
+            "std": 0.1467,
+            "ci_half_width": 0.0469,
+            "ci_low": 0.4806,
+            "ci_high": 0.5744,
+            "n": 40
+          },
+          "spearman": {
+            "mean": 0.3494,
+            "std": 0.1553,
+            "ci_half_width": 0.0497,
+            "ci_low": 0.2997,
+            "ci_high": 0.3991,
+            "n": 40
+          }
+        },
+        "naive_rsa_scan": {
+          "display_name": "Naive 'RSA = Vulnerable' Scan Flag",
+          "top_k_recall": {
+            "mean": 0.28,
+            "std": 0.1344,
+            "ci_half_width": 0.043,
+            "ci_low": 0.237,
+            "ci_high": 0.323,
+            "n": 40
+          },
+          "spearman": {
+            "mean": 0.2113,
+            "std": 0.1456,
+            "ci_half_width": 0.0466,
+            "ci_low": 0.1648,
+            "ci_high": 0.2579,
+            "n": 40
+          }
+        }
+      }
+    },
+    {
+      "coverage": 0.8,
+      "methods": {
+        "our_method": {
+          "display_name": "Our Method (Person A Engine)",
+          "top_k_recall": {
+            "mean": 0.7575,
+            "std": 0.1217,
+            "ci_half_width": 0.0389,
+            "ci_low": 0.7186,
+            "ci_high": 0.7964,
+            "n": 40
+          },
+          "spearman": {
+            "mean": 0.8172,
+            "std": 0.0701,
+            "ci_half_width": 0.0224,
+            "ci_low": 0.7948,
+            "ci_high": 0.8396,
+            "n": 40
+          }
+        },
+        "our_method_no_priors": {
+          "display_name": "Our Method, No Priors",
+          "top_k_recall": {
+            "mean": 0.6475,
+            "std": 0.1261,
+            "ci_half_width": 0.0403,
+            "ci_low": 0.6072,
+            "ci_high": 0.6878,
+            "n": 40
+          },
+          "spearman": {
+            "mean": 0.7874,
+            "std": 0.0687,
+            "ci_half_width": 0.022,
+            "ci_low": 0.7654,
+            "ci_high": 0.8094,
+            "n": 40
+          }
+        },
+        "criticality_only": {
+          "display_name": "Criticality Only",
+          "top_k_recall": {
+            "mean": 0.5275,
+            "std": 0.1467,
+            "ci_half_width": 0.0469,
+            "ci_low": 0.4806,
+            "ci_high": 0.5744,
+            "n": 40
+          },
+          "spearman": {
+            "mean": 0.3494,
+            "std": 0.1553,
+            "ci_half_width": 0.0497,
+            "ci_low": 0.2997,
+            "ci_high": 0.3991,
+            "n": 40
+          }
+        },
+        "naive_rsa_scan": {
+          "display_name": "Naive 'RSA = Vulnerable' Scan Flag",
+          "top_k_recall": {
+            "mean": 0.2775,
+            "std": 0.125,
+            "ci_half_width": 0.04,
+            "ci_low": 0.2375,
+            "ci_high": 0.3175,
+            "n": 40
+          },
+          "spearman": {
+            "mean": 0.257,
+            "std": 0.1301,
+            "ci_half_width": 0.0416,
+            "ci_low": 0.2154,
+            "ci_high": 0.2986,
+            "n": 40
+          }
+        }
+      }
+    },
+    {
+      "coverage": 0.9,
+      "methods": {
+        "our_method": {
+          "display_name": "Our Method (Person A Engine)",
+          "top_k_recall": {
+            "mean": 0.79,
+            "std": 0.1128,
+            "ci_half_width": 0.0361,
+            "ci_low": 0.7539,
+            "ci_high": 0.8261,
+            "n": 40
+          },
+          "spearman": {
+            "mean": 0.8549,
+            "std": 0.0597,
+            "ci_half_width": 0.0191,
+            "ci_low": 0.8358,
+            "ci_high": 0.874,
+            "n": 40
+          }
+        },
+        "our_method_no_priors": {
+          "display_name": "Our Method, No Priors",
+          "top_k_recall": {
+            "mean": 0.695,
+            "std": 0.1319,
+            "ci_half_width": 0.0422,
+            "ci_low": 0.6528,
+            "ci_high": 0.7372,
+            "n": 40
+          },
+          "spearman": {
+            "mean": 0.8266,
+            "std": 0.0591,
+            "ci_half_width": 0.0189,
+            "ci_low": 0.8077,
+            "ci_high": 0.8455,
+            "n": 40
+          }
+        },
+        "criticality_only": {
+          "display_name": "Criticality Only",
+          "top_k_recall": {
+            "mean": 0.5275,
+            "std": 0.1467,
+            "ci_half_width": 0.0469,
+            "ci_low": 0.4806,
+            "ci_high": 0.5744,
+            "n": 40
+          },
+          "spearman": {
+            "mean": 0.3494,
+            "std": 0.1553,
+            "ci_half_width": 0.0497,
+            "ci_low": 0.2997,
+            "ci_high": 0.3991,
+            "n": 40
+          }
+        },
+        "naive_rsa_scan": {
+          "display_name": "Naive 'RSA = Vulnerable' Scan Flag",
+          "top_k_recall": {
+            "mean": 0.29,
+            "std": 0.1105,
+            "ci_half_width": 0.0353,
+            "ci_low": 0.2547,
+            "ci_high": 0.3253,
+            "n": 40
+          },
+          "spearman": {
+            "mean": 0.2904,
+            "std": 0.1519,
+            "ci_half_width": 0.0486,
+            "ci_low": 0.2419,
+            "ci_high": 0.339,
+            "n": 40
+          }
+        }
+      }
+    },
+    {
+      "coverage": 1.0,
+      "methods": {
+        "our_method": {
+          "display_name": "Our Method (Person A Engine)",
+          "top_k_recall": {
+            "mean": 0.7925,
+            "std": 0.1071,
+            "ci_half_width": 0.0343,
+            "ci_low": 0.7582,
+            "ci_high": 0.8268,
+            "n": 40
+          },
+          "spearman": {
+            "mean": 0.8711,
+            "std": 0.0539,
+            "ci_half_width": 0.0173,
+            "ci_low": 0.8538,
+            "ci_high": 0.8883,
+            "n": 40
+          }
+        },
+        "our_method_no_priors": {
+          "display_name": "Our Method, No Priors",
+          "top_k_recall": {
+            "mean": 0.7275,
+            "std": 0.1198,
+            "ci_half_width": 0.0383,
+            "ci_low": 0.6892,
+            "ci_high": 0.7658,
+            "n": 40
+          },
+          "spearman": {
+            "mean": 0.8453,
+            "std": 0.0525,
+            "ci_half_width": 0.0168,
+            "ci_low": 0.8285,
+            "ci_high": 0.8621,
+            "n": 40
+          }
+        },
+        "criticality_only": {
+          "display_name": "Criticality Only",
+          "top_k_recall": {
+            "mean": 0.5275,
+            "std": 0.1467,
+            "ci_half_width": 0.0469,
+            "ci_low": 0.4806,
+            "ci_high": 0.5744,
+            "n": 40
+          },
+          "spearman": {
+            "mean": 0.3494,
+            "std": 0.1553,
+            "ci_half_width": 0.0497,
+            "ci_low": 0.2997,
+            "ci_high": 0.3991,
+            "n": 40
+          }
+        },
+        "naive_rsa_scan": {
+          "display_name": "Naive 'RSA = Vulnerable' Scan Flag",
+          "top_k_recall": {
+            "mean": 0.295,
+            "std": 0.1061,
+            "ci_half_width": 0.0339,
+            "ci_low": 0.2611,
+            "ci_high": 0.3289,
+            "n": 40
+          },
+          "spearman": {
+            "mean": 0.3445,
+            "std": 0.1251,
+            "ci_half_width": 0.04,
+            "ci_low": 0.3045,
+            "ci_high": 0.3845,
+            "n": 40
+          }
+        }
+      }
+    }
+  ]
+}

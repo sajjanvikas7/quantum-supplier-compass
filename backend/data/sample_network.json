@@ -1,0 +1,1654 @@
+{
+ "partners": [
+  {
+   "id": "P00",
+   "name": "Partner 0",
+   "tier": 3,
+   "migration_time_years": 3.1,
+   "flows": [
+    {
+     "id": "P00-f0",
+     "type": "certificate_of_origin",
+     "to": "P23",
+     "lifetime_years": 24.6,
+     "weight": 1.94,
+     "criticality": 0.88
+    },
+    {
+     "id": "P00-f1",
+     "type": "signed_bill_of_lading",
+     "to": "P02",
+     "lifetime_years": 12.1,
+     "weight": 0.98,
+     "criticality": 0.29
+    },
+    {
+     "id": "P00-f2",
+     "type": "certificate_of_origin",
+     "to": "P02",
+     "lifetime_years": 24.5,
+     "weight": 0.97,
+     "criticality": 0.89
+    },
+    {
+     "id": "P00-f3",
+     "type": "quality_record",
+     "to": "P25",
+     "lifetime_years": 21.3,
+     "weight": 1.65,
+     "criticality": 0.91
+    }
+   ]
+  },
+  {
+   "id": "P01",
+   "name": "Partner 1",
+   "tier": 3,
+   "migration_time_years": 5.5,
+   "flows": [
+    {
+     "id": "P01-f0",
+     "type": "device_identity",
+     "to": "P18",
+     "lifetime_years": 20.1,
+     "weight": 1.74,
+     "criticality": 0.84
+    },
+    {
+     "id": "P01-f1",
+     "type": "certificate_of_origin",
+     "to": "P15",
+     "lifetime_years": 22.5,
+     "weight": 1.8,
+     "criticality": 0.91
+    },
+    {
+     "id": "P01-f2",
+     "type": "signed_bill_of_lading",
+     "to": "P06",
+     "lifetime_years": 3.7,
+     "weight": 1.48,
+     "criticality": 0.37
+    },
+    {
+     "id": "P01-f3",
+     "type": "quality_record",
+     "to": "P07",
+     "lifetime_years": 29.4,
+     "weight": 1.07,
+     "criticality": 0.4
+    }
+   ]
+  },
+  {
+   "id": "P02",
+   "name": "Partner 2",
+   "tier": 3,
+   "migration_time_years": 2.5,
+   "flows": [
+    {
+     "id": "P02-f0",
+     "type": "certificate_of_origin",
+     "to": "P22",
+     "lifetime_years": 9.7,
+     "weight": 0.99,
+     "criticality": 0.57
+    },
+    {
+     "id": "P02-f1",
+     "type": "quality_record",
+     "to": "P09",
+     "lifetime_years": 27.5,
+     "weight": 1.37,
+     "criticality": 0.44
+    },
+    {
+     "id": "P02-f2",
+     "type": "signed_bill_of_lading",
+     "to": "P04",
+     "lifetime_years": 23.6,
+     "weight": 0.7,
+     "criticality": 0.31
+    }
+   ]
+  },
+  {
+   "id": "P03",
+   "name": "Partner 3",
+   "tier": 2,
+   "migration_time_years": 5.7,
+   "flows": [
+    {
+     "id": "P03-f0",
+     "type": "quality_record",
+     "to": "P00",
+     "lifetime_years": 28.8,
+     "weight": 1.06,
+     "criticality": 0.77
+    },
+    {
+     "id": "P03-f1",
+     "type": "signed_bill_of_lading",
+     "to": "P18",
+     "lifetime_years": 22.6,
+     "weight": 1.66,
+     "criticality": 0.86
+    }
+   ]
+  },
+  {
+   "id": "P04",
+   "name": "Partner 4",
+   "tier": 2,
+   "migration_time_years": 6.3,
+   "flows": [
+    {
+     "id": "P04-f0",
+     "type": "quality_record",
+     "to": "P35",
+     "lifetime_years": 21.8,
+     "weight": 1.7,
+     "criticality": 0.72
+    },
+    {
+     "id": "P04-f1",
+     "type": "signed_bill_of_lading",
+     "to": "P05",
+     "lifetime_years": 29.9,
+     "weight": 1.91,
+     "criticality": 0.87
+    },
+    {
+     "id": "P04-f2",
+     "type": "signed_bill_of_lading",
+     "to": "P29",
+     "lifetime_years": 13.7,
+     "weight": 1.46,
+     "criticality": 0.35
+    }
+   ]
+  },
+  {
+   "id": "P05",
+   "name": "Partner 5",
+   "tier": 3,
+   "migration_time_years": 8.8,
+   "flows": [
+    {
+     "id": "P05-f0",
+     "type": "quality_record",
+     "to": "P14",
+     "lifetime_years": 20.3,
+     "weight": 1.77,
+     "criticality": 0.63
+    },
+    {
+     "id": "P05-f1",
+     "type": "certificate_of_origin",
+     "to": "P04",
+     "lifetime_years": 17.8,
+     "weight": 1.58,
+     "criticality": 0.51
+    },
+    {
+     "id": "P05-f2",
+     "type": "partner_api",
+     "to": "P01",
+     "lifetime_years": 27.8,
+     "weight": 1.08,
+     "criticality": 0.31
+    },
+    {
+     "id": "P05-f3",
+     "type": "device_identity",
+     "to": "P01",
+     "lifetime_years": 29.8,
+     "weight": 0.72,
+     "criticality": 0.77
+    }
+   ]
+  },
+  {
+   "id": "P06",
+   "name": "Partner 6",
+   "tier": 1,
+   "migration_time_years": 3.8,
+   "flows": [
+    {
+     "id": "P06-f0",
+     "type": "partner_api",
+     "to": "P30",
+     "lifetime_years": 27.7,
+     "weight": 0.83,
+     "criticality": 0.82
+    },
+    {
+     "id": "P06-f1",
+     "type": "signed_bill_of_lading",
+     "to": "P08",
+     "lifetime_years": 15.8,
+     "weight": 0.55,
+     "criticality": 0.45
+    },
+    {
+     "id": "P06-f2",
+     "type": "certificate_of_origin",
+     "to": "P02",
+     "lifetime_years": 22.4,
+     "weight": 1.18,
+     "criticality": 0.25
+    },
+    {
+     "id": "P06-f3",
+     "type": "partner_api",
+     "to": "P13",
+     "lifetime_years": 27.0,
+     "weight": 1.87,
+     "criticality": 0.4
+    }
+   ]
+  },
+  {
+   "id": "P07",
+   "name": "Partner 7",
+   "tier": 3,
+   "migration_time_years": 3.4,
+   "flows": [
+    {
+     "id": "P07-f0",
+     "type": "signed_bill_of_lading",
+     "to": "P37",
+     "lifetime_years": 21.1,
+     "weight": 0.9,
+     "criticality": 0.62
+    },
+    {
+     "id": "P07-f1",
+     "type": "certificate_of_origin",
+     "to": "P31",
+     "lifetime_years": 16.9,
+     "weight": 1.44,
+     "criticality": 0.63
+    },
+    {
+     "id": "P07-f2",
+     "type": "certificate_of_origin",
+     "to": "P39",
+     "lifetime_years": 24.4,
+     "weight": 1.81,
+     "criticality": 0.34
+    },
+    {
+     "id": "P07-f3",
+     "type": "signed_bill_of_lading",
+     "to": "P10",
+     "lifetime_years": 6.1,
+     "weight": 1.97,
+     "criticality": 0.95
+    }
+   ]
+  },
+  {
+   "id": "P08",
+   "name": "Partner 8",
+   "tier": 3,
+   "migration_time_years": 7.5,
+   "flows": [
+    {
+     "id": "P08-f0",
+     "type": "device_identity",
+     "to": "P36",
+     "lifetime_years": 11.5,
+     "weight": 1.4,
+     "criticality": 0.25
+    },
+    {
+     "id": "P08-f1",
+     "type": "quality_record",
+     "to": "P01",
+     "lifetime_years": 24.7,
+     "weight": 1.82,
+     "criticality": 0.81
+    },
+    {
+     "id": "P08-f2",
+     "type": "device_identity",
+     "to": "P10",
+     "lifetime_years": 23.5,
+     "weight": 1.56,
+     "criticality": 0.88
+    }
+   ]
+  },
+  {
+   "id": "P09",
+   "name": "Partner 9",
+   "tier": 2,
+   "migration_time_years": 4.0,
+   "flows": [
+    {
+     "id": "P09-f0",
+     "type": "signed_bill_of_lading",
+     "to": "P31",
+     "lifetime_years": 27.8,
+     "weight": 1.39,
+     "criticality": 0.46
+    },
+    {
+     "id": "P09-f1",
+     "type": "partner_api",
+     "to": "P33",
+     "lifetime_years": 7.2,
+     "weight": 1.27,
+     "criticality": 0.27
+    },
+    {
+     "id": "P09-f2",
+     "type": "partner_api",
+     "to": "P06",
+     "lifetime_years": 18.5,
+     "weight": 1.71,
+     "criticality": 0.43
+    },
+    {
+     "id": "P09-f3",
+     "type": "partner_api",
+     "to": "P23",
+     "lifetime_years": 22.0,
+     "weight": 1.47,
+     "criticality": 0.96
+    }
+   ]
+  },
+  {
+   "id": "P10",
+   "name": "Partner 10",
+   "tier": 2,
+   "migration_time_years": 7.5,
+   "flows": [
+    {
+     "id": "P10-f0",
+     "type": "signed_bill_of_lading",
+     "to": "P30",
+     "lifetime_years": 22.7,
+     "weight": 0.52,
+     "criticality": 0.97
+    },
+    {
+     "id": "P10-f1",
+     "type": "device_identity",
+     "to": "P02",
+     "lifetime_years": 14.0,
+     "weight": 1.58,
+     "criticality": 0.62
+    },
+    {
+     "id": "P10-f2",
+     "type": "partner_api",
+     "to": "P19",
+     "lifetime_years": 5.3,
+     "weight": 1.34,
+     "criticality": 0.65
+    }
+   ]
+  },
+  {
+   "id": "P11",
+   "name": "Partner 11",
+   "tier": 2,
+   "migration_time_years": 4.5,
+   "flows": [
+    {
+     "id": "P11-f0",
+     "type": "device_identity",
+     "to": "P33",
+     "lifetime_years": 22.1,
+     "weight": 1.33,
+     "criticality": 0.85
+    },
+    {
+     "id": "P11-f1",
+     "type": "quality_record",
+     "to": "P06",
+     "lifetime_years": 26.2,
+     "weight": 1.73,
+     "criticality": 0.74
+    },
+    {
+     "id": "P11-f2",
+     "type": "device_identity",
+     "to": "P26",
+     "lifetime_years": 14.0,
+     "weight": 1.34,
+     "criticality": 0.52
+    },
+    {
+     "id": "P11-f3",
+     "type": "device_identity",
+     "to": "P06",
+     "lifetime_years": 13.3,
+     "weight": 1.2,
+     "criticality": 0.8
+    }
+   ]
+  },
+  {
+   "id": "P12",
+   "name": "Partner 12",
+   "tier": 2,
+   "migration_time_years": 5.1,
+   "flows": [
+    {
+     "id": "P12-f0",
+     "type": "device_identity",
+     "to": "P01",
+     "lifetime_years": 26.2,
+     "weight": 1.37,
+     "criticality": 0.65
+    },
+    {
+     "id": "P12-f1",
+     "type": "partner_api",
+     "to": "P16",
+     "lifetime_years": 21.3,
+     "weight": 1.38,
+     "criticality": 0.54
+    },
+    {
+     "id": "P12-f2",
+     "type": "signed_bill_of_lading",
+     "to": "P26",
+     "lifetime_years": 10.9,
+     "weight": 0.94,
+     "criticality": 0.54
+    },
+    {
+     "id": "P12-f3",
+     "type": "quality_record",
+     "to": "P07",
+     "lifetime_years": 23.5,
+     "weight": 1.17,
+     "criticality": 0.5
+    }
+   ]
+  },
+  {
+   "id": "P13",
+   "name": "Partner 13",
+   "tier": 2,
+   "migration_time_years": 2.4,
+   "flows": [
+    {
+     "id": "P13-f0",
+     "type": "partner_api",
+     "to": "P12",
+     "lifetime_years": 16.3,
+     "weight": 1.53,
+     "criticality": 0.26
+    },
+    {
+     "id": "P13-f1",
+     "type": "partner_api",
+     "to": "P08",
+     "lifetime_years": 11.5,
+     "weight": 1.24,
+     "criticality": 0.36
+    },
+    {
+     "id": "P13-f2",
+     "type": "quality_record",
+     "to": "P39",
+     "lifetime_years": 28.3,
+     "weight": 1.74,
+     "criticality": 0.58
+    },
+    {
+     "id": "P13-f3",
+     "type": "device_identity",
+     "to": "P32",
+     "lifetime_years": 15.4,
+     "weight": 1.06,
+     "criticality": 0.64
+    }
+   ]
+  },
+  {
+   "id": "P14",
+   "name": "Partner 14",
+   "tier": 2,
+   "migration_time_years": 2.4,
+   "flows": [
+    {
+     "id": "P14-f0",
+     "type": "quality_record",
+     "to": "P27",
+     "lifetime_years": 26.4,
+     "weight": 1.06,
+     "criticality": 0.71
+    },
+    {
+     "id": "P14-f1",
+     "type": "partner_api",
+     "to": "P09",
+     "lifetime_years": 15.9,
+     "weight": 1.29,
+     "criticality": 0.7
+    }
+   ]
+  },
+  {
+   "id": "P15",
+   "name": "Partner 15",
+   "tier": 2,
+   "migration_time_years": 4.4,
+   "flows": [
+    {
+     "id": "P15-f0",
+     "type": "signed_bill_of_lading",
+     "to": "P16",
+     "lifetime_years": 14.4,
+     "weight": 1.66,
+     "criticality": 0.77
+    },
+    {
+     "id": "P15-f1",
+     "type": "signed_bill_of_lading",
+     "to": "P32",
+     "lifetime_years": 6.7,
+     "weight": 0.98,
+     "criticality": 0.81
+    }
+   ]
+  },
+  {
+   "id": "P16",
+   "name": "Partner 16",
+   "tier": 3,
+   "migration_time_years": 1.5,
+   "flows": [
+    {
+     "id": "P16-f0",
+     "type": "signed_bill_of_lading",
+     "to": "P30",
+     "lifetime_years": 9.9,
+     "weight": 1.16,
+     "criticality": 0.59
+    },
+    {
+     "id": "P16-f1",
+     "type": "signed_bill_of_lading",
+     "to": "P13",
+     "lifetime_years": 14.9,
+     "weight": 1.46,
+     "criticality": 0.31
+    },
+    {
+     "id": "P16-f2",
+     "type": "partner_api",
+     "to": "P05",
+     "lifetime_years": 7.7,
+     "weight": 0.92,
+     "criticality": 0.97
+    }
+   ]
+  },
+  {
+   "id": "P17",
+   "name": "Partner 17",
+   "tier": 3,
+   "migration_time_years": 1.7,
+   "flows": [
+    {
+     "id": "P17-f0",
+     "type": "device_identity",
+     "to": "P18",
+     "lifetime_years": 14.0,
+     "weight": 1.13,
+     "criticality": 0.85
+    },
+    {
+     "id": "P17-f1",
+     "type": "signed_bill_of_lading",
+     "to": "P27",
+     "lifetime_years": 27.9,
+     "weight": 1.84,
+     "criticality": 0.73
+    }
+   ]
+  },
+  {
+   "id": "P18",
+   "name": "Partner 18",
+   "tier": 3,
+   "migration_time_years": 7.4,
+   "flows": [
+    {
+     "id": "P18-f0",
+     "type": "signed_bill_of_lading",
+     "to": "P38",
+     "lifetime_years": 6.1,
+     "weight": 0.97,
+     "criticality": 0.23
+    },
+    {
+     "id": "P18-f1",
+     "type": "partner_api",
+     "to": "P35",
+     "lifetime_years": 27.7,
+     "weight": 1.98,
+     "criticality": 0.69
+    }
+   ]
+  },
+  {
+   "id": "P19",
+   "name": "Partner 19",
+   "tier": 3,
+   "migration_time_years": 9.5,
+   "flows": [
+    {
+     "id": "P19-f0",
+     "type": "certificate_of_origin",
+     "to": "P30",
+     "lifetime_years": 16.8,
+     "weight": 0.53,
+     "criticality": 0.78
+    },
+    {
+     "id": "P19-f1",
+     "type": "device_identity",
+     "to": "P10",
+     "lifetime_years": 14.4,
+     "weight": 1.78,
+     "criticality": 0.8
+    },
+    {
+     "id": "P19-f2",
+     "type": "certificate_of_origin",
+     "to": "P03",
+     "lifetime_years": 5.1,
+     "weight": 0.7,
+     "criticality": 0.35
+    },
+    {
+     "id": "P19-f3",
+     "type": "certificate_of_origin",
+     "to": "P10",
+     "lifetime_years": 15.1,
+     "weight": 1.89,
+     "criticality": 0.42
+    }
+   ]
+  },
+  {
+   "id": "P20",
+   "name": "Partner 20",
+   "tier": 2,
+   "migration_time_years": 5.9,
+   "flows": [
+    {
+     "id": "P20-f0",
+     "type": "partner_api",
+     "to": "P31",
+     "lifetime_years": 6.8,
+     "weight": 1.7,
+     "criticality": 0.75
+    },
+    {
+     "id": "P20-f1",
+     "type": "device_identity",
+     "to": "P09",
+     "lifetime_years": 10.2,
+     "weight": 1.91,
+     "criticality": 0.41
+    }
+   ]
+  },
+  {
+   "id": "P21",
+   "name": "Partner 21",
+   "tier": 1,
+   "migration_time_years": 5.4,
+   "flows": [
+    {
+     "id": "P21-f0",
+     "type": "device_identity",
+     "to": "P30",
+     "lifetime_years": 19.4,
+     "weight": 0.97,
+     "criticality": 0.7
+    },
+    {
+     "id": "P21-f1",
+     "type": "quality_record",
+     "to": "P14",
+     "lifetime_years": 28.6,
+     "weight": 0.94,
+     "criticality": 0.81
+    }
+   ]
+  },
+  {
+   "id": "P22",
+   "name": "Partner 22",
+   "tier": 3,
+   "migration_time_years": 5.4,
+   "flows": [
+    {
+     "id": "P22-f0",
+     "type": "signed_bill_of_lading",
+     "to": "P15",
+     "lifetime_years": 29.0,
+     "weight": 1.57,
+     "criticality": 0.36
+    },
+    {
+     "id": "P22-f1",
+     "type": "partner_api",
+     "to": "P01",
+     "lifetime_years": 10.5,
+     "weight": 1.2,
+     "criticality": 0.89
+    }
+   ]
+  },
+  {
+   "id": "P23",
+   "name": "Partner 23",
+   "tier": 1,
+   "migration_time_years": 6.7,
+   "flows": [
+    {
+     "id": "P23-f0",
+     "type": "quality_record",
+     "to": "P21",
+     "lifetime_years": 20.8,
+     "weight": 0.69,
+     "criticality": 0.91
+    },
+    {
+     "id": "P23-f1",
+     "type": "quality_record",
+     "to": "P33",
+     "lifetime_years": 28.0,
+     "weight": 0.6,
+     "criticality": 0.68
+    },
+    {
+     "id": "P23-f2",
+     "type": "partner_api",
+     "to": "P17",
+     "lifetime_years": 26.4,
+     "weight": 0.51,
+     "criticality": 0.62
+    },
+    {
+     "id": "P23-f3",
+     "type": "certificate_of_origin",
+     "to": "P09",
+     "lifetime_years": 23.5,
+     "weight": 0.61,
+     "criticality": 0.41
+    }
+   ]
+  },
+  {
+   "id": "P24",
+   "name": "Partner 24",
+   "tier": 1,
+   "migration_time_years": 4.9,
+   "flows": [
+    {
+     "id": "P24-f0",
+     "type": "certificate_of_origin",
+     "to": "P22",
+     "lifetime_years": 18.6,
+     "weight": 1.47,
+     "criticality": 0.46
+    },
+    {
+     "id": "P24-f1",
+     "type": "device_identity",
+     "to": "P38",
+     "lifetime_years": 23.3,
+     "weight": 1.38,
+     "criticality": 0.84
+    }
+   ]
+  },
+  {
+   "id": "P25",
+   "name": "Partner 25",
+   "tier": 2,
+   "migration_time_years": 2.2,
+   "flows": [
+    {
+     "id": "P25-f0",
+     "type": "device_identity",
+     "to": "P33",
+     "lifetime_years": 13.9,
+     "weight": 0.91,
+     "criticality": 0.5
+    },
+    {
+     "id": "P25-f1",
+     "type": "quality_record",
+     "to": "P28",
+     "lifetime_years": 26.9,
+     "weight": 1.34,
+     "criticality": 0.29
+    },
+    {
+     "id": "P25-f2",
+     "type": "partner_api",
+     "to": "P33",
+     "lifetime_years": 27.9,
+     "weight": 0.65,
+     "criticality": 0.4
+    }
+   ]
+  },
+  {
+   "id": "P26",
+   "name": "Partner 26",
+   "tier": 2,
+   "migration_time_years": 1.1,
+   "flows": [
+    {
+     "id": "P26-f0",
+     "type": "quality_record",
+     "to": "P07",
+     "lifetime_years": 29.2,
+     "weight": 0.61,
+     "criticality": 0.34
+    },
+    {
+     "id": "P26-f1",
+     "type": "signed_bill_of_lading",
+     "to": "P18",
+     "lifetime_years": 17.1,
+     "weight": 1.62,
+     "criticality": 0.55
+    },
+    {
+     "id": "P26-f2",
+     "type": "device_identity",
+     "to": "P18",
+     "lifetime_years": 12.5,
+     "weight": 1.97,
+     "criticality": 0.8
+    },
+    {
+     "id": "P26-f3",
+     "type": "partner_api",
+     "to": "P05",
+     "lifetime_years": 24.8,
+     "weight": 0.97,
+     "criticality": 0.83
+    }
+   ]
+  },
+  {
+   "id": "P27",
+   "name": "Partner 27",
+   "tier": 3,
+   "migration_time_years": 4.5,
+   "flows": [
+    {
+     "id": "P27-f0",
+     "type": "quality_record",
+     "to": "P09",
+     "lifetime_years": 21.7,
+     "weight": 0.71,
+     "criticality": 0.43
+    },
+    {
+     "id": "P27-f1",
+     "type": "signed_bill_of_lading",
+     "to": "P38",
+     "lifetime_years": 8.8,
+     "weight": 0.7,
+     "criticality": 0.57
+    }
+   ]
+  },
+  {
+   "id": "P28",
+   "name": "Partner 28",
+   "tier": 3,
+   "migration_time_years": 2.5,
+   "flows": [
+    {
+     "id": "P28-f0",
+     "type": "device_identity",
+     "to": "P30",
+     "lifetime_years": 13.9,
+     "weight": 1.63,
+     "criticality": 0.53
+    },
+    {
+     "id": "P28-f1",
+     "type": "certificate_of_origin",
+     "to": "P09",
+     "lifetime_years": 27.8,
+     "weight": 0.97,
+     "criticality": 0.79
+    },
+    {
+     "id": "P28-f2",
+     "type": "quality_record",
+     "to": "P35",
+     "lifetime_years": 21.4,
+     "weight": 1.16,
+     "criticality": 0.68
+    },
+    {
+     "id": "P28-f3",
+     "type": "device_identity",
+     "to": "P09",
+     "lifetime_years": 6.9,
+     "weight": 1.57,
+     "criticality": 0.58
+    }
+   ]
+  },
+  {
+   "id": "P29",
+   "name": "Partner 29",
+   "tier": 2,
+   "migration_time_years": 3.9,
+   "flows": [
+    {
+     "id": "P29-f0",
+     "type": "signed_bill_of_lading",
+     "to": "P39",
+     "lifetime_years": 5.5,
+     "weight": 1.0,
+     "criticality": 0.95
+    },
+    {
+     "id": "P29-f1",
+     "type": "signed_bill_of_lading",
+     "to": "P36",
+     "lifetime_years": 27.8,
+     "weight": 1.42,
+     "criticality": 0.25
+    },
+    {
+     "id": "P29-f2",
+     "type": "quality_record",
+     "to": "P19",
+     "lifetime_years": 24.6,
+     "weight": 1.35,
+     "criticality": 0.79
+    },
+    {
+     "id": "P29-f3",
+     "type": "device_identity",
+     "to": "P34",
+     "lifetime_years": 29.9,
+     "weight": 0.74,
+     "criticality": 0.85
+    }
+   ]
+  },
+  {
+   "id": "P30",
+   "name": "Partner 30",
+   "tier": 2,
+   "migration_time_years": 4.1,
+   "flows": [
+    {
+     "id": "P30-f0",
+     "type": "certificate_of_origin",
+     "to": "P17",
+     "lifetime_years": 28.5,
+     "weight": 1.06,
+     "criticality": 0.95
+    },
+    {
+     "id": "P30-f1",
+     "type": "device_identity",
+     "to": "P37",
+     "lifetime_years": 13.1,
+     "weight": 1.63,
+     "criticality": 0.58
+    }
+   ]
+  },
+  {
+   "id": "P31",
+   "name": "Partner 31",
+   "tier": 2,
+   "migration_time_years": 5.5,
+   "flows": [
+    {
+     "id": "P31-f0",
+     "type": "certificate_of_origin",
+     "to": "P19",
+     "lifetime_years": 10.5,
+     "weight": 0.96,
+     "criticality": 0.81
+    },
+    {
+     "id": "P31-f1",
+     "type": "certificate_of_origin",
+     "to": "P26",
+     "lifetime_years": 11.7,
+     "weight": 1.45,
+     "criticality": 0.35
+    },
+    {
+     "id": "P31-f2",
+     "type": "signed_bill_of_lading",
+     "to": "P09",
+     "lifetime_years": 21.8,
+     "weight": 1.63,
+     "criticality": 0.44
+    }
+   ]
+  },
+  {
+   "id": "P32",
+   "name": "Partner 32",
+   "tier": 1,
+   "migration_time_years": 3.3,
+   "flows": [
+    {
+     "id": "P32-f0",
+     "type": "certificate_of_origin",
+     "to": "P06",
+     "lifetime_years": 5.2,
+     "weight": 1.95,
+     "criticality": 0.36
+    },
+    {
+     "id": "P32-f1",
+     "type": "device_identity",
+     "to": "P27",
+     "lifetime_years": 8.4,
+     "weight": 1.99,
+     "criticality": 0.43
+    },
+    {
+     "id": "P32-f2",
+     "type": "quality_record",
+     "to": "P09",
+     "lifetime_years": 29.9,
+     "weight": 1.93,
+     "criticality": 0.23
+    },
+    {
+     "id": "P32-f3",
+     "type": "partner_api",
+     "to": "P23",
+     "lifetime_years": 19.2,
+     "weight": 1.55,
+     "criticality": 0.47
+    }
+   ]
+  },
+  {
+   "id": "P33",
+   "name": "Partner 33",
+   "tier": 1,
+   "migration_time_years": 2.5,
+   "flows": [
+    {
+     "id": "P33-f0",
+     "type": "partner_api",
+     "to": "P08",
+     "lifetime_years": 14.8,
+     "weight": 0.81,
+     "criticality": 0.77
+    },
+    {
+     "id": "P33-f1",
+     "type": "signed_bill_of_lading",
+     "to": "P35",
+     "lifetime_years": 9.6,
+     "weight": 1.94,
+     "criticality": 0.92
+    },
+    {
+     "id": "P33-f2",
+     "type": "device_identity",
+     "to": "P07",
+     "lifetime_years": 5.5,
+     "weight": 0.98,
+     "criticality": 0.22
+    }
+   ]
+  },
+  {
+   "id": "P34",
+   "name": "Partner 34",
+   "tier": 3,
+   "migration_time_years": 8.7,
+   "flows": [
+    {
+     "id": "P34-f0",
+     "type": "device_identity",
+     "to": "P03",
+     "lifetime_years": 21.3,
+     "weight": 1.32,
+     "criticality": 0.69
+    },
+    {
+     "id": "P34-f1",
+     "type": "signed_bill_of_lading",
+     "to": "P31",
+     "lifetime_years": 10.0,
+     "weight": 1.38,
+     "criticality": 0.96
+    }
+   ]
+  },
+  {
+   "id": "P35",
+   "name": "Partner 35",
+   "tier": 2,
+   "migration_time_years": 7.0,
+   "flows": [
+    {
+     "id": "P35-f0",
+     "type": "signed_bill_of_lading",
+     "to": "P11",
+     "lifetime_years": 6.5,
+     "weight": 1.54,
+     "criticality": 0.85
+    },
+    {
+     "id": "P35-f1",
+     "type": "device_identity",
+     "to": "P38",
+     "lifetime_years": 15.2,
+     "weight": 0.77,
+     "criticality": 0.23
+    }
+   ]
+  },
+  {
+   "id": "P36",
+   "name": "Partner 36",
+   "tier": 2,
+   "migration_time_years": 1.4,
+   "flows": [
+    {
+     "id": "P36-f0",
+     "type": "certificate_of_origin",
+     "to": "P12",
+     "lifetime_years": 3.2,
+     "weight": 1.16,
+     "criticality": 0.36
+    },
+    {
+     "id": "P36-f1",
+     "type": "certificate_of_origin",
+     "to": "P19",
+     "lifetime_years": 16.6,
+     "weight": 1.8,
+     "criticality": 0.92
+    },
+    {
+     "id": "P36-f2",
+     "type": "partner_api",
+     "to": "P27",
+     "lifetime_years": 10.6,
+     "weight": 1.91,
+     "criticality": 0.6
+    },
+    {
+     "id": "P36-f3",
+     "type": "signed_bill_of_lading",
+     "to": "P12",
+     "lifetime_years": 4.2,
+     "weight": 1.99,
+     "criticality": 0.66
+    }
+   ]
+  },
+  {
+   "id": "P37",
+   "name": "Partner 37",
+   "tier": 1,
+   "migration_time_years": 2.5,
+   "flows": [
+    {
+     "id": "P37-f0",
+     "type": "partner_api",
+     "to": "P14",
+     "lifetime_years": 6.4,
+     "weight": 0.73,
+     "criticality": 0.53
+    },
+    {
+     "id": "P37-f1",
+     "type": "partner_api",
+     "to": "P26",
+     "lifetime_years": 19.8,
+     "weight": 1.59,
+     "criticality": 0.66
+    }
+   ]
+  },
+  {
+   "id": "P38",
+   "name": "Partner 38",
+   "tier": 3,
+   "migration_time_years": 5.8,
+   "flows": [
+    {
+     "id": "P38-f0",
+     "type": "signed_bill_of_lading",
+     "to": "P16",
+     "lifetime_years": 4.5,
+     "weight": 0.88,
+     "criticality": 0.21
+    },
+    {
+     "id": "P38-f1",
+     "type": "device_identity",
+     "to": "P25",
+     "lifetime_years": 13.3,
+     "weight": 1.26,
+     "criticality": 0.44
+    },
+    {
+     "id": "P38-f2",
+     "type": "partner_api",
+     "to": "P21",
+     "lifetime_years": 7.7,
+     "weight": 1.86,
+     "criticality": 0.97
+    }
+   ]
+  },
+  {
+   "id": "P39",
+   "name": "Partner 39",
+   "tier": 1,
+   "migration_time_years": 7.2,
+   "flows": [
+    {
+     "id": "P39-f0",
+     "type": "signed_bill_of_lading",
+     "to": "P23",
+     "lifetime_years": 24.8,
+     "weight": 1.31,
+     "criticality": 0.5
+    },
+    {
+     "id": "P39-f1",
+     "type": "certificate_of_origin",
+     "to": "P36",
+     "lifetime_years": 4.9,
+     "weight": 0.89,
+     "criticality": 0.7
+    },
+    {
+     "id": "P39-f2",
+     "type": "signed_bill_of_lading",
+     "to": "P02",
+     "lifetime_years": 21.1,
+     "weight": 1.94,
+     "criticality": 0.98
+    }
+   ]
+  }
+ ],
+ "evidence": [
+  {
+   "partner_id": "P01",
+   "type": "attestation",
+   "target": "kem",
+   "value": "migrating",
+   "reliability": 0.8,
+   "age_years": 0.13
+  },
+  {
+   "partner_id": "P01",
+   "type": "attestation",
+   "target": "sig",
+   "value": "migrating",
+   "reliability": 0.8,
+   "age_years": 0.83
+  },
+  {
+   "partner_id": "P02",
+   "type": "tls_scan",
+   "target": "kem",
+   "value": "classical",
+   "reliability": 0.5,
+   "age_years": 0.27
+  },
+  {
+   "partner_id": "P02",
+   "type": "tls_scan",
+   "target": "sig",
+   "value": "classical",
+   "reliability": 0.3,
+   "age_years": 0.31
+  },
+  {
+   "partner_id": "P03",
+   "type": "tls_scan",
+   "target": "kem",
+   "value": "classical",
+   "reliability": 0.5,
+   "age_years": 0.76
+  },
+  {
+   "partner_id": "P03",
+   "type": "tls_scan",
+   "target": "sig",
+   "value": "classical",
+   "reliability": 0.3,
+   "age_years": 0.19
+  },
+  {
+   "partner_id": "P05",
+   "type": "attestation",
+   "target": "kem",
+   "value": "pqc",
+   "reliability": 0.8,
+   "age_years": 0.99
+  },
+  {
+   "partner_id": "P05",
+   "type": "attestation",
+   "target": "sig",
+   "value": "pqc",
+   "reliability": 0.8,
+   "age_years": 0.18
+  },
+  {
+   "partner_id": "P06",
+   "type": "tls_scan",
+   "target": "kem",
+   "value": "hybrid",
+   "reliability": 0.5,
+   "age_years": 0.5
+  },
+  {
+   "partner_id": "P06",
+   "type": "tls_scan",
+   "target": "sig",
+   "value": "classical",
+   "reliability": 0.3,
+   "age_years": 0.12
+  },
+  {
+   "partner_id": "P09",
+   "type": "tls_scan",
+   "target": "kem",
+   "value": "hybrid",
+   "reliability": 0.5,
+   "age_years": 0.84
+  },
+  {
+   "partner_id": "P09",
+   "type": "tls_scan",
+   "target": "sig",
+   "value": "classical",
+   "reliability": 0.3,
+   "age_years": 0.34
+  },
+  {
+   "partner_id": "P10",
+   "type": "tls_scan",
+   "target": "kem",
+   "value": "hybrid",
+   "reliability": 0.5,
+   "age_years": 0.63
+  },
+  {
+   "partner_id": "P10",
+   "type": "tls_scan",
+   "target": "sig",
+   "value": "classical",
+   "reliability": 0.3,
+   "age_years": 0.55
+  },
+  {
+   "partner_id": "P10",
+   "type": "attestation",
+   "target": "kem",
+   "value": "pqc",
+   "reliability": 0.8,
+   "age_years": 0.22
+  },
+  {
+   "partner_id": "P10",
+   "type": "attestation",
+   "target": "sig",
+   "value": "pqc",
+   "reliability": 0.8,
+   "age_years": 0.88
+  },
+  {
+   "partner_id": "P11",
+   "type": "tls_scan",
+   "target": "kem",
+   "value": "hybrid",
+   "reliability": 0.5,
+   "age_years": 0.38
+  },
+  {
+   "partner_id": "P11",
+   "type": "tls_scan",
+   "target": "sig",
+   "value": "classical",
+   "reliability": 0.3,
+   "age_years": 0.84
+  },
+  {
+   "partner_id": "P13",
+   "type": "tls_scan",
+   "target": "kem",
+   "value": "classical",
+   "reliability": 0.5,
+   "age_years": 0.06
+  },
+  {
+   "partner_id": "P13",
+   "type": "tls_scan",
+   "target": "sig",
+   "value": "classical",
+   "reliability": 0.3,
+   "age_years": 0.73
+  },
+  {
+   "partner_id": "P16",
+   "type": "tls_scan",
+   "target": "kem",
+   "value": "classical",
+   "reliability": 0.5,
+   "age_years": 0.02
+  },
+  {
+   "partner_id": "P16",
+   "type": "tls_scan",
+   "target": "sig",
+   "value": "pqc",
+   "reliability": 0.3,
+   "age_years": 0.16
+  },
+  {
+   "partner_id": "P20",
+   "type": "tls_scan",
+   "target": "kem",
+   "value": "classical",
+   "reliability": 0.5,
+   "age_years": 0.04
+  },
+  {
+   "partner_id": "P20",
+   "type": "tls_scan",
+   "target": "sig",
+   "value": "classical",
+   "reliability": 0.3,
+   "age_years": 0.55
+  },
+  {
+   "partner_id": "P22",
+   "type": "tls_scan",
+   "target": "kem",
+   "value": "hybrid",
+   "reliability": 0.5,
+   "age_years": 0.27
+  },
+  {
+   "partner_id": "P22",
+   "type": "tls_scan",
+   "target": "sig",
+   "value": "classical",
+   "reliability": 0.3,
+   "age_years": 0.17
+  },
+  {
+   "partner_id": "P22",
+   "type": "attestation",
+   "target": "kem",
+   "value": "migrating",
+   "reliability": 0.8,
+   "age_years": 0.21
+  },
+  {
+   "partner_id": "P22",
+   "type": "attestation",
+   "target": "sig",
+   "value": "classical",
+   "reliability": 0.8,
+   "age_years": 0.92
+  },
+  {
+   "partner_id": "P23",
+   "type": "tls_scan",
+   "target": "kem",
+   "value": "hybrid",
+   "reliability": 0.5,
+   "age_years": 0.97
+  },
+  {
+   "partner_id": "P23",
+   "type": "tls_scan",
+   "target": "sig",
+   "value": "pqc",
+   "reliability": 0.3,
+   "age_years": 0.04
+  },
+  {
+   "partner_id": "P24",
+   "type": "tls_scan",
+   "target": "kem",
+   "value": "hybrid",
+   "reliability": 0.5,
+   "age_years": 0.49
+  },
+  {
+   "partner_id": "P24",
+   "type": "tls_scan",
+   "target": "sig",
+   "value": "pqc",
+   "reliability": 0.3,
+   "age_years": 0.62
+  },
+  {
+   "partner_id": "P30",
+   "type": "tls_scan",
+   "target": "kem",
+   "value": "hybrid",
+   "reliability": 0.5,
+   "age_years": 0.75
+  },
+  {
+   "partner_id": "P30",
+   "type": "tls_scan",
+   "target": "sig",
+   "value": "classical",
+   "reliability": 0.3,
+   "age_years": 0.56
+  },
+  {
+   "partner_id": "P31",
+   "type": "tls_scan",
+   "target": "kem",
+   "value": "classical",
+   "reliability": 0.5,
+   "age_years": 0.58
+  },
+  {
+   "partner_id": "P31",
+   "type": "tls_scan",
+   "target": "sig",
+   "value": "classical",
+   "reliability": 0.3,
+   "age_years": 0.25
+  },
+  {
+   "partner_id": "P32",
+   "type": "tls_scan",
+   "target": "kem",
+   "value": "classical",
+   "reliability": 0.5,
+   "age_years": 0.08
+  },
+  {
+   "partner_id": "P32",
+   "type": "tls_scan",
+   "target": "sig",
+   "value": "classical",
+   "reliability": 0.3,
+   "age_years": 0.2
+  },
+  {
+   "partner_id": "P33",
+   "type": "tls_scan",
+   "target": "kem",
+   "value": "classical",
+   "reliability": 0.5,
+   "age_years": 0.1
+  },
+  {
+   "partner_id": "P33",
+   "type": "tls_scan",
+   "target": "sig",
+   "value": "classical",
+   "reliability": 0.3,
+   "age_years": 0.16
+  },
+  {
+   "partner_id": "P37",
+   "type": "attestation",
+   "target": "kem",
+   "value": "pqc",
+   "reliability": 0.8,
+   "age_years": 0.19
+  },
+  {
+   "partner_id": "P37",
+   "type": "attestation",
+   "target": "sig",
+   "value": "migrating",
+   "reliability": 0.8,
+   "age_years": 0.98
+  },
+  {
+   "partner_id": "P38",
+   "type": "tls_scan",
+   "target": "kem",
+   "value": "classical",
+   "reliability": 0.5,
+   "age_years": 0.29
+  },
+  {
+   "partner_id": "P38",
+   "type": "tls_scan",
+   "target": "sig",
+   "value": "classical",
+   "reliability": 0.3,
+   "age_years": 0.72
+  }
+ ]
+}

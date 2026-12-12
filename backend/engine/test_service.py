@@ -1,7 +1,7 @@
 import json, pytest
 from engine import *
-from .service import *
-from .test_engine import tiny
+from service import *
+from test_engine import tiny
 
 def test_config_roundtrip_and_validation():
     c = config_from_dict({"tau": 1.5, "z": [5, 10, 20], "priors": {"1": [.2, .3, .5]}})

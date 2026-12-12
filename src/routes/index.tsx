@@ -2,6 +2,7 @@ import { ClientOnly, createFileRoute } from "@tanstack/react-router";
 import {
   lazy,
   useCallback,
+  useEffect,
   useLayoutEffect,
   useMemo,
   useRef,
@@ -12,7 +13,12 @@ import {
 import { AnimatedPercent } from "@/components/AnimatedPercent";
 
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { buildLocalSnapshot } from "@/lib/api";
+import {
+  IS_LIVE_API_ENABLED,
+  buildLocalSnapshot,
+  fetchBackendHealth,
+  submitAttestationToApi,
+} from "@/lib/api";
 import {
   ACTIONS,
   DEFAULT_ASSUMPTIONS,
@@ -492,6 +498,18 @@ function Index() {
   const [attestations, setAttestations] = useState<
     Record<string, { status: AttestationStatus; note: string }>
   >({});
+  const [backendConnected, setBackendConnected] = useState(false);
+
+  useEffect(() => {
+    if (!IS_LIVE_API_ENABLED) return;
+    let active = true;
+    void fetchBackendHealth().then((res) => {
+      if (active) setBackendConnected(Boolean(res));
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const snapshot = useMemo(
     () => buildLocalSnapshot(years, assumptions, attestations),
@@ -551,6 +569,23 @@ function Index() {
               <span className="inline-flex items-center rounded-full border border-warning-border px-2.5 py-0.5 text-[13px] font-medium text-warning-foreground">
                 Synthetic demo data
               </span>
+              {IS_LIVE_API_ENABLED && (
+                <span
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[12px] font-medium ${
+                    backendConnected
+                      ? "border-risk-low text-risk-low"
+                      : "border-border text-muted-foreground"
+                  }`}
+                >
+                  <span
+                    aria-hidden
+                    className={`h-1.5 w-1.5 rounded-full ${
+                      backendConnected ? "bg-risk-low" : "bg-muted-foreground"
+                    }`}
+                  />
+                  {backendConnected ? "FastAPI connected" : "Offline fallback"}
+                </span>
+              )}
             </div>
             <p className="mt-3 max-w-2xl text-muted-foreground">{DESCRIPTION}</p>
           </div>
@@ -738,9 +773,12 @@ function Index() {
               byId={byId}
               onSelect={select}
               hasAttestation={Boolean(attestations[selected.id])}
-              onAttest={(supplierId, status, note) =>
-                setAttestations((prev) => ({ ...prev, [supplierId]: { status, note } }))
-              }
+              onAttest={(supplierId, status, note) => {
+                setAttestations((prev) => ({ ...prev, [supplierId]: { status, note } }));
+                if (backendConnected) {
+                  void submitAttestationToApi(supplierId, status, note).catch(() => {});
+                }
+              }}
               onResetAttestation={(supplierId) =>
                 setAttestations((prev) => {
                   const next = { ...prev };

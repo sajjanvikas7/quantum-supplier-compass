@@ -1,0 +1,150 @@
+{
+  "_comment": "TEMPORARY SAMPLE DATA FOR INTEGRATION TESTING ONLY — NOT PERSON B SYNTHETIC GENERATOR OUTPUT",
+  "partners": [
+    {
+      "id": "P-001",
+      "name": "BioCore Manufacturing (Hub)",
+      "tier": 1,
+      "sector": "pharma",
+      "record_types": ["quality_record", "partner_api"],
+      "record_lifetime_years": 30,
+      "criticality": 0.95,
+      "migration_time_years": 3.0
+    },
+    {
+      "id": "P-017",
+      "name": "Nordic ColdChain Logistics",
+      "tier": 1,
+      "sector": "logistics",
+      "record_types": ["signed_bill_of_lading", "quality_record"],
+      "record_lifetime_years": 30,
+      "criticality": 0.88,
+      "migration_time_years": 4.5
+    },
+    {
+      "id": "P-023",
+      "name": "CertiOrigin Customs Broker",
+      "tier": 2,
+      "sector": "compliance",
+      "record_types": ["certificate_of_origin", "signed_bill_of_lading"],
+      "record_lifetime_years": 15,
+      "criticality": 0.72,
+      "migration_time_years": 2.5
+    },
+    {
+      "id": "P-031",
+      "name": "SensEdge IoT Telemetry",
+      "tier": 2,
+      "sector": "devices",
+      "record_types": ["device_identity"],
+      "record_lifetime_years": 20,
+      "criticality": 0.80,
+      "migration_time_years": 5.0
+    },
+    {
+      "id": "P-042",
+      "name": "CloudGate EDI Gateway",
+      "tier": 1,
+      "sector": "cloud_api",
+      "record_types": ["partner_api"],
+      "record_lifetime_years": 10,
+      "criticality": 0.85,
+      "migration_time_years": 1.5
+    }
+  ],
+  "edges": [
+    {
+      "source_id": "P-017",
+      "target_id": "P-001",
+      "flow_type": "signed_bill_of_lading",
+      "volume_weight": 0.9,
+      "data_criticality": 0.9
+    },
+    {
+      "source_id": "P-023",
+      "target_id": "P-017",
+      "flow_type": "certificate_of_origin",
+      "volume_weight": 0.7,
+      "data_criticality": 0.75
+    },
+    {
+      "source_id": "P-031",
+      "target_id": "P-001",
+      "flow_type": "device_identity",
+      "volume_weight": 0.8,
+      "data_criticality": 0.85
+    },
+    {
+      "source_id": "P-042",
+      "target_id": "P-001",
+      "flow_type": "partner_api",
+      "volume_weight": 0.85,
+      "data_criticality": 0.85
+    },
+    {
+      "source_id": "P-017",
+      "target_id": "P-023",
+      "flow_type": "quality_record",
+      "volume_weight": 0.6,
+      "data_criticality": 0.8
+    }
+  ],
+  "evidence": [
+    {
+      "id": "EV-101",
+      "partner_id": "P-017",
+      "type": "tls_scan",
+      "source": "cached_public_scanner",
+      "reliability": 0.25,
+      "observed_at": "2026-12-10T10:00:00Z",
+      "observed_value": {
+        "tls_version": "1.3",
+        "cert_sig_alg": "RSA-2048",
+        "hybrid_kex": false
+      },
+      "notes": "maturity signal, not proof of signing or PKI posture"
+    },
+    {
+      "id": "EV-102",
+      "partner_id": "P-042",
+      "type": "tls_scan",
+      "source": "cached_public_scanner",
+      "reliability": 0.25,
+      "observed_at": "2026-12-10T10:05:00Z",
+      "observed_value": {
+        "tls_version": "1.3",
+        "cert_sig_alg": "ECDSA-P256",
+        "hybrid_kex": true,
+        "kex_group": "X25519MLKEM768"
+      },
+      "notes": "maturity signal, not proof of signing or PKI posture"
+    },
+    {
+      "id": "EV-103",
+      "partner_id": "P-042",
+      "type": "attestation",
+      "source": "partner_portal",
+      "reliability": 0.80,
+      "observed_at": "2026-12-11T14:00:00Z",
+      "observed_value": {
+        "kex_standard": "FIPS_203_ML_KEM_HYBRID",
+        "signing_status": "transitioning",
+        "target_year": 2027
+      },
+      "notes": "Signed partner attestation"
+    },
+    {
+      "id": "EV-104",
+      "partner_id": "P-023",
+      "type": "questionnaire",
+      "source": "vendor_survey",
+      "reliability": 0.50,
+      "observed_at": "2026-11-20T09:00:00Z",
+      "observed_value": {
+        "document_signing": "RSA-2048",
+        "pqc_roadmap": "none"
+      },
+      "notes": "Self-reported questionnaire"
+    }
+  ]
+}

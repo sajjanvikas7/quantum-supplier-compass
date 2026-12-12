@@ -1,5 +1,5 @@
 import json, pytest
-from .loader import load_json, load_csv
+from loader import load_json, load_csv
 from engine import run
 
 def test_json_and_csv_load_and_run(tmp_path):

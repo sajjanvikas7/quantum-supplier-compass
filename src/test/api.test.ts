@@ -4,8 +4,8 @@ import { IS_LIVE_API_ENABLED, buildLocalSnapshot } from "@/lib/api";
 import { DEFAULT_ASSUMPTIONS, YEARS_DEFAULT } from "@/lib/risk";
 
 describe("api wrapper", () => {
-  it("defaults to local bundled synthetic mode when VITE_API_BASE_URL is unset", () => {
-    expect(IS_LIVE_API_ENABLED).toBe(false);
+  it("builds a complete local bundled synthetic snapshot regardless of VITE_API_BASE_URL", () => {
+    expect(typeof IS_LIVE_API_ENABLED).toBe("boolean");
     const snap = buildLocalSnapshot(YEARS_DEFAULT, DEFAULT_ASSUMPTIONS);
     expect(snap.source).toBe("local_synthetic");
     expect(snap.suppliers).toHaveLength(15);

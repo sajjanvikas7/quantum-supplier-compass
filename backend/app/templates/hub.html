@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quantum-Readiness Network Map — Backend Hub</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    body { margin: 0; padding: 2rem; background: #0f172a; color: #e2e8f0; }
+    .wrap { max-width: 1080px; margin: 0 auto; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+    h1 { margin: 0; font-size: 1.6rem; color: #f8fafc; }
+    .sub { color: #94a3b8; margin: 0.25rem 0 0 0; font-size: 0.95rem; }
+    .nav { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+    .btn { padding: 0.55rem 0.9rem; border-radius: 8px; background: #3b82f6; color: #fff; text-decoration: none; font-weight: 600; font-size: 0.9rem; border: none; cursor: pointer; }
+    .btn.sec { background: #1e293b; border: 1px solid #334155; color: #e2e8f0; }
+    .btn:hover { opacity: 0.92; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 1rem; }
+    .card h2 { margin: 0 0 0.5rem 0; font-size: 0.85rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.04em; }
+    .big { font-size: 1.6rem; font-weight: 700; color: #f8fafc; }
+    .panel { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 1.25rem; margin-bottom: 1.25rem; }
+    .panel h3 { margin: 0 0 0.75rem 0; font-size: 1.05rem; color: #f8fafc; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 0.55rem 0.6rem; border-bottom: 1px solid #334155; }
+    th { color: #94a3b8; font-weight: 600; }
+    .pill { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
+    .hi { background: #7f1d1d; color: #fecaca; }
+    .med { background: #78350f; color: #fde68a; }
+    .lo { background: #14532d; color: #bbf7d0; }
+    .controls { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; margin-bottom: 1rem; }
+    select { padding: 0.45rem 0.7rem; border-radius: 6px; border: 1px solid #475569; background: #0f172a; color: #f8fafc; }
+    pre { background: #0f172a; padding: 0.85rem; border-radius: 8px; overflow-x: auto; font-size: 0.82rem; color: #cbd5e1; margin: 0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Quantum-Readiness Network Map (Backend Hub)</h1>
+        <p class="sub">Person C FastAPI Backend &bull; Person A Mathematical Engine &bull; Person B Cached Data &amp; Benchmark</p>
+      </div>
+      <div class="nav">
+        <a class="btn" href="/portal">Open Attestation Portal</a>
+        <a class="btn sec" href="/docs">Open Swagger API Docs</a>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div class="card"><h2>Suppliers Loaded</h2><div class="big" id="stat-partners">-</div></div>
+      <div class="card"><h2>Dependency Edges</h2><div class="big" id="stat-edges">-</div></div>
+      <div class="card"><h2>Engine Mode</h2><div class="big" id="stat-engine">-</div></div>
+      <div class="card"><h2>Top-5 Stability (±30%)</h2><div class="big" id="stat-sens">-</div></div>
+    </div>
+
+    <div class="panel">
+      <h3>Scenario Timeline &amp; Top-10 Ranked Partners</h3>
+      <div class="controls">
+        <label for="scenario-select">Quantum Timeline:</label>
+        <select id="scenario-select">
+          <option value="central" selected>Central (8–15–25 yrs)</option>
+          <option value="optimistic">Optimistic (12–20–30 yrs)</option>
+          <option value="pessimistic">Pessimistic (5–10–18 yrs)</option>
+        </select>
+        <button class="btn sec" onclick="applyScenario()">Apply Scenario</button>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Rank</th><th>Partner</th><th>Tier</th><th>Risk</th><th>Confidence</th><th>Recommended Action</th><th>Inspect</th></tr>
+        </thead>
+        <tbody id="ranking-body"></tbody>
+      </table>
+    </div>
+
+    <div class="panel">
+      <h3>Ask Next — Top 5 Evidence Requests (Value of Information)</h3>
+      <table>
+        <thead>
+          <tr><th>Partner</th><th>Target</th><th>Evidence Type</th><th>Uncertainty Reduction</th><th>Effort</th></tr>
+        </thead>
+        <tbody id="ask-body"></tbody>
+      </table>
+    </div>
+
+    <div class="panel">
+      <h3>Partner Assessment &amp; Downstream Inspector</h3>
+      <pre id="inspector">Click "Inspect" on any partner row above to view its full assessment, missing evidence, and downstream impact.</pre>
+    </div>
+  </div>
+
+  <script>
+    let latestNetwork = null;
+
+    function riskPill(r) {
+      const cls = r >= 0.5 ? "hi" : (r >= 0.25 ? "med" : "lo");
+      return `<span class="pill ${cls}">${(r * 100).toFixed(1)}%</span>`;
+    }
+
+    function renderNetwork(data) {
+      latestNetwork = data;
+      document.getElementById("stat-partners").textContent = data.partners.length;
+      document.getElementById("stat-edges").textContent = data.edges.length;
+      document.getElementById("stat-engine").textContent = data.using_mock_engine ? "Mock" : "Person A Real";
+
+      const pMap = Object.fromEntries(data.partners.map(p => [p.id, p]));
+      const tbody = document.getElementById("ranking-body");
+      tbody.innerHTML = "";
+      data.ranking.slice(0, 10).forEach((pid, idx) => {
+        const p = pMap[pid];
+        const a = data.assessments[pid];
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>#${idx + 1}</td>
+          <td><strong>${p.id}</strong> — ${p.name}</td>
+          <td>Tier ${p.tier}</td>
+          <td>${riskPill(a.risk.central)}</td>
+          <td>${(a.confidence * 100).toFixed(0)}%</td>
+          <td>${a.recommended_action}</td>
+          <td><button class="btn sec" onclick="inspectPartner('${pid}')">Inspect</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    async function loadAll() {
+      const [netRes, askRes, sensRes] = await Promise.all([
+        fetch("/network"),
+        fetch("/ask-next?k=5"),
+        fetch("/sensitivity?n=15")
+      ]);
+      renderNetwork(await netRes.json());
+      const ask = await askRes.json();
+      const askBody = document.getElementById("ask-body");
+      askBody.innerHTML = "";
+      ask.requests.forEach(r => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td>${r.partner_id}</td><td>${r.target}</td><td>${r.evidence_type}</td><td>${r.uncertainty_reduction}</td><td>${r.effort}</td>`;
+        askBody.appendChild(tr);
+      });
+      const sens = await sensRes.json();
+      document.getElementById("stat-sens").textContent = `${(sens.top_k_overlap * 100).toFixed(0)}%`;
+    }
+
+    async function applyScenario() {
+      const dist = document.getElementById("scenario-select").value;
+      const res = await fetch("/scenario", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ quantum_years_distribution: dist, tau: 2.0, top_k: 5 })
+      });
+      const updated = await res.json();
+      renderNetwork({ ...latestNetwork, ranking: updated.ranking, assessments: updated.assessments });
+    }
+
+    async function inspectPartner(pid) {
+      const [ass, down] = await Promise.all([
+        fetch(`/partners/${pid}/assessment`).then(r => r.json()),
+        fetch(`/partners/${pid}/downstream`).then(r => r.json())
+      ]);
+      document.getElementById("inspector").textContent = JSON.stringify({ assessment: ass, downstream: down }, null, 2);
+    }
+
+    loadAll();
+  </script>
+</body>
+</html>

@@ -8,7 +8,7 @@ As quantum computing advances, widely used public-key cryptographic systems may 
 
 Quantum Supplier Compass transforms fragmented supplier evidence into an actionable network-level readiness assessment.
 
-**Live Demo:** [Add your Vercel deployment URL]
+**Live Demo:** https://qrypton-map.vercel.app/
 
 **Backend API:** https://qrypton-api.onrender.com
 
